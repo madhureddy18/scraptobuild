@@ -1,4 +1,3 @@
-# Blender + MPFB (MakeHuman, CC0) character pipeline for @myth.scale — test: Prahlada says "Unnaadu naannaa!" (29 Nov 2026).
 # Build a Pixar-style mythology character in Blender from the free CC0 MakeHuman base (MPFB), then render a test still.
 # usage: python3 build_char.py <out.png> [w h samples]
 import sys, os, math, importlib, bpy, bmesh, addon_utils
@@ -29,8 +28,7 @@ for name, w in [('head/head-round', 0.7), ('head/head-scale-horiz-incr', 0.25), 
                 ('nose/nose-scale-horiz-decr', 0.35), ('nose/nose-scale-vert-decr', 0.5), ('nose/nose-point-width-incr', 0.4), ('cheek/l-cheek-bones-decr', 0.0), ('chin/chin-prominent-decr', 0.3)]:
     tgt(name, w)
 FU = 'expression/units/caucasian/'
-SK = {n: tgt(FU + n, w) for n, w in [('mouth-corner-puller', 0.5), ('eyebrows-left-inner-up', 0.2), ('eyebrows-right-inner-up', 0.2), ('eye-left-closure', 0), ('eye-right-closure', 0), ('mouth-open', 0), ('eyebrows-left-up', 0), ('eyebrows-right-up', 0)]}
-rig = HS.add_builtin_rig(h, 'default')
+SK = {n: tgt(FU + n, w) for n, w in [('mouth-corner-puller', 0.5), ('eyebrows-left-inner-up', 0.2), ('eyebrows-right-inner-up', 0.2), ('eye-left-closure', 0), ('eye-right-closure', 0), ('eye-left-opened-up', 2.2), ('eye-right-opened-up', 2.2), ('mouth-open', 0), ('eyebrows-left-up', 0), ('eyebrows-right-up', 0)]}
 
 _JC = {}
 def joint(name):  # centre of a joint helper group (base mesh + shape keys, no modifiers)
@@ -43,6 +41,33 @@ def joint(name):  # centre of a joint helper group (base mesh + shape keys, no m
     for m, v in st: m.show_viewport = v
     c = sum(pts, Vector()) / len(pts); r = max((p - c).length for p in pts); _JC[name] = (c, r); return c, r
 
+# ---------------------------------------------------------------- CARTOON sculpt: big eyes, button nose, chubby cheeks, soft small chin (one extra shape key)
+import numpy as np
+def cartoon_key(eye=0.7, nose=0.45, cheek=0.009, chin=0.25):
+    st = [(m, m.show_viewport) for m in h.modifiers]
+    for m, _ in st: m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); dg.update(); ev = h.evaluated_get(dg); me = ev.to_mesh()
+    n = len(me.vertices); P = np.zeros(n * 3, np.float32); me.vertices.foreach_get('co', P); ev.to_mesh_clear(); P = P.reshape(-1, 3)
+    for m, v in st: m.show_viewport = v
+    eL, er = joint('helper-l-eye'); eR, _ = joint('helper-r-eye'); eL, eR = np.array(eL), np.array(eR); mid = (eL + eR) / 2
+    face = (np.abs(P[:, 0] - mid[0]) < er * 2.2) & (P[:, 2] < mid[2] - er * 0.8) & (P[:, 2] > mid[2] - er * 3.6) & (P[:, 1] < mid[1])
+    nt = P[np.where(face)[0][np.argmin(P[face, 1])]]                       # nose tip = most forward point under the eyes
+    Q = P.copy()
+    for c in (eL, eR):                                                       # enlarge the eye region radially
+        d = P - c; r = np.linalg.norm(d, axis=1); R = er * 2.7; f = np.clip(1 - r / R, 0, 1) ** 2; Q += d * (eye * f)[:, None]
+    d = P - nt; r = np.linalg.norm(d, axis=1); R = er * 2.3; f = np.clip(1 - r / R, 0, 1) ** 1.5
+    back = nt + np.array([0, er * 1.8, er * 0.3]); Q += (back - P) * (nose * f)[:, None]            # button nose
+    for sx in (1, -1):                                                       # chubby cheeks
+        cc = np.array([mid[0] + sx * er * 2.0, mid[1] + er * 0.6, mid[2] - er * 2.4]); d = P - cc; r = np.linalg.norm(d, axis=1); f = np.clip(1 - r / (er * 2.6), 0, 1) ** 2
+        out = P - np.array([mid[0], mid[1] + er * 4, P[:, 2].mean()]) ; out[:, 2] = 0; out /= np.maximum(np.linalg.norm(out, axis=1), 1e-6)[:, None]; Q += out * (cheek * f)[:, None]
+    ch = np.array([mid[0], mid[1], mid[2] - er * 5.0]); d = P - ch; r = np.linalg.norm(d, axis=1); f = np.clip(1 - r / (er * 2.6), 0, 1) ** 2
+    Q += (np.array([mid[0], mid[1] + er * 1.0, mid[2] - er * 4.2]) - P) * (chin * f)[:, None]        # small soft chin
+    D = Q - P; kb = h.data.shape_keys.key_blocks['Basis'] if h.data.shape_keys else None
+    sk = h.shape_key_add(name='cartoon', from_mix=False); B = np.zeros(n * 3, np.float32); kb.data.foreach_get('co', B); sk.data.foreach_set('co', (B.reshape(-1, 3) + D).ravel()); sk.value = 1.0
+    _JC.clear(); print('CARTOON nose tip', nt, 'eye r', er)
+cartoon_key()
+rig = HS.add_builtin_rig(h, 'default')
+_JC.clear()
 def extract(group, name, mat, shrink=None):
     st = [(m, m.show_viewport) for m in h.modifiers]
     for m, _ in st: m.show_viewport = False
@@ -65,7 +90,7 @@ def P(name, **k):
         sock = b.inputs.get(key)
         if sock is not None: sock.default_value = v
     return m, b
-skin, sb = P('skin', **{'Base Color': (0.33, 0.15, 0.08, 1), 'Roughness': 0.6, 'Subsurface Weight': 0.15, 'Subsurface Radius': (1.0, 0.35, 0.2), 'Subsurface Scale': 0.004, 'Specular IOR Level': 0.3, 'Sheen Weight': 0.2})
+skin, sb = P('skin', **{'Base Color': (0.4, 0.19, 0.1, 1), 'Roughness': 0.55, 'Subsurface Weight': 0.3, 'Subsurface Radius': (1.0, 0.35, 0.2), 'Subsurface Scale': 0.006, 'Specular IOR Level': 0.3, 'Sheen Weight': 0.2})
 hairM, _ = P('hair', **{'Base Color': (0.012, 0.008, 0.006, 1), 'Roughness': 0.32, 'Coat Weight': 0.35, 'Coat Roughness': 0.25, 'Sheen Weight': 0.3, 'Sheen Tint': (0.5, 0.35, 0.3, 1)})
 lashM, _ = P('lash', **{'Base Color': (0.01, 0.008, 0.006, 1), 'Roughness': 0.6})
 toothM, _ = P('teeth', **{'Base Color': (0.86, 0.83, 0.78, 1), 'Roughness': 0.25})
@@ -94,16 +119,16 @@ bm = bmesh.new(); bm.from_mesh(hair.data); bm.faces.ensure_lookup_table()
 def _keep(p):
     if p.z < _nk.z + 0.02: return False
     front = p.y < _hc.y - 0.02            # face side (-Y)
-    if front: return p.z > _ec.z + _er * 3.2 - abs(p.x - _hc.x) * 0.25
+    if front: return p.z > _ec.z + _er * 2.75 - abs(p.x - _hc.x) * 0.2 + 0.25 * (p.x - _hc.x)
     return p.z > _ec.z - _er * 1.2 - (p.y - _hc.y) * 0.4
 bmesh.ops.delete(bm, geom=[f for f in bm.faces if not _keep(hair.matrix_world @ f.calc_center_median())], context='FACES'); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
 bm.to_mesh(hair.data); bm.free()
 bm = bmesh.new(); bm.from_mesh(hair.data); bm.normal_update()
 for v in bm.verts: v.co += v.normal * 0.008
 bm.to_mesh(hair.data); bm.free()
-sol = hair.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.024; sol.offset = 1
-dsp_tex = bpy.data.textures.new('clump', 'CLOUDS'); dsp_tex.noise_scale = 0.03
-dsp = hair.modifiers.new('clump', 'DISPLACE'); dsp.texture = dsp_tex; dsp.strength = 0.012
+sol = hair.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.03; sol.offset = 1
+dsp_tex = bpy.data.textures.new('clump', 'CLOUDS'); dsp_tex.noise_scale = 0.06
+dsp = hair.modifiers.new('clump', 'DISPLACE'); dsp.texture = dsp_tex; dsp.strength = 0.014
 hs = hair.modifiers.new('sub', 'SUBSURF'); hs.levels = 2; hs.render_levels = 2
 for p in hair.data.polygons: p.use_smooth = True
 dhoti = extract('helper-tights', 'dhoti', dhotiM)
@@ -122,14 +147,14 @@ def iris_img():
     for y in range(Hh):
         v = y / (Hh - 1)                               # 0 bottom .. 1 top (= front pole)
         r = (1 - v)                                    # radius from the front pole
-        if r < 0.075: c = (0.01, 0.008, 0.006)
-        elif r < 0.175: c = (0.22, 0.11, 0.045)
-        elif r < 0.195: c = (0.05, 0.03, 0.02)
+        if r < 0.055: c = (0.01, 0.008, 0.006)
+        elif r < 0.145: c = (0.36, 0.18, 0.07) if r > 0.1 else (0.22, 0.11, 0.045)
+        elif r < 0.16: c = (0.05, 0.03, 0.02)
         else: c = (0.93, 0.9, 0.86)
         img[y, :, :3] = c
     rng = np.random.default_rng(3)
     for x in rng.integers(0, W, 400):
-        ys = slice(int(Hh * (1 - 0.175)), int(Hh * (1 - 0.075))); img[ys, x, :3] *= rng.uniform(0.6, 1.5)
+        ys = slice(int(Hh * (1 - 0.145)), int(Hh * (1 - 0.055))); img[ys, x, :3] *= rng.uniform(0.6, 1.5)
     im = bpy.data.images.new('iris', W, Hh, float_buffer=False); im.pixels = img.ravel(); im.pack(); return im
 IR = iris_img()
 eyeM, eb = P('eye', **{'Roughness': 0.3})
@@ -138,9 +163,9 @@ corM, cb = P('cornea', **{'Base Color': (1, 1, 1, 1), 'Roughness': 0.0, 'Transmi
 for s in ('l', 'r'):
     c, r = joint('helper-%s-eye' % s)
     print('EYE', s, c, r)
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=r * 1.02, location=c + Vector((0, -r * 0.06, 0))); e = bpy.context.object; e.name = 'eye_' + s; e.rotation_euler.x = math.radians(90)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=r * 1.42, location=c + Vector((0, r * 0.45, r * 0.08))); e = bpy.context.object; e.name = 'eye_' + s; e.rotation_euler.x = math.radians(90)
     e.data.materials.append(eyeM); bpy.ops.object.shade_smooth()
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=r * 1.06, location=c + Vector((0, -r * 0.06, 0))); co = bpy.context.object; co.data.materials.append(corM); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=32, radius=r * 1.46, location=c + Vector((0, r * 0.45, r * 0.08))); co = bpy.context.object; co.data.materials.append(corM); bpy.ops.object.shade_smooth()
     for ob in (e, co): ob.parent = rig; ob.parent_type = 'BONE'; ob.parent_bone = 'eye.' + s.upper(); ob.matrix_parent_inverse = (rig.matrix_world @ Matrix.Translation(rig.pose.bones['eye.' + s.upper()].tail)).inverted() if False else ob.matrix_parent_inverse
     for ob in (e, co):
         mw = ob.matrix_world.copy(); ob.parent = rig; ob.parent_type = 'BONE'; ob.parent_bone = 'eye.' + s.upper(); bpy.context.view_layer.update(); ob.matrix_world = mw
@@ -162,10 +187,29 @@ def brows():
         mw = ob.matrix_world.copy(); ob.parent = rig; ob.parent_type = 'BONE'; ob.parent_bone = 'head'; bpy.context.view_layer.update(); ob.matrix_world = mw
     for m, v in st: m.show_viewport = v
 brows()
+# chunky cartoon fringe: tapered locks falling over the forehead and around the ears
+def fringe():
+    st = [(m, m.show_viewport) for m in h.modifiers]
+    for m, _ in st: m.show_viewport = (m.type == 'MASK')
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); c, er = joint('helper-l-eye'); c2, _ = joint('helper-r-eye'); mid = (c + c2) / 2
+    cu = bpy.data.curves.new('fringe', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = er * 0.75; cu.bevel_resolution = 6
+    import random; rnd = random.Random(7)
+    for k in range(-4, 5):
+        a = k / 4 * 1.2; o = Vector((mid.x + math.sin(a) * 0.3, mid.y - math.cos(a) * 0.3, mid.z + er * 3.3)); d = (Vector((mid.x, mid.y + er * 4, o.z)) - o).normalized()
+        hit, loc, nrm, *_ = sc.ray_cast(dg, o, d)
+        if not hit: continue
+        down = er * (1.1 + 0.4 * rnd.random()) * (1.0 - 0.3 * abs(k) / 4); side = Vector((math.cos(a), math.sin(a), 0)) * er * 0.25 * (1 if k >= 0 else -1)
+        p0 = loc - nrm * 0.004 + Vector((0, 0, er * 1.1)); p1 = loc + nrm * er * 0.15 + Vector((0, 0, er * 0.4)); p2 = loc + nrm * er * 0.2 - Vector((0, 0, down * 0.6)) + side; p3 = loc + nrm * er * 0.2 - Vector((0, 0, down)) + side * 1.6
+        sp = cu.splines.new('NURBS'); sp.points.add(3)
+        for i, (p, rr) in enumerate([(p0, 1.2), (p1, 1.1), (p2, 0.7), (p3, 0.05)]): sp.points[i].co = (*p, 1); sp.points[i].radius = rr
+        sp.use_endpoint_u = True; sp.order_u = 3
+    ob = bpy.data.objects.new('fringe', cu); sc.collection.objects.link(ob); ob.data.materials.append(hairM)
+    mw = ob.matrix_world.copy(); ob.parent = rig; ob.parent_type = 'BONE'; ob.parent_bone = 'head'; bpy.context.view_layer.update(); ob.matrix_world = mw
+    for m, v in st: m.show_viewport = v
 
 # shikha (top knot) with jasmine ring
 topz = max((h.matrix_world @ v.co).z for v in h.data.vertices if any(g.group == h.vertex_groups['body'].index for g in v.groups)); hc, hr = joint('joint-head'); top = Vector((hc.x, hc.y + 0.035, topz - 0.004))
-bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, location=top); kn = bpy.context.object; kn.scale = (1, 1, 0.8); kn.data.materials.append(hairM); bpy.ops.object.shade_smooth()
+bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=top + Vector((0, 0.01, 0.01))); kn = bpy.context.object; kn.scale = (1, 1, 0.8); kn.data.materials.append(hairM); bpy.ops.object.shade_smooth()
 mw = kn.matrix_world.copy(); kn.parent = rig; kn.parent_type = 'BONE'; kn.parent_bone = 'head'; bpy.context.view_layer.update(); kn.matrix_world = mw
 
 def curve_obj(name, pts, depth, mat, bone, closed=False, flat=None):
@@ -232,7 +276,7 @@ pb = rig.pose.bones
 def rot(b, x=0, y=0, z=0): p = pb[b]; p.rotation_mode = 'XYZ'; p.rotation_euler = (math.radians(x), math.radians(y), math.radians(z))
 for s, sg in (('L', 1), ('R', -1)):
     rot('upperarm01.' + s, 0, 0, -sg * 38); rot('lowerarm01.' + s, 0, 0, -sg * 10)
-rot('head', -6, 0, 6); rot('neck01', 0, 0, 3)
+rot('head', -6, 0, 6); rot('neck01', 0, 0, 3); pb['head'].scale = (1.22, 1.22, 1.22)
 bpy.ops.object.mode_set(mode='OBJECT')
 
 # ---------------------------------------------------------------- camera + render
