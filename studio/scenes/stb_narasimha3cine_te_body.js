@@ -7,37 +7,30 @@ window.SCENE = {
   assets: [], setup: { bg: 0x000000, fog: null, fov: 35, bloom: null }, lines: window.STB_LINES,
   build(K, T) {
     const C = window.CINEMA(K, T);
-    const { THREE, S, PI, TAU, clamp, lerp, ease, eo, ei, prog, sst, rng, hash, V3, Bt, Et, F, D, mat, GOLD, GOLD2, RUBY, EMER, silk, canvasTex, softTex, smokeTex, shadowAll, tube, lathe, hero, POSE, mixP, add, track, place, headPos, pts, flame, shaft, smokeM, ring, label } = C;
+    const { THREE, S, PI, TAU, clamp, lerp, ease, eo, ei, prog, sst, rng, hash, V3, Bt, Et, F, D, mat, GOLD, GOLD2, RUBY, EMER, silk, canvasTex, softTex, smokeTex, shadowAll, tube, lathe, hero, human, POSE, mixP, add, track, place, headPos, pts, flame, shaft, smokeM, ring, label } = C;
     const VO = t => K.voice('narrator', t);
 
     // ================================================================ cast
-    const HK = hero({ shape: 'hero', skin: 0x7a4632, hair: 0x0c0806, iris: 0x8a2a10, seed: 1.3, stache: 0.04, stubble: true, crown: 'tall', crownScale: 0.92, necklace: true, armlets: true, anklets: true, earrings: true, browW: 0.05, lash: 0.06,
-      hairCap: { front: 0.52, back: -0.6, frontCurve: 0.2, thick: 0.08, clumps: 14 }, dhoti: 0x2a1238, dhotiAccent: '#c8a040', dhotiBorder: '#8a1020', shawl: 0x8a1424, shawlBorder: '#e8b040', muscle: 1.4, mace: true,
-      dims: { thigh: 0.62, shin: 0.56, torso: 0.9, headR: 0.25, shW: 0.52, chestW: 0.48, chestD: 0.3, armR: 0.1, ua: 0.46, fa: 0.42, hand: 0.2, waist: 0.66 } });
-    const PR = hero({ shape: 'child', skin: 0xc98d62, hair: 0x120c08, iris: 0x5a3214, seed: 4.1, blush: 0.7, lash: 0.08, lashFlick: true, thread: true,
-      hairCap: { front: 0.42, back: -0.4, frontCurve: 0.25, thick: 0.09, clumps: 10 }, dhoti: 0xf2b630, dhotiBorder: '#b0201a', shawl: 0x2a6ac0, shawlBorder: '#f2c24a', necklace: true,
-      dims: { thigh: 0.26, shin: 0.25, ankle: 0.05, torso: 0.34, neck: 0.04, headR: 0.2, shW: 0.17, hipW: 0.065, ua: 0.19, fa: 0.17, hand: 0.09, armR: 0.042, legR: 0.055, chestW: 0.16, chestD: 0.12, waist: 0.9, belly: 0.4 }, pecs: 0, muscle: 0 });
+    const HK = human({ skin: 0x8a5236, hair: 0x0c0806, iris: 0x3a1a0a, seed: 1.3, stache: 0.05, stubble: true, crown: 'tall', crownScale: 0.9, necklace: true, armlets: true, earrings: true, browW: 0.045, lash: 0.06, tilak: true, mace: true,
+      hairCap: { front: 0.55, back: -0.6, frontCurve: 0.2, thick: 0.07, clumps: 14 }, longHair: 0.5, dhoti: 0x2a1a5a, dhotiAccent: '#c8a040', shawl: 0x8a1424, sash: 0xd8a020, height: 2.05, dims: { muscle: 1.3, chestW: 0.19, shW: 0.215, armR: 0.05 } });
+    const PR = human({ child: true, skin: 0xc98d62, hair: 0x120c08, iris: 0x4a2a10, seed: 4.1, lash: 0.08, thread: true, height: 1.12,
+      hairCap: { front: 0.5, back: -0.45, frontCurve: 0.35, thick: 0.06, clumps: 12 }, dhoti: 0xf2b630, shawl: 0x2a6ac0, sash: 0xd02020, necklace: true });
     // Prahlada's hair knot (shikha) with a jasmine ring
-    { const P = PR.head.userData.P; const kn = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), C.hairMat(0x120c08)); kn.position.set(0, 0.92, -0.25); kn.scale.set(1, 0.85, 1); PR.head.add(kn);
-      for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; const j = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), C.PEARL); j.position.set(Math.cos(a) * 0.24, 0.82, -0.25 + Math.sin(a) * 0.24); PR.head.add(j); } }
-    const furTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#808080'; x.fillRect(0, 0, w, h); const r = rng(3); for (let i = 0; i < 2600; i++) { x.strokeStyle = `rgba(${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},0.2)`; x.lineWidth = 1; const px = r() * w, py = r() * h; x.beginPath(); x.moveTo(px, py); x.lineTo(px + (r() - 0.5) * 3, py + 6 + r() * 6); x.stroke(); } }, false);
-    furTex.repeat.set(4, 4);
-    const furM = C.skinMat(0xd0943e, { bumpMap: furTex, bumpScale: 1.5, sheen: 0.8, sheenColor: new THREE.Color(0xffd080), roughness: 0.65 });
-    const NS = hero({ shape: 'lion', lion: true, skin: 0xd8984a, hair: 0x8a3a12, muzzle: 0xf6e2b8, iris: 0xffb020, glowEyes: true, seed: 2.2, crown: 'tall', crownScale: 0.7, necklace: true, armlets: true, anklets: true, claws: true, browW: 0.05,
-      mane: 0xc8641e, maneRoot: 0xeaa858, maneTip: 0x5a1e0a, dhoti: 0x6a0e22, dhotiAccent: '#e8b040', dhotiBorder: '#e8b040', shawl: 0xe8a020, shawlBorder: '#6a0e22', muscle: 1.6, torsoMat: furM,
-      dims: { thigh: 0.72, shin: 0.64, torso: 1.02, headR: 0.31, shW: 0.62, chestW: 0.57, chestD: 0.35, armR: 0.12, ua: 0.52, fa: 0.48, hand: 0.25, waist: 0.66 } });
-    NS.root.traverse(q => { if (q.isMesh && q.material && q.material.isMeshPhysicalMaterial && q.material.color && q.material.color.getHex() === new THREE.Color(0xd8984a).getHex() && !q.material.vertexColors) q.material = furM; });
+    { const kn = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 18), C.hairMat(0x120c08)); kn.position.set(0, 0.95, -0.2); kn.scale.set(1, 0.85, 1); PR.head.add(kn);
+      for (let i = 0; i < 14; i++) { const a = i / 14 * TAU; const j = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), C.PEARL); j.position.set(Math.cos(a) * 0.24, 0.85, -0.2 + Math.sin(a) * 0.24); PR.head.add(j); } }
+    const NS = human({ lion: true, skin: 0xd8984a, hair: 0x8a3a12, muzzle: 0xf6e2b8, iris: 0xffb020, glowEyes: true, seed: 2.2, crown: 'tall', crownScale: 0.7, necklace: true, armlets: true, claws: true, browW: 0.05,
+      mane: 0xc8641e, maneRoot: 0xeaa858, maneTip: 0x5a1e0a, dhoti: 0x8a0e22, dhotiAccent: '#e8b040', shawl: 0xe8a020, sash: 0xe8b030, height: 2.45, dims: { muscle: 1.6, chestW: 0.2, shW: 0.23, armR: 0.055, headR: 0.15 } });
     const nsAura = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: new THREE.Color(2.2, 1.2, 0.4), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); nsAura.scale.set(4.5, 4.5, 1); nsAura.position.set(0, 0.2, -0.6); NS.head.add(nsAura);
 
     // ================================================================ palace hall (jade-black stone + gold), door at z=-18 facing the setting sun
     const hall = new THREE.Group(); S.add(hall);
-    const marbleTex = canvasTex(1024, 1024, (x, w, h) => { x.fillStyle = '#0c1a16'; x.fillRect(0, 0, w, h); const r = rng(11);
-      for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${90 + r() * 60},${150 + r() * 60},${120 + r() * 40},${0.05 + r() * 0.12})`; x.lineWidth = 1 + r() * 3; x.beginPath(); let px = r() * w, py = r() * h; x.moveTo(px, py); for (let k = 0; k < 9; k++) { px += (r() - 0.5) * 160; py += (r() - 0.5) * 160; x.lineTo(px, py); } x.stroke(); }
+    const marbleTex = canvasTex(1024, 1024, (x, w, h) => { x.fillStyle = '#a8785a'; x.fillRect(0, 0, w, h); const r = rng(11);
+      for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${120 + r() * 40},${110 + r() * 40},${100 + r() * 30},${0.06 + r() * 0.12})`; x.lineWidth = 1 + r() * 3; x.beginPath(); let px = r() * w, py = r() * h; x.moveTo(px, py); for (let k = 0; k < 9; k++) { px += (r() - 0.5) * 160; py += (r() - 0.5) * 160; x.lineTo(px, py); } x.stroke(); }
       x.strokeStyle = '#b8862a'; x.lineWidth = 6; for (let k = 0; k <= 4; k++) { x.beginPath(); x.moveTo(k * w / 4, 0); x.lineTo(k * w / 4, h); x.stroke(); x.beginPath(); x.moveTo(0, k * h / 4); x.lineTo(w, k * h / 4); x.stroke(); }
       x.fillStyle = '#d8a63a'; for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) { x.save(); x.translate(i * w / 4, j * h / 4); x.rotate(PI / 4); x.fillRect(-10, -10, 20, 20); x.restore(); } });
     marbleTex.repeat.set(8, 12);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 90), new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.16, metalness: 0.1, envMapIntensity: 1.4 })); floor.rotation.x = -PI / 2; floor.position.z = -10; floor.receiveShadow = true; hall.add(floor);
-    const stone = new THREE.MeshStandardMaterial({ color: 0x18302a, roughness: 0.45, metalness: 0.05 }), stoneD = new THREE.MeshStandardMaterial({ color: 0x0e1c18, roughness: 0.6 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 90), new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.65, metalness: 0.0, envMapIntensity: 0.12 })); floor.rotation.x = -PI / 2; floor.position.z = -10; floor.receiveShadow = true; hall.add(floor);
+    const stone = new THREE.MeshStandardMaterial({ color: 0x8a4a34, roughness: 0.7, metalness: 0.0 }), stoneD = new THREE.MeshStandardMaterial({ color: 0x5a2a20, roughness: 0.75 });
     // back wall with the arched door + two tall arched windows
     const archShape = (cx, w, h, y0 = 0) => { const p = new THREE.Path(); p.moveTo(cx - w / 2, y0); p.lineTo(cx - w / 2, y0 + h - w / 2); p.absarc(cx, y0 + h - w / 2, w / 2, PI, 0, true); p.lineTo(cx + w / 2, y0); p.lineTo(cx - w / 2, y0); return p; };
     const DZ = -18, DW = 5.2, DH = 8.6;
@@ -50,16 +43,11 @@ window.SCENE = {
       const fr = new THREE.Mesh(new THREE.BoxGeometry(40, 0.5, 0.3), GOLD2); fr.position.set(0, 12.4, DZ + 0.85); hall.add(fr);
       // threshold dais (the "gummam")
       for (const [hh, dd, ww] of [[0.36, 2.6, 7.4], [0.7, 1.5, 6.2]]) { const st = new THREE.Mesh(new THREE.BoxGeometry(ww, hh, dd), stone); st.position.set(0, hh / 2, DZ); hall.add(st); const tr = new THREE.Mesh(new THREE.BoxGeometry(ww + 0.04, 0.06, dd + 0.04), GOLD); tr.position.set(0, hh, DZ); hall.add(tr); }
-      // side walls
-      for (const sx of [-1, 1]) { const sw = new THREE.Mesh(new THREE.BoxGeometry(1, 16, 40), stone); sw.position.set(sx * 11, 8, 1); sw.receiveShadow = true; hall.add(sw);
-        for (const z of [-12, -4, 4, 12]) { const n = new THREE.Mesh(new THREE.BoxGeometry(0.3, 5, 2.2), stoneD); n.position.set(sx * 10.4, 4, z); hall.add(n); const ng = new THREE.Mesh(tube(arcPts(0, 2.2, 5, 1.5, 0).map(p => V3(sx * 10.25, p.y, z + p.x)), 0.06, 6, 60), GOLD2); hall.add(ng); } }
-      const ceil = new THREE.Mesh(new THREE.PlaneGeometry(24, 40), new THREE.MeshStandardMaterial({ color: 0x0a1210, roughness: 0.7 })); ceil.rotation.x = PI / 2; ceil.position.set(0, 15, 1); hall.add(ceil);
-      for (let z = -16; z <= 18; z += 4) { const bm = new THREE.Mesh(new THREE.BoxGeometry(22, 0.5, 0.5), GOLD2); bm.position.set(0, 14.7, z); hall.add(bm); }
       // back wall behind the throne
       const bw = new THREE.Mesh(new THREE.BoxGeometry(24, 16, 1), stone); bw.position.set(0, 8, 21); hall.add(bw); }
     // pillars: fluted jade with gold capitals / bases / bands
     const flutedGeo = (r, h, flutes = 16) => { const g = new THREE.CylinderGeometry(r, r * 1.04, h, 96, 24, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), k = 1 + 0.045 * Math.cos(a * flutes); p.setX(i, x * k); p.setZ(i, z * k); } g.computeVertexNormals(); g.translate(0, h / 2, 0); return g; };
-    const jade = new THREE.MeshPhysicalMaterial({ color: 0x1e5a48, roughness: 0.25, clearcoat: 0.6, clearcoatRoughness: 0.2, sheen: 0.3, sheenColor: new THREE.Color(0x60c0a0) });
+    const jade = new THREE.MeshPhysicalMaterial({ color: 0xc48a5e, roughness: 0.45, clearcoat: 0.2, clearcoatRoughness: 0.4 });
     const pillar = (x, z, r = 0.55, h = 12) => { const g = new THREE.Group(); g.position.set(x, 0, z); hall.add(g); g.add(new THREE.Mesh(flutedGeo(r, h), jade));
       g.add(new THREE.Mesh(lathe([[r * 1.6, 0], [r * 1.6, 0.35], [r * 1.35, 0.45], [r * 1.35, 0.7], [r * 1.15, 0.85], [0, 0.85]]), GOLD));
       const cap = new THREE.Mesh(lathe([[0, 0], [r * 1.05, 0], [r * 1.2, 0.2], [r * 1.5, 0.55], [r * 1.85, 0.8], [r * 1.85, 1.05], [0, 1.05]]), GOLD); cap.position.y = h - 1.05; g.add(cap);
@@ -87,26 +75,26 @@ window.SCENE = {
       for (let x = -14; x <= 14; x += 0.7) { const b = new THREE.Mesh(lathe([[0.12, 0], [0.16, 0.15], [0.08, 0.4], [0.16, 0.7], [0.1, 0.95], [0, 0.95]], 16), stone); b.position.set(x, 0, -34); hall.add(b); }
       const rail = new THREE.Mesh(new THREE.BoxGeometry(28.5, 0.15, 0.4), stone); rail.position.set(0, 1.0, -34); hall.add(rail); }
     // sky: dusk gradient, half-sunk sun, cloud bands, hills, crescent moon, first stars
-    const SUN = V3(0, 0.012, -1).normalize();
+    const SUN = V3(-0.42, 0.05, -1).normalize();
     const skyM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: SUN }, t: { value: 0 }, calm: { value: 0 }, sunI: { value: 1 }, moon: { value: V3(-0.45, 0.42, -0.78).normalize() } },
       vertexShader: `varying vec3 vD; void main(){ vD=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
       fragmentShader: `uniform vec3 sun, moon; uniform float t, calm, sunI; varying vec3 vD;
         float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
         float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p*=2.1;a*=.5;}return v;}
         void main(){ vec3 d=normalize(vD); float h=d.y; float az=atan(d.x,-d.z);
-          vec3 zen=mix(vec3(0.015,0.012,0.06),vec3(0.04,0.03,0.09),calm), mid=mix(vec3(0.26,0.04,0.2),vec3(0.36,0.14,0.2),calm), hor=mix(vec3(1.3,0.38,0.12),vec3(1.5,0.7,0.25),calm);
+          vec3 zen=mix(vec3(0.26,0.28,0.6),vec3(0.3,0.32,0.62),calm), mid=mix(vec3(0.62,0.46,0.72),vec3(0.72,0.55,0.7),calm), hor=mix(vec3(1.3,0.72,0.55),vec3(1.45,0.9,0.6),calm);
           vec3 c=mix(hor,mid,smoothstep(0.0,0.16,h)); c=mix(c,zen,smoothstep(0.14,0.55,h));
           float sd=max(dot(d,sun),0.); c+=vec3(1.3,0.5,0.15)*pow(sd,60.)+vec3(0.45,0.15,0.08)*pow(sd,8.);
           c+=vec3(4.5,2.6,1.1)*sunI*smoothstep(0.99955,0.99975,sd);
           float cl=fbm(vec2(az*2.2+t*0.01,h*22.)); float band=smoothstep(0.02,0.07,h)*smoothstep(0.32,0.12,h); float cm=smoothstep(0.5,0.75,cl)*band;
-          vec3 ccol=mix(vec3(0.22,0.05,0.12),vec3(1.3,0.5,0.2),pow(sd,3.)*0.8+0.25*smoothstep(0.2,0.05,h)); c=mix(c,ccol,cm*0.85);
+          vec3 ccol=mix(vec3(0.6,0.5,0.75),vec3(1.4,0.8,0.6),pow(sd,3.)*0.8+0.25*smoothstep(0.2,0.05,h)); c=mix(c,ccol,cm*0.85);
           float st=step(0.9975,h1(floor(d.xz*420.+d.y*300.)))*smoothstep(0.25,0.55,h); c+=vec3(1.2)*st;
           float md=dot(d,moon); float m1=smoothstep(0.99935,0.9995,md); vec3 mo=normalize(moon+vec3(0.012,0.008,0.)); float m2=smoothstep(0.99935,0.9995,dot(d,mo)); c+=vec3(2.2,2.1,1.8)*max(m1-m2,0.)+vec3(0.15,0.12,0.2)*pow(max(md,0.),300.);
-          float hill=0.018+0.02*fbm(vec2(az*3.,1.))+0.012*fbm(vec2(az*9.,4.)); if(h<hill){ c=mix(vec3(0.10,0.03,0.08),vec3(0.35,0.1,0.12),pow(sd,6.)*0.7); }
-          if(h<0.){ c=vec3(0.06,0.02,0.04); }
+          float hill=0.018+0.02*fbm(vec2(az*3.,1.))+0.012*fbm(vec2(az*9.,4.)); if(h<hill){ c=mix(vec3(0.5,0.46,0.68),vec3(0.75,0.55,0.6),pow(sd,6.)*0.7); }
+          if(h<0.){ c=vec3(0.45,0.4,0.55); }
           gl_FragColor=vec4(c,1.); }` });
     const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 64, 32), skyM); sky.frustumCulled = false; S.add(sky);
-    C.setEnv(d => { const sd = Math.max(0, d.dot(SUN)); const up = Math.max(0, d.y); return [0.04 + 1.2 * Math.pow(sd, 30) + 0.15 * Math.pow(sd, 4) + up * 0.08, 0.035 + 0.5 * Math.pow(sd, 30) + 0.05 * Math.pow(sd, 4) + up * 0.05, 0.04 + 0.15 * Math.pow(sd, 30) + up * 0.1]; });
+    C.setEnv(d => { const sd = Math.max(0, d.dot(SUN)); const up = Math.max(0, d.y); return [0.12 + 1.0 * Math.pow(sd, 30) + up * 0.1, 0.1 + 0.5 * Math.pow(sd, 30) + up * 0.1, 0.14 + 0.15 * Math.pow(sd, 30) + up * 0.18]; });
 
     // ================================================================ the pillar (sthambha) with racing cracks
     const PX = 1.0, PZ = -7.5, PR_ = 0.78, PH = 12;
@@ -115,7 +103,7 @@ window.SCENE = {
           d += 16; px = nx; py = ny; ang += (r() - 0.5) * 0.7; if (r() < 0.09 && wd > 2) walk(px, py, ang + (r() < 0.5 ? 0.9 : -0.9), d, Math.floor(len * 0.5), wd * 0.65); } };
       const cx = w / 2, cy = h * 0.52; for (let k = 0; k < 9; k++) walk(cx, cy, k / 9 * TAU + r() * 0.3, 0, 40 + Math.floor(r() * 40), 9); }, false);
     crackTex.wrapS = crackTex.wrapT = THREE.ClampToEdgeWrapping; crackTex.minFilter = THREE.LinearFilter;
-    const sthM = new THREE.MeshPhysicalMaterial({ color: 0x1e5a48, roughness: 0.25, clearcoat: 0.6, clearcoatRoughness: 0.2 }); const crackU = { cT: { value: 0 }, cI: { value: 0 } };
+    const sthM = new THREE.MeshPhysicalMaterial({ color: 0xc48a5e, roughness: 0.45, clearcoat: 0.2, clearcoatRoughness: 0.4 }); const crackU = { cT: { value: 0 }, cI: { value: 0 } };
     sthM.onBeforeCompile = sh => { sh.uniforms.cMap = { value: crackTex }; sh.uniforms.cT = crackU.cT; sh.uniforms.cI = crackU.cI;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vCuv;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvCuv=uv;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D cMap; uniform float cT, cI; varying vec2 vCuv;')
@@ -162,18 +150,18 @@ window.SCENE = {
     // devas: glowing orbs in the dusk sky beyond the door
     const devas = []; for (let i = 0; i < 7; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: softTex, color: new THREE.Color(3, 2.4, 1.4), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); sp.scale.set(2.2, 2.2, 1); S.add(sp); devas.push(sp); }
     // light: low sun through the door, braziers, sky fill, a movable rim + key for faces
-    const sun = new THREE.DirectionalLight(0xff8a50, 5); sun.position.set(-1.5, 3.2, -60); sun.target.position.set(0, 0, 0); S.add(sun); S.add(sun.target); sun.castShadow = true;
-    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 12, bottom: -12, near: 30, far: 100 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
-    const hemi = new THREE.HemisphereLight(0x5a6ab0, 0x1a0c08, 0.6); S.add(hemi);
+    const sun = new THREE.DirectionalLight(0xffb27a, 5); sun.position.copy(SUN.clone().multiplyScalar(60).setY(12)); sun.target.position.set(0, 0, 0); S.add(sun); S.add(sun.target); sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 20, far: 120 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+    const hemi = new THREE.HemisphereLight(0xb8a8e8, 0x4a2a1a, 0.75); S.add(hemi); const fillL = new THREE.DirectionalLight(0x9aa0ff, 0.8); fillL.position.set(20, 10, 30); S.add(fillL);
     const key = new THREE.SpotLight(0xffd0a0, 0, 30, 0.5, 0.8, 1.5); S.add(key); S.add(key.target);
     const rim = new THREE.SpotLight(0xff7a40, 0, 30, 0.5, 0.8, 1.5); S.add(rim); S.add(rim.target);
     const doorShaft = shaft(2.6, 4.5, 26, new THREE.Color(1.0, 0.5, 0.25), 0.22); doorShaft.position.set(0, 4.6, DZ - 0.5); doorShaft.rotation.x = -PI / 2 - 0.12;
     const winShafts = [-7.5, 7.5].map(wx => { const s = shaft(0.8, 2.4, 22, new THREE.Color(1.0, 0.5, 0.3), 0.16); s.position.set(wx, 9.5, DZ); s.rotation.set(-PI / 2 - 0.45, 0, -Math.sign(wx) * 0.18); return s; });
-    const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(6, 22), new THREE.MeshBasicMaterial({ map: canvasTex(64, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,140,70,0.28)'); g.addColorStop(1, 'rgba(255,90,60,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); const g2 = x.createLinearGradient(0, 0, w, 0); g2.addColorStop(0, 'rgba(0,0,0,1)'); g2.addColorStop(0.3, 'rgba(0,0,0,0)'); g2.addColorStop(0.7, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,1)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g2; x.fillRect(0, 0, w, h); }), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(6, 22), new THREE.MeshBasicMaterial({ map: canvasTex(64, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,140,70,0.12)'); g.addColorStop(1, 'rgba(255,90,60,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); const g2 = x.createLinearGradient(0, 0, w, 0); g2.addColorStop(0, 'rgba(0,0,0,1)'); g2.addColorStop(0.3, 'rgba(0,0,0,0)'); g2.addColorStop(0.7, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,1)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g2; x.fillRect(0, 0, w, h); }), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     floorGlow.rotation.x = -PI / 2; floorGlow.position.set(0, 0.02, DZ + 11); S.add(floorGlow);
-    const lights = (o = {}) => { sun.intensity = (o.sun ?? 5) * 0.7; sun.color.set(o.sunCol ?? 0xff8a50); hemi.intensity = o.hemi ?? 0.6; hemi.color.set(o.hemiCol ?? 0x5a6ab0);
-      braz.forEach(b => { b.userData.pl.intensity = (o.braz ?? 30) * 0.45; }); key.intensity = 0; rim.intensity = 0; crackLight.intensity = 0; glowCore.visible = false; shock.visible = false;
-      doorShaft.material.uniforms.a.value = (o.shaft ?? 0.22) * 0.5; winShafts.forEach(s => { s.material.uniforms.a.value = (o.shaft ?? 0.22) * 0.35; }); skyM.uniforms.calm.value = o.calm ?? 0; skyM.uniforms.sunI.value = 1; flares.forEach(f => { f.visible = false; });
+    const lights = (o = {}) => { sun.intensity = 3.8; sun.color.set(o.sunCol ?? 0xffb27a); hemi.intensity = o.hemi ?? 0.75; hemi.color.set(0xb8a8e8);
+      braz.forEach(b => { b.userData.pl.intensity = (o.braz ?? 30) * 0.25; }); key.intensity = 0; rim.intensity = 0; crackLight.intensity = 0; glowCore.visible = false; shock.visible = false;
+      doorShaft.visible = false; winShafts.forEach(s => { s.visible = false; }); floorGlow.visible = false; skyM.uniforms.calm.value = o.calm ?? 0; skyM.uniforms.sunI.value = 1; flares.forEach(f => { f.visible = false; });
       emberOn = 0; petalOn = 0; devas.forEach(d => { d.visible = false; }); motes.visible = o.motes ?? true; nsAura.material.opacity = o.aura ?? 0.5;
       sthBody.visible = true; stump.visible = false; crackU.cT.value = 0; crackU.cI.value = 0; updDebris(-1); updSmoke(-1); HK.J.mace.visible = false; HK.head.visible = true; };
     const keyOn = (pos, tgt, i = 40, col = 0xffd0a0) => { key.position.copy(pos); key.target.position.copy(tgt); key.intensity = i * 0.5; key.color.set(col); };
@@ -183,7 +171,7 @@ window.SCENE = {
     // ================================================================ shared timing
     const tStrike = F('strike', 0.62), tCrack0 = Bt('burst') - 0.1, tBlow = F('burst', 0.42);
     const crackAt = t => clamp(t < tStrike ? 0 : t < tCrack0 ? (t - tStrike) * 0.08 : 0.06 + ei(prog(t, tCrack0, tBlow)) * 0.94);
-    const seatY = () => 0.7 + NS.d.legR * 1.25 - NS.hipsY;
+    const seatY = () => 0.7 + NS.d.legR * NS.sc * 1.3 - NS.hipsY;
     // HUD helpers
     const titleHUD = (title, sub, a) => x => { label(x, title, 540, 300, 84, '#ffffff', a, 'EB Garamond', '600', 6); label(x, sub, 540, 378, 30, '#f2d79a', a, 'EB Garamond', '500', 5); x.save(); x.globalAlpha = a * 0.8; x.fillStyle = '#e8c46a'; x.fillRect(470, 336, 140, 2); x.restore(); };
     const chapter = (s1, s2, a) => x => { label(x, s1, 540, 236, 30, '#f2d79a', a, 'EB Garamond', '600', 6); label(x, s2, 540, 278, 26, '#ffffff', a * 0.85, 'EB Garamond', '400', 1, true); };
@@ -196,9 +184,9 @@ window.SCENE = {
       HK.apply({ shL: [0.2, 0, 1.2], shR: [0.2, 0, -1.2], neck: [-0.5, 0, 0], spine: [-0.3, 0, 0], hipL: [-0.2, 0, 0], hipR: [-0.1, 0, 0], knL: [1.2, 0, 0], knR: [1.0, 0, 0], face: { close: 0.4, open: 0.4 } }, t); };
     // Prahlada sits on the lower step at the lion's right foot; the lion leans and rests his palm on the child's head (IK)
     const bless = (t, k) => { place(NS, 0, DZ + 0.1, 0, 0); NS.root.position.y = seatY();
-      const base = add(POSE.sit, { chest: [0.3 * k + 0.12, -0.12 * k, 0], neck: [0.3 * k, -0.1 * k, 0], wrR: [0.5 * k, 0, -0.6 * k], curlR: lerp(1.2, 0.15, k), shL: [-0.5, 0, 0.3], elL: [-1.1, 0, 0], curlL: 0.6,
+      const base = add(POSE.sit, { spine: [0.35 * k, -0.1 * k, 0], chest: [0.42 * k + 0.12, -0.15 * k, 0], neck: [0.3 * k, -0.1 * k, 0], wrR: [0.5 * k, 0, -0.6 * k], curlR: lerp(1.2, 0.15, k), shL: [-0.5, 0, 0.3], elL: [-1.1, 0, 0], curlL: 0.6,
         face: { glow: lerp(1.2, 0.0, k), angry: lerp(1, 0, k), snarl: lerp(0.5, 0, k), smile: 0.5 * k, close: 0.4 * k, look: [0.3 * k, -0.6 * k] } });
-      place(PR, -0.5, DZ + 1.15, PI - 0.2, 0); PR.apply(add(POSE.crossleg, { face: { look: [0, 0.6], smile: 0.3 + 0.4 * k, close: 0.35 * k }, neck: [-0.35, 0, 0] }), t); PR.root.position.y = -PR.hipsY + 0.36 + PR.d.legR * 0.8;
+      place(PR, -0.4, DZ + 0.85, PI - 0.15, 0); PR.apply(add(POSE.crossleg, { face: { look: [0, 0.6], smile: 0.3 + 0.4 * k, close: 0.35 * k }, neck: [-0.35, 0, 0] }), t); PR.root.position.y = -PR.hipsY + 0.36 + PR.d.legR * PR.sc * 1.0;
       const hp = headPos(PR); NS.apply(base, t); const top = hp.clone().add(V3(0, PR.d.headR * 1.25, 0));
       const up = mixP({ shR: [-0.5, 0, -0.3], elR: [-1.1, 0, 0] }, {}, 0); const ik = C.reach(NS, 'R', top.clone().add(V3(0, (1 - k) * 0.7, 0.1 * (1 - k))), { sh: [-0.9, 0.2, -0.1], el: [-0.5, 0, 0] });
       NS.apply(Object.assign({}, base, { shR: ik.shR, elR: ik.elR }), t); return hp; };
@@ -217,13 +205,13 @@ window.SCENE = {
         HK.apply(add(mixP(POSE.proud, POSE.roar, roar), { face: { open: Math.max(roar * 0.95, lt > 1.5 ? VO(t) * 0.7 : 0), angry: 1, snarl: roar * 0.6, look: [0, -0.1] }, neck: [-0.15 * roar, 0, 0] }), t);
         const h = headPos(HK); keyOn(V3(h.x + 1.5, h.y + 0.6, h.z - 3), h, 45, 0xffe2c8); rimOn(V3(h.x - 2, h.y + 2, h.z + 3), h, 70, 0xff5020);
         const k = ease(u); C.cam(V3(h.x - 0.6, lerp(0.9, 1.2, k), h.z - lerp(4.6, 2.6, k)), V3(h.x, h.y - lerp(0.6, 0.15, k), h.z), { fov: 34, aper: 0.012, focus: lerp(4.6, 2.7, k), shake: roar * 0.04 });
-        C.grade({ gain: [1.04, 0.98, 0.96], sat: 1.0, exposure: 0.85 }); },
+        C.grade({ gain: [1.04, 0.98, 0.96], sat: 1.0 }); },
       // 3. Prahlada, calm and glowing: "Narayana is everywhere"
       every(t, u, s) { lights({ shaft: 0.35 }); emberOn = 0;
         place(PR, -1.4, -3.5, 0.3); PR.apply(add(POSE.namaste, { face: { open: VO(t) * 0.75, smile: 0.45, wide: 0.3, look: [-0.1, 0.25] }, neck: [-0.15, 0.1, 0] }), t);
         const h = headPos(PR); keyOn(V3(h.x + 2.6, h.y + 1.2, h.z + 1.2), h, 28, 0xffe6c8); rimOn(V3(h.x - 1.2, h.y + 1.4, h.z - 3), h, 90, 0xffa050);
         const a = lerp(-0.45, 0.25, ease(u)); C.cam(V3(h.x + Math.sin(a) * 1.7, h.y - 0.12, h.z + Math.cos(a) * 1.7), V3(h.x, h.y - 0.2, h.z), { fov: 30, aper: 0.016 });
-        C.grade({ gain: [1.04, 1.0, 0.94], exposure: 0.82 }); },
+        C.grade({ gain: [1.04, 1.0, 0.94] }); },
       // 4. "Then... is He in THIS pillar?" — over the shoulder, dolly zoom on the pillar
       pillar(t, u, s) { lights({ braz: 34 }); place(HK, 0.2, 0.6, PI + 0.25); HK.J.mace.visible = true;
         HK.apply(add(POSE.point, { face: { open: VO(t) * 0.7, angry: 0.8, smile: -0.1, look: [0.2, 0] } }), t);
@@ -234,7 +222,7 @@ window.SCENE = {
       // 5. "Yes, father!" — extreme close-up, eyes shining
       yes(t, u) { lights({ shaft: 0.35 }); place(PR, -1.4, -3.5, 0.45); PR.apply(add(POSE.namaste, { face: { open: VO(t) * 0.8, smile: 0.55, wide: 0.6, look: [0.25, 0.15], brow: 0.5 } }), t);
         const h = headPos(PR); keyOn(V3(h.x + 2.4, h.y + 1.0, h.z + 1.4), h, 28, 0xffe6c8); rimOn(V3(h.x - 1.2, h.y + 1.4, h.z - 3), h, 90, 0xffa050);
-        const k = eo(u); C.cam(V3(h.x + 0.5, h.y + 0.0, h.z + lerp(1.6, 1.1, k)), V3(h.x + 0.04, h.y - 0.04, h.z), { fov: 28, aper: 0.018 }); C.grade({ exposure: 0.82 }); },
+        const k = eo(u); C.cam(V3(h.x + 0.5, h.y + 0.0, h.z + lerp(1.6, 1.1, k)), V3(h.x + 0.04, h.y - 0.04, h.z), { fov: 28, aper: 0.018 }); },
       // 6. he smashes the mace into the pillar — sparks, shockwave, first cracks
       strike(t, u, s) { lights({ braz: 34 }); const lt = t - s.t0, imp = tStrike - s.t0;
         place(HK, PX - 0.15, PZ + 2.15, PI + 0.05); HK.J.mace.visible = true;
@@ -256,7 +244,7 @@ window.SCENE = {
         if (te > 0.35) { const k = eo(clamp((te - 0.35) / 1.4)); place(NS, PX, PZ + lerp(0.2, 1.6, k), PI * 0 + 0); NS.apply(add(POSE.roar, { face: { open: 1, snarl: 1, angry: 1, glow: 0.6 }, neck: [-0.25, 0, 0] }), t); NS.root.scale.setScalar(lerp(0.9, 1, k)); }
         rimOn(V3(PX, 6, PZ - 5), V3(PX, 3, PZ), te > 0 ? 70 : 0, 0xffa040); nsAura.material.opacity = 0.15;
         const k = ease(u), push = te > 0 ? eo(clamp(te / 2.2)) : 0;
-        C.cam(V3(PX + lerp(-0.6, -0.3, k), lerp(4.6, 2.6, push) - (te > 0 ? 0 : 0), PZ + lerp(7.5, 6.8, k) + (te > 0 ? lerp(4, 0, push) : 0)), V3(PX, lerp(4.4, 3.4, push), PZ), { fov: 38, aper: 0.004, shake: te > 0 ? 0.22 * Math.exp(-te * 1.6) : 0.02 * prog(t, tCrack0, tBlow) });
+        C.cam(V3(PX + lerp(-0.6, -0.3, k), lerp(4.6, 1.7, push), PZ + lerp(7.5, 6.8, k) - (te > 0 ? 1.4 * push : 0)), V3(PX, lerp(4.4, 2.0, push), PZ + 1.2 * push), { fov: 38, aper: 0.004, shake: te > 0 ? 0.22 * Math.exp(-te * 1.6) : 0.02 * prog(t, tCrack0, tBlow) });
         C.grade({ flash: te > 0 ? Math.exp(-te * 7) : 0, exposure: te < 0 ? 0.85 : 0.85 + 0.2 * Math.exp(-te * 2), ca: te > 0 ? 0.008 * Math.exp(-te * 2) + 0.0015 : 0.0015, bloom: 0.6, bloomT: 1.3 }); },
       // 8. "Neither man nor animal" — hero orbit; then he carries the demon toward the bright doorway
       door(t, u, s) { lights({ braz: 26, shaft: 0.3 }); stump.visible = true; sthBody.visible = false; emberOn = 0.6; emberC = V3(PX, 0, PZ + 2);
@@ -267,7 +255,7 @@ window.SCENE = {
         else { const k = clamp((lt - half) / half); const z = lerp(PZ + 1, DZ + 3.5, k); place(NS, 0.3 * (1 - k) + 0, z, PI); NS.apply(add(POSE.walk(lt * 5.5), { shL: [-1.4, 0, 0.5], elL: [-1.0, 0, 0], shR: [-1.2, 0, -0.5], elR: [-1.1, 0, 0], face: { glow: 0.8, angry: 0.8 } }), t);
           NS.root.updateMatrixWorld(true); const cp = NS.J.chest.getWorldPosition(V3(0, 0, 0)); place(HK, cp.x, cp.z + 0.1, 0, cp.y + 0.55); HK.root.rotation.set(0, PI / 2, PI / 2 + 0.1);
           HK.apply({ shL: [1.3, 0, 0.2], shR: [1.3, 0, -0.2], neck: [0.4, 0, 0], hipL: [0.3, 0, 0], hipR: [0.4, 0, 0], knL: [0.6, 0, 0], knR: [0.4, 0, 0], face: { close: 0.6, open: 0.3 } }, t);
-          C.cam(V3(0.8, 1.6, lerp(PZ + 9, PZ + 6, k)), V3(0, 2.8, DZ), { fov: 36, aper: 0.003, focus: lerp(12, 10, k) }); }
+          C.cam(V3(0.8, 1.4, lerp(PZ + 9, PZ + 6, k)), V3(0, 2.0, DZ), { fov: 36, aper: 0.003, focus: lerp(12, 10, k) }); }
         C.grade({ gain: [1.1, 0.98, 0.9] }); },
       // 9. the threshold at dusk: the sun half-sunk — "neither day nor night"
       dusk(t, u, s) { lights({ shaft: 0.32, sun: 6 }); stump.visible = true; sthBody.visible = false;
@@ -278,28 +266,28 @@ window.SCENE = {
       lap(t, u) { lights({ shaft: 0.3, sun: 6 }); stump.visible = true; sthBody.visible = false;
         place(NS, 0, DZ + 0.1, 0.0, 0.7 + 0.12 - NS.hipsY * 0 ); NS.apply(add(POSE.sit, { face: { glow: 1, angry: 1, snarl: 0.4, look: [0, -0.5] }, neck: [0.35, 0, 0], shL: [-0.35, 0, 0.25], elL: [-0.8, 0, 0], shR: [-0.35, 0, -0.25], elR: [-0.8, 0, 0], curlL: 1.0, curlR: 1.0 }), t); NS.root.position.y = seatY();
         lapHK(t);
-        const k = ease(u); C.cam(V3(lerp(-4.2, -3.2, k), 1.5, DZ + lerp(7.5, 5.8, k)), V3(0, 1.9, DZ), { fov: 33 }); C.grade({ vig: 0.45, exposure: 0.85 }); },
+        const k = ease(u); C.cam(V3(lerp(-4.2, -3.2, k), 1.5, DZ + lerp(7.5, 5.8, k)), V3(0, 1.9, DZ), { fov: 33 }); C.grade({ vig: 0.45 }); },
       // 11. the claws glint against the sun — white flash — the fallen crown rolls on the marble
       nails(t, u, s) { lights({ shaft: 0.3, sun: 6 }); stump.visible = true; sthBody.visible = false; const lt = t - s.t0, cutAt = (s.t1 - s.t0) * 0.5;
         if (lt < cutAt) { place(NS, 0, DZ + 0.1, 0, 0); NS.apply(add(POSE.sit, { shR: [-2.6, 0.2, -0.3], elR: [-0.6, 0, 0], wrR: [0.4, 0, 0], curlR: 0.7 - 0.3 * prog(lt, 0.5, cutAt), shL: [-0.9, 0, 0.3], elL: [-0.6, 0, 0], face: { glow: 1.4, angry: 1, snarl: 1, open: 0.5 } }), t);
           NS.root.position.y = seatY();
           NS.root.updateMatrixWorld(true); const hp = NS.hands.R.wr.getWorldPosition(V3(0, 0, 0)); rimOn(V3(hp.x, hp.y + 1, hp.z - 4), hp, 200, 0xffa060); lapHK(t);
           NS.hands.R.fingers.claws.forEach((cw, i) => { const f = flares[i]; f.visible = true; cw.getWorldPosition(f.position); const tw = 0.5 + 0.5 * Math.sin(t * 13 + i * 2); f.scale.setScalar(0.25 + 0.35 * tw * sst(0.3, 1.2, lt)); });
-          C.cam(V3(1.1, 0.9, DZ + lerp(6.6, 5.6, ease(lt / cutAt))), V3(-0.3, 2.4, DZ), { fov: 36, aper: 0.0 });
+          C.cam(V3(1.1, 0.8, DZ + lerp(5.8, 4.8, ease(lt / cutAt))), V3(-0.3, 1.8, DZ), { fov: 36, aper: 0.0 });
           const fl = sst(cutAt - 0.35, cutAt - 0.05, lt); C.grade({ flash: fl, exposure: 1 + fl * 0.5, bloom: 0.7 }); }
         else { const k = clamp((lt - cutAt) / (s.t1 - s.t0 - cutAt + 0.4)); const cr = HK.head.children.find(q => q.isGroup && q !== HK.head.userData.eyes[0]) ;
-          crown.visible = true; const roll = eo(k); crown.position.set(lerp(-1.4, 0.6, roll), 0.2, DZ + 4.2 + lerp(0, 1.6, roll)); crown.rotation.set(0, 0.4, PI / 2 - roll * 5.0);
+          crown.visible = true; const roll = eo(k); crown.position.set(lerp(-1.4, 0.6, roll), 0.06, DZ + 4.2 + lerp(0, 1.6, roll)); crown.rotation.set(0, 0.4, PI / 2 - roll * 5.0);
           C.cam(crown.position.clone().add(V3(1.0, 0.25, 1.9)), crown.position.clone().add(V3(0, 0.05, 0)), { fov: 30, aper: 0.025, focus: 2.15 }); C.grade({ flash: (1 - sst(0, 0.12, k)) * 0.9, sat: 0.85, gain: [1.05, 0.95, 0.95] }); } },
       // 12. nobody can calm him; little Prahlada walks up and sits at his feet
       calm(t, u, s) { lights({ shaft: 0.3, sun: 5.5 }); stump.visible = true; sthBody.visible = false; const lt = t - s.t0, dur = s.t1 - s.t0;
         place(NS, 0, DZ + 0.1, 0, 0); NS.apply(add(POSE.sit, { face: { glow: 1.2, angry: 1, snarl: 0.5 + 0.3 * Math.sin(t * 3), open: 0.25 }, shL: [-0.5, 0, 0.3], elL: [-1.1, 0, 0], shR: [-0.5, 0, -0.3], elR: [-1.1, 0, 0], curlL: 1.2, curlR: 1.2 }), t);
         NS.root.position.y = seatY();
         emberOn = 1; emberC = V3(0, 0, DZ + 1.5); devas.forEach((d, i) => { d.visible = true; d.position.set((i - 3) * 6, 14 + Math.sin(t * 0.8 + i) * 0.8 + (i % 2) * 4, DZ - 60); });
-        if (lt < dur * 0.42) { const h = headPos(NS); keyOn(V3(h.x + 2, h.y + 1, h.z + 4), h, 30, 0xff6040); C.cam(V3(lerp(0.6, -0.4, ease(lt / (dur * 0.42))), 1.4, DZ + 7.5), V3(0, 3.0, DZ - 2), { fov: 40, aper: 0.003, focus: 7.5 }); }
+        if (lt < dur * 0.42) { const h = headPos(NS); keyOn(V3(h.x + 2, h.y + 1, h.z + 4), h, 30, 0xff6040); C.cam(V3(lerp(0.6, -0.4, ease(lt / (dur * 0.42))), 1.2, DZ + 6.0), V3(0, 1.9, DZ - 1), { fov: 40, aper: 0.003, focus: 7.5 }); }
         else { const k = clamp((lt - dur * 0.42) / (dur * 0.5)); const walkK = clamp(k / 0.65);
           place(PR, 0.15, lerp(DZ + 6.5, DZ + 2.25, eo(walkK)), PI);
-          if (walkK < 1) PR.apply(add(POSE.walk(lt * 7), { face: { look: [0, 0.4] } }), t); else { PR.apply(add(POSE.crossleg, { face: { look: [0, 0.5], smile: 0.3 }, neck: [-0.35, 0, 0] }), t); PR.root.position.y = -PR.hipsY + 0.12 + PR.d.legR; }
-          C.cam(V3(0.9, 0.55, DZ + lerp(8.4, 6.0, ease(k))), V3(0, 2.0, DZ), { fov: 36, aper: 0.004, focus: lerp(5, 4, k) }); }
+          if (walkK < 1) PR.apply(add(POSE.walk(lt * 7), { face: { look: [0, 0.4] } }), t); else { PR.apply(add(POSE.crossleg, { face: { look: [0, 0.5], smile: 0.3 }, neck: [-0.35, 0, 0] }), t); PR.root.position.y = -PR.hipsY + PR.d.legR * PR.sc * 1.0; }
+          C.cam(V3(0.9, 0.55, DZ + lerp(7.4, 5.0, ease(k))), V3(0, 1.4, DZ), { fov: 36, aper: 0.004, focus: lerp(5, 4, k) }); }
         C.grade({ gain: [1.15, 0.92, 0.88], sat: 1.1 }); },
       // 13. his hand on the child's head — anger melts into compassion (red -> gold, petals)
       soft(t, u, s) { const k = ease(prog(u, 0.12, 0.75)); lights({ shaft: 0.3 + k * 0.2, sun: 5.5, calm: k, hemiCol: 0x8a6a9a }); stump.visible = true; sthBody.visible = false; petalOn = k > 0.05 ? 1 : 0; petalC = V3(0, 0, DZ + 2.5);
@@ -317,7 +305,7 @@ window.SCENE = {
           label(x, 'FOLLOW FOR MORE STORIES', 540, 1620, 32, '#ffffff', eo(clamp((u - 0.3) * 3)), 'EB Garamond', '600', 5); }; },
     };
     // fallen crown prop (a copy of Hiranyakashipu's crown)
-    const crown = C.makeCrown({ crown: 'tall' }, HK.head.userData.P); crown.scale.setScalar(0.25 * 1.06 * 0.92); S.add(crown); C.hideable(crown);
+    const crown = C.makeCrown({ crown: 'tall' }, HK.head.userData.P); crown.scale.setScalar(HK.d.headR * HK.sc * 1.06 * 0.9); S.add(crown); C.hideable(crown);
     const SRC = { recap: 'BHAGAVATA PURANA · 7.8', roar: 'BHAGAVATA PURANA · 7.8', every: 'BHAGAVATA PURANA · 7.8', pillar: 'BHAGAVATA PURANA · 7.8', yes: 'BHAGAVATA PURANA · 7.8', strike: 'BHAGAVATA PURANA · 7.8', burst: 'BHAGAVATA PURANA · 7.8',
       door: 'BHAGAVATA PURANA · 7.8', dusk: 'BHAGAVATA PURANA · 7.8', lap: 'BHAGAVATA PURANA · 7.8', nails: 'BHAGAVATA PURANA · 7.8', calm: 'BHAGAVATA PURANA · 7.9', soft: 'BHAGAVATA PURANA · 7.9', end: 'BHAGAVATA PURANA · 7.9' };
     const onFrame = t => { sparks.upd(t); embers.upd(t); motes.upd(t); updPetals(t); skyM.uniforms.t.value = t; doorShaft.material.uniforms.t.value = t; winShafts.forEach(w => { w.material.uniforms.t.value = t; });
