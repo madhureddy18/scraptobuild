@@ -487,6 +487,60 @@ window.CINEMA = (K, T) => {
       hd.setFace(t, p.face || {}); };
     heroes.push(M); return M; }
 
+  // ================================================================ GLTF HUMANS (MakeHuman/MPFB exported from Blender: studio/blender/export_char.py)
+  // Real anatomy + game_engine skeleton + face shape keys. Poses use the same convention as the code characters: rotations in character
+  // space (x = its left, y = up, z = forward), arms hang straight at 0 (the A-pose of the export is corrected), x<0 swings a limb forward.
+  function gltfChar(url, o = {}) {
+    const src = window.ASSETS[url]; const root = new THREE.Group(); S.add(root);
+    const g = window.GLTF.SkeletonUtils.clone(src.scene); root.add(g); g.scale.setScalar(o.scale || 1);
+    const B = {}, morphs = []; g.traverse(q => { if (q.isBone) B[q.name] = q; if (q.isMesh) { q.castShadow = true; q.receiveShadow = true; q.frustumCulled = false; if (q.morphTargetDictionary) morphs.push(q);
+        const m = q.material; if (m && m.name) { if (/skin/.test(m.name)) q.material = new THREE.MeshPhysicalMaterial({ color: m.color, roughness: 0.72, specularIntensity: 0.35, sheen: 0.25, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xff8a6a) });
+          else if (/eye/.test(m.name)) q.material = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03 });
+          else if (/hair|lash/.test(m.name)) q.material = new THREE.MeshPhysicalMaterial({ color: m.color, roughness: 0.42, sheen: 0.6, sheenColor: new THREE.Color(m.color).lerp(new THREE.Color(0xffffff), 0.25), sheenRoughness: 0.35 });
+          else if (/dhoti|sash|turban|peacock/.test(m.name)) { const c = new THREE.Color(m.color); q.material = o.cloth && o.cloth[m.name] ? o.cloth[m.name] : new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.65, sheen: 0.8, sheenColor: c.clone().lerp(new THREE.Color(0xffffff), 0.3), sheenRoughness: 0.4, side: THREE.DoubleSide }); } } } });
+    g.updateMatrixWorld(true); root.updateMatrixWorld(true);
+    const rootInv = new THREE.Quaternion(), tq = new THREE.Quaternion(); g.getWorldQuaternion(rootInv); rootInv.invert();
+    const rest = {}; for (const n in B) { const b = B[n]; const pw = new THREE.Quaternion(); if (b.parent) b.parent.getWorldQuaternion(pw); pw.premultiply(rootInv); rest[n] = { q: b.quaternion.clone(), p: b.position.clone(), pw, pwi: pw.clone().invert() }; }
+    const wpos = n => B[n].getWorldPosition(V3(0, 0, 0));
+    // arm correction: rotate the A-pose upper arms so they hang straight down at pose 0
+    const down = {}; for (const s of ['l', 'r']) { const a = wpos('upperarm_' + s), b2 = wpos('lowerarm_' + s); const d = b2.sub(a).applyQuaternion(rootInv).normalize(); down[s] = new THREE.Quaternion().setFromUnitVectors(d, V3(0, -1, 0)); }
+    const eul = new THREE.Euler(), qR = new THREE.Quaternion();
+    const setRot = (n, r, pre) => { const b = B[n], R = rest[n]; if (!b) return; qR.setFromEuler(eul.set(r[0], r[1], r[2], 'XYZ')); if (pre) qR.multiply(pre);
+      tq.copy(R.pwi).multiply(qR).multiply(R.pw); b.quaternion.copy(tq).multiply(R.q); };
+    const MAP = { spine: 'spine_01', chest: 'spine_03', neck: 'neck_01', head: 'head', shL: 'upperarm_l', shR: 'upperarm_r', elL: 'lowerarm_l', elR: 'lowerarm_r', wrL: 'hand_l', wrR: 'hand_r',
+      hipL: 'thigh_l', hipR: 'thigh_r', knL: 'calf_l', knR: 'calf_r', anL: 'foot_l', anR: 'foot_r', clL: 'clavicle_l', clR: 'clavicle_r', spine2: 'spine_02' };
+    const fingers = { l: ['index', 'middle', 'ring', 'pinky'], r: ['index', 'middle', 'ring', 'pinky'] };
+    const hipsY0 = B.pelvis.position.y;
+    const M = { root, g, B, morphs, o, d: { legR: 0.07, headR: 0.12 }, sc: 1, hipsY: wpos('pelvis').y };
+    M.hands = { L: { wr: B.hand_l }, R: { wr: B.hand_r } };
+    M.head = B.head;
+    M.face = (t, f = {}) => { const blink = ((t + (o.seed || 0) * 1.7) % (o.blinkEvery || 3.4)) < 0.12 ? 1 : 0, cl = clamp(Math.max(f.close || 0, blink));
+      const set = (k, v) => morphs.forEach(m => { const i = m.morphTargetDictionary[k]; if (i !== undefined) m.morphTargetInfluences[i] = v; });
+      const op = clamp(f.open || 0); set('mouth-open', op * 0.85); set('mouth-pursing', clamp(f.oo || 0) * 0.7); set('mouth-compression', clamp(f.mm || 0) * 0.6);
+      set('mouth-corner-puller', clamp(f.smile || 0)); set('mouth-depression', clamp(f.sad || 0) * 0.7 + clamp(f.angry || 0) * 0.3);
+      set('eye-left-closure', cl); set('eye-right-closure', cl); set('eyebrows-left-up', clamp(f.brow || 0) + clamp(f.sad || 0) * 0.4); set('eyebrows-right-up', clamp(f.brow || 0) + clamp(f.sad || 0) * 0.4);
+      set('eyebrows-left-down', clamp(f.angry || 0)); set('eyebrows-right-down', clamp(f.angry || 0)); };
+    M.apply = (p, t = 0) => { for (const n in B) { B[n].quaternion.copy(rest[n].q); B[n].position.copy(rest[n].p); }
+      for (const k in MAP) { const v = p[k]; if (k === 'shL' || k === 'shR') { setRot(MAP[k], v || [0, 0, 0], down[k === 'shL' ? 'l' : 'r']); continue; } if (v) setRot(MAP[k], v); }
+      if (p.drop) B.pelvis.position.y = hipsY0 + p.drop;
+      for (const s of ['l', 'r']) { const c = p['curl' + s.toUpperCase()] ?? 0.35; fingers[s].forEach((fn, k) => { for (let j = 1; j <= 3; j++) { const n = fn + '_0' + j + '_' + s; if (B[n]) setRot(n, [c * (j === 1 ? 0.9 : 1.1) * 1.2, 0, 0]); } });
+        const th = B['thumb_01_' + s]; if (th) setRot('thumb_01_' + s, [0, 0, (s === 'l' ? -1 : 1) * c * 0.3]); }
+      M.face(t, p.face || {}); };
+    heroes.push(M); return M;
+  }
+  // procedural life: breathing, weight shift, gaze drift, talking head motion, hand gestures while speaking
+  const life = (M, t, base, o = {}) => { const s = (M.o.seed || 1), v = o.talk || 0, a = o.energy ?? 1;
+    const n1 = Math.sin(t * 0.7 + s) * 0.6 + Math.sin(t * 1.31 + s * 2) * 0.4, n2 = Math.sin(t * 0.53 + s * 3) * 0.6 + Math.sin(t * 1.07 + s) * 0.4, br = Math.sin(t * 1.7 + s);
+    const p = Object.assign({}, base, { face: Object.assign({}, base.face || {}) });
+    const addR = (k, x, y, z) => { const v0 = p[k] || [0, 0, 0]; p[k] = [v0[0] + x, v0[1] + y, v0[2] + z]; };
+    addR('spine', 0.012 * br, 0.03 * n1 * a, 0.02 * n2 * a); addR('chest', -0.018 * br, 0.03 * n2 * a, 0);
+    addR('neck', 0.03 * n2 * a + v * 0.05 * Math.sin(t * 7.3), 0.08 * n1 * a, 0.02 * n2);
+    addR('head', 0.04 * Math.sin(t * 0.9 + s) * a + v * 0.06 * Math.sin(t * 5.1 + 1), 0.06 * n2 * a + v * 0.04 * Math.sin(t * 3.3), 0.03 * n1 * a);
+    if (o.gesture) { const g = o.gesture * (0.5 + 0.5 * Math.sin(t * 2.2 + s)); addR('shR', -0.25 * g, 0.1 * g, -0.1 * g); addR('elR', -0.6 * g, 0, 0); addR('shL', -0.12 * g * v, 0, 0.05 * g); }
+    addR('shL', 0.02 * n1 * a, 0, 0.02 * br); addR('shR', 0.02 * n2 * a, 0, -0.02 * br);
+    if (v > 0) { const env = v; p.face.open = Math.max(p.face.open || 0, env); p.face.oo = Math.max(0, Math.sin(t * 9.1 + s)) * env * 0.6; p.face.mm = env < 0.12 ? 0.5 : 0; p.face.brow = (p.face.brow || 0) + env * 0.35; }
+    return p; };
+
   // pose library (radians). Arms hang along -y; shoulder z>0 lifts the L arm sideways (mirror for R), x<0 swings forward.
   const POSE = {
     stand: { shL: [0.05, 0, 0.12], shR: [0.05, 0, -0.12], elL: [-0.2, 0, 0], elR: [-0.2, 0, 0], curlL: 0.3, curlR: 0.3 },
@@ -655,6 +709,6 @@ window.CINEMA = (K, T) => {
   C.finish = ({ SH: sh, SRC: src = null, SFX = [], onFrame: of = null }) => { SH = sh; SRC = src; onFrame = of;
     return { duration: D, update, shots: [{ t: [0, 1], from: { pos: [0, 2, 8], look: [0, 1, 0] } }], sfx: SFX.filter(s => isFinite(s[1])), watermark: false, endCard: false, music: {}, capFont: 'Fredoka Light', capMarginV: 520, capSize: 64 }; };
   Object.assign(C, { THREE, S, R, PI, TAU, clamp, lerp, ease, eo, ei, prog, sst, gs, rng, hash, V3, L, LINES, N, IDX, Bt, Et, F, D, XF, W, H, mat, GOLD, GOLD2, RUBY, EMER, PEARL, skinMat, silk, clothTex, hairMat, canvasTex, softTex, smokeTex,
-    shadowAll, tube, merge, paint, limb, lathe, makeHead, hero, human, reach, heroes, makeCrown, makeMace, POSE, mixP, add, track, place, headPos, pts, flame, flames, flameMat, shaft, smokeM, ring, label, pill, setEnv, CAM, postMat });
+    shadowAll, tube, merge, paint, limb, lathe, makeHead, hero, human, gltfChar, life, reach, heroes, makeCrown, makeMace, POSE, mixP, add, track, place, headPos, pts, flame, flames, flameMat, shaft, smokeM, ring, label, pill, setEnv, CAM, postMat });
   return C;
 };
