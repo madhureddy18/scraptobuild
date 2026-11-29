@@ -618,7 +618,7 @@ window.CINEMA = (K, T) => {
     m.onBeforeCompile = sh => { sh.uniforms.uW = m.userData.uW; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uW;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uW;'); };
     return m; };
   C.toonify = (o = {}) => { const skip = new Set(o.skip || []), outl = [], isSkip = q => { let p = q; while (p) { if (skip.has(p)) return true; p = p.parent; } return false; };
-    S.traverse(q => { if (!(q.isMesh) || q.isSprite || isSkip(q)) return; q.material = Array.isArray(q.material) ? q.material.map(toToon) : toToon(q.material);
+    S.traverse(q => { if (!(q.isMesh) || q.isSprite || q.isInstancedMesh || isSkip(q)) return; q.material = Array.isArray(q.material) ? q.material.map(toToon) : toToon(q.material);
       const mt = Array.isArray(q.material) ? q.material[0] : q.material; if (!mt || mt.transparent || mt.isShaderMaterial || mt.isMeshBasicMaterial || !q.geometry.attributes.normal) return; outl.push(q); });
     for (const q of outl) { q.updateMatrixWorld(true); const ws = q.getWorldScale(V3(0, 0, 0)).x || 1, sz = (q.geometry.boundingSphere || (q.geometry.computeBoundingSphere(), q.geometry.boundingSphere)).radius * ws;
       if (sz < (o.minSize || 0.06)) continue;
