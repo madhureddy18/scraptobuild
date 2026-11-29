@@ -6,7 +6,7 @@
 window.SCENE = {
   assets: [], setup: { bg: 0x000000, fog: null, fov: 35, bloom: null }, lines: window.STB_LINES,
   build(K, T) {
-    const C = window.CINEMA(K, T);
+    const C = window.CINEMA(K, T); C.softMouth = true;
     const { THREE, S, PI, TAU, clamp, lerp, ease, eo, ei, prog, sst, rng, hash, V3, Bt, Et, F, D, mat, GOLD, GOLD2, RUBY, EMER, silk, canvasTex, softTex, smokeTex, shadowAll, tube, lathe, hero, human, POSE, mixP, add, track, place, headPos, pts, flame, shaft, smokeM, ring, label } = C;
     const VO = t => K.voice('narrator', t);
 
@@ -24,13 +24,13 @@ window.SCENE = {
 
     // ================================================================ palace hall (jade-black stone + gold), door at z=-18 facing the setting sun
     const hall = new THREE.Group(); S.add(hall);
-    const marbleTex = canvasTex(1024, 1024, (x, w, h) => { x.fillStyle = '#a8785a'; x.fillRect(0, 0, w, h); const r = rng(11);
+    const marbleTex = canvasTex(1024, 1024, (x, w, h) => { x.fillStyle = '#d8c09a'; x.fillRect(0, 0, w, h); const r = rng(11);
       for (let i = 0; i < 70; i++) { x.strokeStyle = `rgba(${120 + r() * 40},${110 + r() * 40},${100 + r() * 30},${0.06 + r() * 0.12})`; x.lineWidth = 1 + r() * 3; x.beginPath(); let px = r() * w, py = r() * h; x.moveTo(px, py); for (let k = 0; k < 9; k++) { px += (r() - 0.5) * 160; py += (r() - 0.5) * 160; x.lineTo(px, py); } x.stroke(); }
       x.strokeStyle = '#b8862a'; x.lineWidth = 6; for (let k = 0; k <= 4; k++) { x.beginPath(); x.moveTo(k * w / 4, 0); x.lineTo(k * w / 4, h); x.stroke(); x.beginPath(); x.moveTo(0, k * h / 4); x.lineTo(w, k * h / 4); x.stroke(); }
       x.fillStyle = '#d8a63a'; for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) { x.save(); x.translate(i * w / 4, j * h / 4); x.rotate(PI / 4); x.fillRect(-10, -10, 20, 20); x.restore(); } });
     marbleTex.repeat.set(8, 12);
     const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 90), new THREE.MeshStandardMaterial({ map: marbleTex, roughness: 0.65, metalness: 0.0, envMapIntensity: 0.12 })); floor.rotation.x = -PI / 2; floor.position.z = -10; floor.receiveShadow = true; hall.add(floor);
-    const stone = new THREE.MeshStandardMaterial({ color: 0x8a4a34, roughness: 0.7, metalness: 0.0 }), stoneD = new THREE.MeshStandardMaterial({ color: 0x5a2a20, roughness: 0.75 });
+    const stone = new THREE.MeshStandardMaterial({ color: 0xead8b4, roughness: 0.7, metalness: 0.0 }), stoneD = new THREE.MeshStandardMaterial({ color: 0xb89a70, roughness: 0.75 });
     // back wall with the arched door + two tall arched windows
     const archShape = (cx, w, h, y0 = 0) => { const p = new THREE.Path(); p.moveTo(cx - w / 2, y0); p.lineTo(cx - w / 2, y0 + h - w / 2); p.absarc(cx, y0 + h - w / 2, w / 2, PI, 0, true); p.lineTo(cx + w / 2, y0); p.lineTo(cx - w / 2, y0); return p; };
     const DZ = -18, DW = 5.2, DH = 8.6;
@@ -47,7 +47,7 @@ window.SCENE = {
       const bw = new THREE.Mesh(new THREE.BoxGeometry(24, 16, 1), stone); bw.position.set(0, 8, 21); hall.add(bw); }
     // pillars: fluted jade with gold capitals / bases / bands
     const flutedGeo = (r, h, flutes = 16) => { const g = new THREE.CylinderGeometry(r, r * 1.04, h, 96, 24, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), k = 1 + 0.045 * Math.cos(a * flutes); p.setX(i, x * k); p.setZ(i, z * k); } g.computeVertexNormals(); g.translate(0, h / 2, 0); return g; };
-    const jade = new THREE.MeshPhysicalMaterial({ color: 0xc48a5e, roughness: 0.45, clearcoat: 0.2, clearcoatRoughness: 0.4 });
+    const jade = new THREE.MeshPhysicalMaterial({ color: 0xf4e8d0, roughness: 0.45, clearcoat: 0.2, clearcoatRoughness: 0.4 });
     const pillar = (x, z, r = 0.55, h = 12) => { const g = new THREE.Group(); g.position.set(x, 0, z); hall.add(g); g.add(new THREE.Mesh(flutedGeo(r, h), jade));
       g.add(new THREE.Mesh(lathe([[r * 1.6, 0], [r * 1.6, 0.35], [r * 1.35, 0.45], [r * 1.35, 0.7], [r * 1.15, 0.85], [0, 0.85]]), GOLD));
       const cap = new THREE.Mesh(lathe([[0, 0], [r * 1.05, 0], [r * 1.2, 0.2], [r * 1.5, 0.55], [r * 1.85, 0.8], [r * 1.85, 1.05], [0, 1.05]]), GOLD); cap.position.y = h - 1.05; g.add(cap);
@@ -76,21 +76,21 @@ window.SCENE = {
       const rail = new THREE.Mesh(new THREE.BoxGeometry(28.5, 0.15, 0.4), stone); rail.position.set(0, 1.0, -34); hall.add(rail); }
     // sky: dusk gradient, half-sunk sun, cloud bands, hills, crescent moon, first stars
     const SUN = V3(-0.42, 0.05, -1).normalize();
-    const skyM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: SUN }, t: { value: 0 }, calm: { value: 0 }, sunI: { value: 1 }, moon: { value: V3(-0.45, 0.42, -0.78).normalize() } },
+    const skyM = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: { sun: { value: SUN }, t: { value: 0 }, calm: { value: 0 }, sunI: { value: 1 }, dusk: { value: 0 }, moon: { value: V3(-0.45, 0.42, -0.78).normalize() } },
       vertexShader: `varying vec3 vD; void main(){ vD=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }`,
-      fragmentShader: `uniform vec3 sun, moon; uniform float t, calm, sunI; varying vec3 vD;
+      fragmentShader: `uniform vec3 sun, moon; uniform float t, calm, sunI, dusk; varying vec3 vD;
         float h1(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}
         float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p*=2.1;a*=.5;}return v;}
         void main(){ vec3 d=normalize(vD); float h=d.y; float az=atan(d.x,-d.z);
-          vec3 zen=mix(vec3(0.26,0.28,0.6),vec3(0.3,0.32,0.62),calm), mid=mix(vec3(0.62,0.46,0.72),vec3(0.72,0.55,0.7),calm), hor=mix(vec3(1.3,0.72,0.55),vec3(1.45,0.9,0.6),calm);
+          vec3 zen=mix(vec3(0.16,0.36,0.82),mix(vec3(0.26,0.28,0.6),vec3(0.3,0.32,0.62),calm),dusk), mid=mix(vec3(0.45,0.66,0.95),mix(vec3(0.62,0.46,0.72),vec3(0.72,0.55,0.7),calm),dusk), hor=mix(vec3(1.0,0.95,0.88),mix(vec3(1.3,0.72,0.55),vec3(1.45,0.9,0.6),calm),dusk);
           vec3 c=mix(hor,mid,smoothstep(0.0,0.16,h)); c=mix(c,zen,smoothstep(0.14,0.55,h));
           float sd=max(dot(d,sun),0.); c+=vec3(1.3,0.5,0.15)*pow(sd,60.)+vec3(0.45,0.15,0.08)*pow(sd,8.);
           c+=vec3(4.5,2.6,1.1)*sunI*smoothstep(0.99955,0.99975,sd);
           float cl=fbm(vec2(az*2.2+t*0.01,h*22.)); float band=smoothstep(0.02,0.07,h)*smoothstep(0.32,0.12,h); float cm=smoothstep(0.5,0.75,cl)*band;
-          vec3 ccol=mix(vec3(0.6,0.5,0.75),vec3(1.4,0.8,0.6),pow(sd,3.)*0.8+0.25*smoothstep(0.2,0.05,h)); c=mix(c,ccol,cm*0.85);
+          vec3 ccol=mix(mix(vec3(1.05,1.05,1.08),vec3(0.6,0.5,0.75),dusk),mix(vec3(1.2,1.15,1.05),vec3(1.4,0.8,0.6),dusk),pow(sd,3.)*0.8+0.25*smoothstep(0.2,0.05,h)); c=mix(c,ccol,cm*0.85);
           float st=step(0.9975,h1(floor(d.xz*420.+d.y*300.)))*smoothstep(0.25,0.55,h); c+=vec3(1.2)*st;
           float md=dot(d,moon); float m1=smoothstep(0.99935,0.9995,md); vec3 mo=normalize(moon+vec3(0.012,0.008,0.)); float m2=smoothstep(0.99935,0.9995,dot(d,mo)); c+=vec3(2.2,2.1,1.8)*max(m1-m2,0.)+vec3(0.15,0.12,0.2)*pow(max(md,0.),300.);
-          float hill=0.018+0.02*fbm(vec2(az*3.,1.))+0.012*fbm(vec2(az*9.,4.)); if(h<hill){ c=mix(vec3(0.5,0.46,0.68),vec3(0.75,0.55,0.6),pow(sd,6.)*0.7); }
+          float hill=0.018+0.02*fbm(vec2(az*3.,1.))+0.012*fbm(vec2(az*9.,4.)); if(h<hill){ c=mix(mix(vec3(0.45,0.6,0.75),vec3(0.5,0.46,0.68),dusk),vec3(0.75,0.55,0.6),pow(sd,6.)*0.7*dusk); }
           if(h<0.){ c=vec3(0.45,0.4,0.55); }
           gl_FragColor=vec4(c,1.); }` });
     const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 64, 32), skyM); sky.frustumCulled = false; S.add(sky);
@@ -103,7 +103,7 @@ window.SCENE = {
           d += 16; px = nx; py = ny; ang += (r() - 0.5) * 0.7; if (r() < 0.09 && wd > 2) walk(px, py, ang + (r() < 0.5 ? 0.9 : -0.9), d, Math.floor(len * 0.5), wd * 0.65); } };
       const cx = w / 2, cy = h * 0.52; for (let k = 0; k < 9; k++) walk(cx, cy, k / 9 * TAU + r() * 0.3, 0, 40 + Math.floor(r() * 40), 9); }, false);
     crackTex.wrapS = crackTex.wrapT = THREE.ClampToEdgeWrapping; crackTex.minFilter = THREE.LinearFilter;
-    const sthM = new THREE.MeshPhysicalMaterial({ color: 0xc48a5e, roughness: 0.45, clearcoat: 0.2, clearcoatRoughness: 0.4 }); const crackU = { cT: { value: 0 }, cI: { value: 0 } };
+    const sthM = new THREE.MeshPhysicalMaterial({ color: 0xf4e8d0, roughness: 0.45, clearcoat: 0.2, clearcoatRoughness: 0.4 }); const crackU = { cT: { value: 0 }, cI: { value: 0 } };
     sthM.onBeforeCompile = sh => { sh.uniforms.cMap = { value: crackTex }; sh.uniforms.cT = crackU.cT; sh.uniforms.cI = crackU.cI;
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vCuv;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvCuv=uv;');
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D cMap; uniform float cT, cI; varying vec2 vCuv;')
@@ -152,16 +152,16 @@ window.SCENE = {
     // light: low sun through the door, braziers, sky fill, a movable rim + key for faces
     const sun = new THREE.DirectionalLight(0xffb27a, 5); sun.position.copy(SUN.clone().multiplyScalar(60).setY(12)); sun.target.position.set(0, 0, 0); S.add(sun); S.add(sun.target); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 20, far: 120 }); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
-    const hemi = new THREE.HemisphereLight(0xb8a8e8, 0x4a2a1a, 0.75); S.add(hemi); const fillL = new THREE.DirectionalLight(0x9aa0ff, 0.8); fillL.position.set(20, 10, 30); S.add(fillL);
+    const hemi = new THREE.HemisphereLight(0xfff0e0, 0x8a6a4a, 0.9); S.add(hemi); const fillL = new THREE.DirectionalLight(0x9aa0ff, 0.8); fillL.position.set(20, 10, 30); S.add(fillL);
     const key = new THREE.SpotLight(0xffd0a0, 0, 30, 0.5, 0.8, 1.5); S.add(key); S.add(key.target);
     const rim = new THREE.SpotLight(0xff7a40, 0, 30, 0.5, 0.8, 1.5); S.add(rim); S.add(rim.target);
     const doorShaft = shaft(2.6, 4.5, 26, new THREE.Color(1.0, 0.5, 0.25), 0.22); doorShaft.position.set(0, 4.6, DZ - 0.5); doorShaft.rotation.x = -PI / 2 - 0.12;
     const winShafts = [-7.5, 7.5].map(wx => { const s = shaft(0.8, 2.4, 22, new THREE.Color(1.0, 0.5, 0.3), 0.16); s.position.set(wx, 9.5, DZ); s.rotation.set(-PI / 2 - 0.45, 0, -Math.sign(wx) * 0.18); return s; });
     const floorGlow = new THREE.Mesh(new THREE.PlaneGeometry(6, 22), new THREE.MeshBasicMaterial({ map: canvasTex(64, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,140,70,0.12)'); g.addColorStop(1, 'rgba(255,90,60,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); const g2 = x.createLinearGradient(0, 0, w, 0); g2.addColorStop(0, 'rgba(0,0,0,1)'); g2.addColorStop(0.3, 'rgba(0,0,0,0)'); g2.addColorStop(0.7, 'rgba(0,0,0,0)'); g2.addColorStop(1, 'rgba(0,0,0,1)'); x.globalCompositeOperation = 'destination-out'; x.fillStyle = g2; x.fillRect(0, 0, w, h); }), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
     floorGlow.rotation.x = -PI / 2; floorGlow.position.set(0, 0.02, DZ + 11); S.add(floorGlow);
-    const lights = (o = {}) => { sun.intensity = 3.8; sun.color.set(o.sunCol ?? 0xffb27a); hemi.intensity = o.hemi ?? 0.75; hemi.color.set(0xb8a8e8);
+    const lights = (o = {}) => { sun.intensity = 3.8; hemi.intensity = o.hemi ?? 0.9; hemi.color.set(0xfff0e0);
       braz.forEach(b => { b.userData.pl.intensity = (o.braz ?? 30) * 0.25; }); key.intensity = 0; rim.intensity = 0; crackLight.intensity = 0; glowCore.visible = false; shock.visible = false;
-      doorShaft.visible = false; winShafts.forEach(s => { s.visible = false; }); floorGlow.visible = false; skyM.uniforms.calm.value = o.calm ?? 0; skyM.uniforms.sunI.value = 1; flares.forEach(f => { f.visible = false; });
+      doorShaft.visible = false; winShafts.forEach(s => { s.visible = false; }); floorGlow.visible = false; skyM.uniforms.calm.value = o.calm ?? 0; skyM.uniforms.dusk.value = o.dusk ?? 0.2; sun.color.set(new THREE.Color(0xfff2dc).lerp(new THREE.Color(0xffa060), o.dusk ?? 0.2)); skyM.uniforms.sunI.value = 1; flares.forEach(f => { f.visible = false; });
       emberOn = 0; petalOn = 0; devas.forEach(d => { d.visible = false; }); motes.visible = o.motes ?? true; nsAura.material.opacity = o.aura ?? 0.5;
       sthBody.visible = true; stump.visible = false; crackU.cT.value = 0; crackU.cI.value = 0; updDebris(-1); updSmoke(-1); HK.J.mace.visible = false; HK.head.visible = true; };
     const keyOn = (pos, tgt, i = 40, col = 0xffd0a0) => { key.position.copy(pos); key.target.position.copy(tgt); key.intensity = i * 0.5; key.color.set(col); };
@@ -258,17 +258,17 @@ window.SCENE = {
           C.cam(V3(0.8, 1.4, lerp(PZ + 9, PZ + 6, k)), V3(0, 2.0, DZ), { fov: 36, aper: 0.003, focus: lerp(12, 10, k) }); }
         C.grade({ gain: [1.1, 0.98, 0.9] }); },
       // 9. the threshold at dusk: the sun half-sunk — "neither day nor night"
-      dusk(t, u, s) { lights({ shaft: 0.32, sun: 6 }); stump.visible = true; sthBody.visible = false;
+      dusk(t, u, s) { lights({ dusk: 1, shaft: 0.32, sun: 6 }); stump.visible = true; sthBody.visible = false;
         place(NS, 0, DZ + 0.2, PI); NS.apply(add(POSE.stand, { face: { glow: 0.6 } }), t); NS.root.position.y = 0.7;
         const k = ease(u); C.cam(V3(0.2, lerp(1.2, 2.2, k), DZ + lerp(9, 6, k)), V3(0, lerp(3.2, 6.5, ease(prog(u, 0.45, 1))), lerp(DZ, DZ - 40, ease(prog(u, 0.45, 1)))), { fov: 36 });
         C.HUD = chapter('SANDHYA', 'neither day, nor night', clamp(prog(u, 0.15, 0.3)) * (1 - prog(u, 0.85, 0.98))); C.grade({ bloom: 0.55, bloomT: 1.4 }); },
       // 10. on his lap, on the threshold — silhouette against the sun
-      lap(t, u) { lights({ shaft: 0.3, sun: 6 }); stump.visible = true; sthBody.visible = false;
+      lap(t, u) { lights({ dusk: 1, shaft: 0.3, sun: 6 }); stump.visible = true; sthBody.visible = false;
         place(NS, 0, DZ + 0.1, 0.0, 0.7 + 0.12 - NS.hipsY * 0 ); NS.apply(add(POSE.sit, { face: { glow: 1, angry: 1, snarl: 0.4, look: [0, -0.5] }, neck: [0.35, 0, 0], shL: [-0.35, 0, 0.25], elL: [-0.8, 0, 0], shR: [-0.35, 0, -0.25], elR: [-0.8, 0, 0], curlL: 1.0, curlR: 1.0 }), t); NS.root.position.y = seatY();
         lapHK(t);
         const k = ease(u); C.cam(V3(lerp(-4.2, -3.2, k), 1.5, DZ + lerp(7.5, 5.8, k)), V3(0, 1.9, DZ), { fov: 33 }); C.grade({ vig: 0.45 }); },
       // 11. the claws glint against the sun — white flash — the fallen crown rolls on the marble
-      nails(t, u, s) { lights({ shaft: 0.3, sun: 6 }); stump.visible = true; sthBody.visible = false; const lt = t - s.t0, cutAt = (s.t1 - s.t0) * 0.5;
+      nails(t, u, s) { lights({ dusk: 1, shaft: 0.3, sun: 6 }); stump.visible = true; sthBody.visible = false; const lt = t - s.t0, cutAt = (s.t1 - s.t0) * 0.5;
         if (lt < cutAt) { place(NS, 0, DZ + 0.1, 0, 0); NS.apply(add(POSE.sit, { shR: [-2.6, 0.2, -0.3], elR: [-0.6, 0, 0], wrR: [0.4, 0, 0], curlR: 0.7 - 0.3 * prog(lt, 0.5, cutAt), shL: [-0.9, 0, 0.3], elL: [-0.6, 0, 0], face: { glow: 1.4, angry: 1, snarl: 1, open: 0.5 } }), t);
           NS.root.position.y = seatY();
           NS.root.updateMatrixWorld(true); const hp = NS.hands.R.wr.getWorldPosition(V3(0, 0, 0)); rimOn(V3(hp.x, hp.y + 1, hp.z - 4), hp, 200, 0xffa060); lapHK(t);
@@ -279,7 +279,7 @@ window.SCENE = {
           crown.visible = true; const roll = eo(k); crown.position.set(lerp(-1.4, 0.6, roll), 0.06, DZ + 4.2 + lerp(0, 1.6, roll)); crown.rotation.set(0, 0.4, PI / 2 - roll * 5.0);
           C.cam(crown.position.clone().add(V3(1.0, 0.25, 1.9)), crown.position.clone().add(V3(0, 0.05, 0)), { fov: 30, aper: 0.025, focus: 2.15 }); C.grade({ flash: (1 - sst(0, 0.12, k)) * 0.9, sat: 0.85, gain: [1.05, 0.95, 0.95] }); } },
       // 12. nobody can calm him; little Prahlada walks up and sits at his feet
-      calm(t, u, s) { lights({ shaft: 0.3, sun: 5.5 }); stump.visible = true; sthBody.visible = false; const lt = t - s.t0, dur = s.t1 - s.t0;
+      calm(t, u, s) { lights({ dusk: 1, shaft: 0.3, sun: 5.5 }); stump.visible = true; sthBody.visible = false; const lt = t - s.t0, dur = s.t1 - s.t0;
         place(NS, 0, DZ + 0.1, 0, 0); NS.apply(add(POSE.sit, { face: { glow: 1.2, angry: 1, snarl: 0.5 + 0.3 * Math.sin(t * 3), open: 0.25 }, shL: [-0.5, 0, 0.3], elL: [-1.1, 0, 0], shR: [-0.5, 0, -0.3], elR: [-1.1, 0, 0], curlL: 1.2, curlR: 1.2 }), t);
         NS.root.position.y = seatY();
         emberOn = 1; emberC = V3(0, 0, DZ + 1.5); devas.forEach((d, i) => { d.visible = true; d.position.set((i - 3) * 6, 14 + Math.sin(t * 0.8 + i) * 0.8 + (i % 2) * 4, DZ - 60); });
@@ -290,12 +290,12 @@ window.SCENE = {
           C.cam(V3(0.9, 0.55, DZ + lerp(7.4, 5.0, ease(k))), V3(0, 1.4, DZ), { fov: 36, aper: 0.004, focus: lerp(5, 4, k) }); }
         C.grade({ gain: [1.15, 0.92, 0.88], sat: 1.1 }); },
       // 13. his hand on the child's head — anger melts into compassion (red -> gold, petals)
-      soft(t, u, s) { const k = ease(prog(u, 0.12, 0.75)); lights({ shaft: 0.3 + k * 0.2, sun: 5.5, calm: k, hemiCol: 0x8a6a9a }); stump.visible = true; sthBody.visible = false; petalOn = k > 0.05 ? 1 : 0; petalC = V3(0, 0, DZ + 2.5);
+      soft(t, u, s) { const k = ease(prog(u, 0.12, 0.75)); lights({ dusk: 0.85, shaft: 0.3 + k * 0.2, sun: 5.5, calm: k, hemiCol: 0x8a6a9a }); stump.visible = true; sthBody.visible = false; petalOn = k > 0.05 ? 1 : 0; petalC = V3(0, 0, DZ + 2.5);
         const hp = bless(t, k); const h = headPos(NS); keyOn(V3(h.x + 2.5, h.y + 2, h.z + 4), h, lerp(25, 45, k), k > 0.5 ? 0xffd090 : 0xff8060); rimOn(V3(0, 4, DZ - 4), V3(0, 1.5, DZ + 0.5), 120, k > 0.5 ? 0xffc070 : 0xff7040);
         const mid = h.clone().lerp(hp, 0.45); C.cam(V3(mid.x + lerp(2.4, 1.9, ease(u)), mid.y - 0.1, mid.z + lerp(3.4, 2.7, ease(u))), mid, { fov: 34, aper: 0.008 });
         C.grade({ gain: [lerp(1.12, 1.06, k), lerp(0.92, 1.02, k), lerp(0.88, 0.88, k)], bloom: 0.3 + 0.15 * k }); },
       // 14. pull out through the hall: the broken pillar, two figures in the golden doorway
-      end(t, u) { lights({ shaft: 0.2, sun: 5.5, calm: 1, hemiCol: 0x8a6a9a }); skyM.uniforms.sunI.value = 0.35; stump.visible = true; sthBody.visible = false; petalOn = 1; petalC = V3(0, 0, DZ + 3);
+      end(t, u) { lights({ dusk: 0.85, shaft: 0.2, sun: 5.5, calm: 1, hemiCol: 0x8a6a9a }); skyM.uniforms.sunI.value = 0.35; stump.visible = true; sthBody.visible = false; petalOn = 1; petalC = V3(0, 0, DZ + 3);
         bless(t, 1); nsAura.material.opacity = 0.9; const k = ease(u); C.cam(V3(lerp(2.6, 3.0, k), lerp(1.4, 6.0, k), lerp(DZ + 5.0, PZ + 9, k)), V3(lerp(-0.2, 0, k), lerp(1.7, 2.8, k), DZ), { fov: lerp(34, 40, k), aper: 0.0 });
         C.grade({ gain: [1.08, 1.02, 0.9], bloom: 0.4 }); },
       // 15. end card over the wide shot
@@ -312,6 +312,7 @@ window.SCENE = {
       braz.forEach((b, i) => { b.userData.pl.intensity *= flick(t + i * 1.7); }); };
     const SFX = [['whoosh', 0.2, 0.5], ['bass', Bt('roar') + 0.1, 0.8], ['whoosh', Bt('pillar') - 0.3, 0.5], ['riser', tStrike - 2.4, 0.6], ['thud', tStrike, 1.0], ['bass', tStrike, 0.9], ['riser', tBlow - 2.5, 0.8],
       ['bass', tBlow, 1.0], ['thud', tBlow, 1.0], ['whoosh', tBlow + 0.05, 0.9], ['rustle', tBlow + 0.2, 0.6], ['whoosh', Bt('dusk') - 0.3, 0.4], ['riser', F('nails', 0.5) - 2.0, 0.5], ['bass', F('nails', 0.5), 0.8], ['chime', F('soft', 0.3), 0.6], ['chime', Bt('cta'), 0.5]];
+    C.toonify({ skip: [sky], width: 0.004 });
     return C.finish({ SH, SRC, SFX, onFrame });
   },
 };

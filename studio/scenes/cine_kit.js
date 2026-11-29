@@ -220,9 +220,9 @@ window.CINEMA = (K, T) => {
         const m = new THREE.Mesh(tube(pts, t => o.stache * (0.55 + Math.sin(Math.min(1, t * 1.3) * PI) * 0.7) * (1 - t * 0.6), 10, 30), hairMat(o.hair)); m.castShadow = true; head.add(m); } }
     head.userData = { P, sh, face, eyes, brows, morphs, cav, tongue, teethU, teethL, fangs, mz, my };
     // face controls
-    head.setFace = (t, f = {}) => { const open = clamp(f.open || 0), sm = f.smile || 0, sn = f.snarl || 0;
+    head.setFace = (t, f = {}) => { const open = clamp(f.open || 0) * (C.softMouth ? 0.4 : 1), sm = f.smile || 0, sn = f.snarl || 0;
       morphs.forEach(m => { m.morphTargetInfluences[0] = open; m.morphTargetInfluences[1] = sm; m.morphTargetInfluences[2] = sn; });
-      teethL.position.y = my - 0.06 - open * 0.17; teethU.position.z = tz - 0.05 * (1 - clamp(open * 3)); teethU.visible = teethL.visible = tongue.visible = open > 0.06; teethL.position.z = tz - 0.05 * (1 - clamp(open * 3)); tongue.position.y = my - 0.13 - open * 0.12; cav.scale.y = 0.12 + open * 0.2;
+      teethL.position.y = my - 0.06 - open * 0.17; teethU.position.z = tz - 0.05 * (1 - clamp(open * 3)); teethU.visible = teethL.visible = tongue.visible = open > 0.06 && !C.softMouth; teethL.position.z = tz - 0.05 * (1 - clamp(open * 3)); tongue.position.y = my - 0.13 - open * 0.12; cav.scale.y = 0.12 + open * 0.2;
       if (fangs) fangs.children.forEach(fg => { fg.position.y = my + (fg.userData.up > 0 ? -0.05 + sn * 0.03 : -0.12 - open * 0.2); });
       const blink = (((t + (o.seed || 0) * 1.7) % (o.blinkEvery || 3.6)) < 0.13) ? 1 : 0, cl = clamp(Math.max(f.close || 0, blink));
       const lu = lerp(-0.72 + (f.wide || 0) * -0.2 + (f.angry || 0) * 0.35 + (f.sad || 0) * 0.15, 1.5, cl), ll = lerp(0.72 - (f.squint || 0) * 0.4, 0.05, cl);
@@ -605,6 +605,29 @@ window.CINEMA = (K, T) => {
     quad.material = postMat; R.setRenderTarget(target); R.render(quadScene, quadCam); R.setRenderTarget(null);
     return C.HUD;
   }
+  // ================================================================ TOON + INK OUTLINES (Maddy's reference, 29 Nov 2026: flat cel shading, dark ink lines, painted look)
+  const toonGrad = (() => { const g = new THREE.DataTexture(new Uint8Array([120, 120, 120, 255, 200, 200, 200, 255, 255, 255, 255, 255]), 3, 1, THREE.RGBAFormat); g.magFilter = g.minFilter = THREE.NearestFilter; g.needsUpdate = true; return g; })();
+  const toonCache = new Map();
+  const toToon = m => { if (!m || m.isShaderMaterial || m.isMeshBasicMaterial || m.isSpriteMaterial || m.isPointsMaterial || m.isMeshToonMaterial) return m; if (toonCache.has(m)) return toonCache.get(m);
+    const metal = (m.metalness || 0) > 0.5; const col = new THREE.Color(m.color || 0xffffff); if (metal) col.lerp(new THREE.Color(0xffd36a), 0.3);
+    const t = new THREE.MeshToonMaterial({ color: col, map: m.map || null, vertexColors: !!m.vertexColors, side: m.side, transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest, gradientMap: toonGrad, depthWrite: m.depthWrite,
+      emissive: metal ? new THREE.Color(0x4a3000) : (m.emissive || new THREE.Color(0)), emissiveIntensity: metal ? 1 : (m.emissiveIntensity ?? 1), emissiveMap: m.emissiveMap || null });
+    if (m.onBeforeCompile && m.onBeforeCompile.toString().indexOf('cMap') >= 0) t.onBeforeCompile = m.onBeforeCompile;
+    toonCache.set(m, t); return t; };
+  const outlineMat = (col = 0x2a1a10) => { const m = new THREE.MeshBasicMaterial({ color: col, side: THREE.BackSide }); m.userData.uW = { value: 0.004 };
+    m.onBeforeCompile = sh => { sh.uniforms.uW = m.userData.uW; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uW;').replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed += normalize(normal) * uW;'); };
+    return m; };
+  C.toonify = (o = {}) => { const skip = new Set(o.skip || []), outl = [], isSkip = q => { let p = q; while (p) { if (skip.has(p)) return true; p = p.parent; } return false; };
+    S.traverse(q => { if (!(q.isMesh) || q.isSprite || isSkip(q)) return; q.material = Array.isArray(q.material) ? q.material.map(toToon) : toToon(q.material);
+      const mt = Array.isArray(q.material) ? q.material[0] : q.material; if (!mt || mt.transparent || mt.isShaderMaterial || mt.isMeshBasicMaterial || !q.geometry.attributes.normal) return; outl.push(q); });
+    for (const q of outl) { q.updateMatrixWorld(true); const ws = q.getWorldScale(V3(0, 0, 0)).x || 1, sz = (q.geometry.boundingSphere || (q.geometry.computeBoundingSphere(), q.geometry.boundingSphere)).radius * ws;
+      if (sz < (o.minSize || 0.06)) continue;
+      const om = outlineMat(o.color || 0x241408); const base = (o.width || 0.0035) * Math.min(1.6, Math.max(0.12, sz < 0.15 ? sz / 0.3 : Math.sqrt(sz / 0.3)));
+      let ol; if (q.isSkinnedMesh) { ol = new THREE.SkinnedMesh(q.geometry, om); ol.bind(q.skeleton, q.bindMatrix); ol.bindMode = q.bindMode; } else ol = new THREE.Mesh(q.geometry, om);
+      if (q.morphTargetInfluences) ol.morphTargetInfluences = q.morphTargetInfluences; ol.frustumCulled = false; ol.castShadow = false; ol.receiveShadow = false; ol.userData.isOutline = true;
+      ol.onBeforeRender = (r, s2, cam) => { const wp = q.getWorldPosition(V3(0, 0, 0)); const d = cam.position.distanceTo(wp); om.userData.uW.value = base * Math.min(2.5, Math.max(0.5, d / 3.5)) / (q.getWorldScale(V3(0, 0, 0)).x || 1); };
+      q.add(ol); } };
+
   // ================================================================ timeline
   let SH = null, SRC = null, onFrame = null; const hideables = [];
   C.hideable = (...o) => { hideables.push(...o); return o[0]; };
