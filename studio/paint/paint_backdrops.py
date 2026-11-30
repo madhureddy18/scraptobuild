@@ -46,6 +46,13 @@ SCENES = {
     hills=[([(-80, 1080), (700, 1040), (1500, 1085), (2300, 1030), (3100, 1080), (4180, 1050)], dict(blade=4, foot=120, haze=0.6, swell_scale=(300, 40), rim=0.8)),
            ([(-80, 1200), (900, 1160), (1800, 1210), (2700, 1170), (3600, 1205), (4180, 1180)], dict(blade=6, foot=200, haze=0.35, swell_scale=(400, 60), rim=0.9))],
     trees=(1, [400, 460, 1600, 1660, 2900, 2960, 3700], 50, dict(haze=0.4))),
+  # Gandhara: dusty-rose dawn over snow-dusted peaks (Gandhari's homeland)
+  'gd_rose': dict(palette='lilac', seed=71, sky=dict(stops=[(0.0, '#4a4a98'), (0.3, '#8a7ac0'), (0.52, '#e0a8c0'), (0.66, '#ffc8b0'), (0.74, '#fff0e0')], sun_xy=(1300, 900), glow='#ffe0d0', glow_r=0.25, glow_strength=0.5),
+    clouds=[(2400, 640, 1000, 300, 61, dict(light=(0.75, 0.35, 0.5), warm='#ffc8c0', warm_k=0.5))],
+    hills=[([(-80, 1000), (300, 760), (650, 960), (1000, 700), (1450, 980), (1900, 640), (2350, 960), (2800, 720), (3250, 990), (3700, 690), (4180, 980)], dict(blade=3, foot=120, haze=0.55, swell_scale=(200, 60), rim=1.0)),
+           ([(-80, 1150), (900, 1080), (1800, 1160), (2700, 1090), (3600, 1150), (4180, 1120)], dict(blade=6, foot=200, haze=0.3, swell_scale=(400, 60), rim=0.9)),
+           ([(-80, 1320), (1100, 1290), (2200, 1335), (3300, 1295), (4180, 1325)], dict(blade=9, foot=260, haze=0.12, swell=0.4, swell_scale=(520, 90)))],
+    trees=(1, [300, 360, 1300, 1360, 2400, 2460, 3400, 3460], 50, dict(haze=0.35))),
 }
 names = sys.argv[3:] or list(SCENES)
 for n in names:

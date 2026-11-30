@@ -45,10 +45,15 @@ CHARS = {
                   skin=(0.46, 0.3, 0.2), hair='long', dhoti=(0.35, 0.12, 0.5), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=False, top=(0.35, 0.12, 0.5)),
   'uttara':  dict(mac=dict(gender=0.0, age=0.3, muscle=0.4, weight=0.5, proportions=0.75, height=0.58), race=dict(asian=0.2, caucasian=0.5, african=0.3),
                   skin=(0.66, 0.44, 0.3), hair='long', dhoti=(0.95, 0.6, 0.65), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.75, 0.3), crown='kirita', stache=False, top=(0.95, 0.6, 0.65)),
+  'gandhari': dict(mac=dict(gender=0.0, age=0.4, muscle=0.45, weight=0.5, proportions=0.75, height=0.62), race=dict(asian=0.2, caucasian=0.55, african=0.25),
+                  skin=(0.7, 0.48, 0.34), hair='long', dhoti=(0.55, 0.2, 0.42), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.72, 0.25), crown='kirita', stache=False, top=(0.55, 0.2, 0.42), blindfold=True),
+  'dhritarashtra': dict(mac=dict(gender=1.0, age=0.62, muscle=0.6, weight=0.6, proportions=0.65, height=0.74), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.6, 0.4, 0.26), hair='long', dhoti=(0.85, 0.7, 0.3), dhoti2=(0.6, 0.4, 0.1), sash=(0.5, 0.1, 0.2), crown='kirita', stache=True, beard=True),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
 mac = TS.get_default_macro_info_dict(); mac.update(C['mac']); mac['race'] = C['race']
+if C['mac']['gender'] < 0.5: mac.update(cupsize=0.15, firmness=0.85)   # women: a modest, smooth bust under the blouse
 h = HS.create_human(macro_detail_dict=mac)
 def tgt(name, w):
     p = TGT + name + '.target.gz'
@@ -56,6 +61,7 @@ def tgt(name, w):
     k = TS.load_target(h, p, weight=min(w, 1)); k.slider_max = 3; k.value = w; return k
 # gentle stylisation toward the reference: slightly larger eyes, defined jaw
 for n, w in [('eyes/l-eye-scale-incr', 0.5), ('eyes/r-eye-scale-incr', 0.5), ('head/head-oval', 0.4), ('chin/chin-prominent-incr', 0.2)]: tgt(n, w)
+if C['mac']['gender'] < 0.5: tgt('breast/breast-point-decr', 1.0)   # women: no nipple point under the blouse
 TS.bake_targets(h)
 rig = HS.add_builtin_rig(h, 'game_engine'); rig.name = NAME + '_rig'
 FU = 'expression/units/caucasian/'
@@ -120,18 +126,28 @@ hair = None
 from mathutils import noise as _noise
 def _ss(a, b, x):
     t = min(1.0, max(0.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
-def soft_layer(name, wfun, lift, mat, droop=None, rough=0.004):
+def soft_layer(name, wfun, lift, mat, droop=None, rough=0.004, smooth=0):
     me = h.data.copy(); ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); ob.matrix_world = h.matrix_world
     for vg in h.vertex_groups: ob.vertex_groups.new(name=vg.name)
     bm = bmesh.new(); bm.from_mesh(me); dl = bm.verts.layers.deform.verify(); gi = h.vertex_groups['body'].index; shapes = list(bm.verts.layers.shape.values())
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v[dl].get(gi, 0) < 0.5], context='VERTS'); bm.normal_update()
-    W = {v: wfun(v.co) for v in bm.verts}
+    W = {v: wfun(v.co) for v in bm.verts}; BASE = {v: (v.co.copy(), v.normal.copy()) for v in bm.verts}
     bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(W[v] for v in f.verts) < 0.06], context='FACES'); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
     for v in bm.verts:
         w = W[v]; off = v.normal * (-0.006 + (lift + 0.006) * w + rough * w * _noise.noise(v.co * 90.0))
         if droop: off.z -= droop(v.co) * w
         v.co += off
         for sk in shapes: v[sk] += off
+    if smooth:                                       # fabric: relax the surface so it drapes over the body instead of hugging every contour
+        inner = [v for v in bm.verts if W[v] > 0.5 and not v.is_boundary]
+        for _ in range(smooth):
+            before = {v: v.co.copy() for v in inner}
+            bmesh.ops.smooth_vert(bm, verts=inner, factor=0.6, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+            for v in inner:
+                dd = (v.co - BASE[v][0]).dot(BASE[v][1])
+                if dd < 0.002: v.co += BASE[v][1] * (0.002 - dd)    # stay just outside the skin
+                d = v.co - before[v]
+                for sk in shapes: v[sk] += d
     for f in bm.faces: f.material_index = 0; f.smooth = True
     bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(mat)
     ob.parent = rig; m = ob.modifiers.new('arm', 'ARMATURE'); m.object = rig; return ob
@@ -160,7 +176,28 @@ if C.get('top'):                                       # women: a fitted blouse 
     def wtop(p):
         zlo = _s4.z + (_nk.z - _s4.z) * 0.42; zhi = _nk.z - 0.07
         return _ss(zlo - 0.01, zlo + 0.015, p.z) * _ss(zhi + 0.02, zhi - 0.01, p.z) * _ss(abs(_sh.x) * 1.02, abs(_sh.x) * 0.85, abs(p.x))
-    soft_layer('blouse', wtop, 0.006, topM, rough=0.0)
+    # flatten the bust to a modest, smooth curve (soft clamp of how far the chest comes forward), in the body and its face-shape keys
+    _bm = bmesh.new(); _bm.from_mesh(h.data); _shp = list(_bm.verts.layers.shape.values()); _dl = _bm.verts.layers.deform.verify(); _gi = h.vertex_groups['body'].index
+    _st = [v.co.y for v in _bm.verts if v[_dl].get(_gi, 0) > 0.5 and abs(v.co.x) < 0.012 and abs(v.co.z - (_s4.z + (_nk.z - _s4.z) * 0.62)) < 0.02]
+    _Y0 = min(_st) - 0.018
+    for v in _bm.verts:
+        if v[_dl].get(_gi, 0) < 0.5: continue
+        w = wtop(v.co) * _ss(_nk.y + 0.02, _nk.y - 0.02, v.co.y)
+        e = _Y0 - v.co.y
+        if w <= 0 or e <= -0.02: continue
+        ny = _Y0 - 0.012 * math.tanh(max(e, 0) / 0.012) if e > 0 else v.co.y
+        d = Vector((0, (ny - v.co.y) * w, 0)); v.co += d
+        for sk in _shp: v[sk] += d
+    _bm.to_mesh(h.data); _bm.free(); h.data.update()
+    soft_layer('blouse', wtop, 0.01, topM, rough=0.0, smooth=10)
+    _sx = abs(_sh.x)
+    def wpallu(p):                                   # the saree's pallu: a wide band from the left shoulder across the chest to the right waist, over the blouse
+        ax, az, bx, bz = _sx * 0.85, _nk.z - 0.01, -_sx * 0.75, _s4.z + 0.02
+        dx, dz = bx - ax, bz - az; L2 = dx * dx + dz * dz; t = max(0.0, min(1.0, ((p.x - ax) * dx + (p.z - az) * dz) / L2))
+        dist = math.hypot(p.x - (ax + t * dx), p.z - (az + t * dz))
+        return _ss(0.15, 0.08, dist) * _ss(_s4.z - 0.04, _s4.z, p.z) * _ss(_nk.z + 0.04, _nk.z + 0.0, p.z)
+    pM, _ = P('dhoti_pallu', **{'Base Color': (*C['dhoti'], 1), 'Roughness': 0.65})
+    soft_layer('pallu', wpallu, 0.024, pM, rough=0.0, smooth=50)
 dhoti = extract('helper-tights', 'dhoti', dhotiM)
 ank = joint('joint-l-ankle')[0].z; wz = joint('joint-spine-4')[0].z + 0.02
 bm = bmesh.new(); bm.from_mesh(dhoti.data); bm.normal_update()
@@ -244,6 +281,19 @@ elif C['crown'] == 'turban':
 if C.get('beard'):                                     # a full beard: the chin/jaw skin lifted off the face, skinned like the body
     pass
 
+if C.get('blindfold'):                                     # Gandhari's folded cloth band over the eyes (object 'blindfold', toggled in the scene)
+    bfM, _ = P('sash_blindfold', **{'Base Color': (0.92, 0.88, 0.8, 1), 'Roughness': 0.7})
+    _hc = joint('joint-head')[0]; _ez = joint('helper-l-eye')[0].z; _bands = []
+    for dz in (-0.009, 0.0, 0.009):
+        pts = []
+        for i in range(40):
+            a = i / 40 * 2 * math.pi; d = Vector((math.sin(a), -math.cos(a), 0)); o = Vector((_hc.x, _hc.y + 0.01, _ez + dz))
+            hit, loc, nrm, *_ = sc.ray_cast(dg, o + d * 0.3, -d)
+            if hit: pts.append(loc + d * 0.007)
+        _bands.append(curve_mesh('blindfold_%d' % len(_bands), pts, 0.0065, bfM, 'head', closed=True))
+    bpy.ops.object.select_all(action='DESELECT')
+    for b in _bands: b.select_set(True)
+    bpy.context.view_layer.objects.active = _bands[0]; bpy.ops.object.join(); _bands[0].name = 'blindfold'
 # jewellery + waist sash via ray-cast wraps around the torso
 nk, _ = joint('joint-neck'); s4, _ = joint('joint-spine-4')
 def wrap(z, off, drop=0.0, n=32):
