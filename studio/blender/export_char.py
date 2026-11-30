@@ -57,6 +57,8 @@ CHARS = {
                   skin=(0.6, 0.4, 0.26), hair='long', dhoti=(0.1, 0.45, 0.35), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=False, top=(0.1, 0.45, 0.35)),
   'narada':  dict(mac=dict(gender=1.0, age=0.6, muscle=0.45, weight=0.45, proportions=0.65, height=0.68), race=dict(asian=0.2, caucasian=0.5, african=0.3),
                   skin=(0.66, 0.46, 0.3), hair='white', dhoti=(0.98, 0.95, 0.9), dhoti2=(0.85, 0.8, 0.7), sash=(0.95, 0.65, 0.2), crown='none', stache=True, beard=True),
+  'indra':   dict(mac=dict(gender=1.0, age=0.45, muscle=0.7, weight=0.5, proportions=0.7, height=0.75), race=dict(asian=0.2, caucasian=0.55, african=0.25),
+                  skin=(0.72, 0.5, 0.34), hair='long', dhoti=(0.95, 0.92, 0.85), dhoti2=(0.9, 0.7, 0.2), sash=(0.2, 0.35, 0.85), crown='kirita', stache=True),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -92,6 +94,24 @@ def _lips():
     return dict(top=max(p.z for p in pts), w=max(abs(p.x) for p in pts), y=min(p.y for p in pts))
 LIPS = _lips()
 BEARD = None
+# the nipple vertices sit outside MakeHuman's 'body' group: fold them in so every body-derived layer (skin, blouse, pallu) includes them
+_bg = h.vertex_groups['body']; _nv = [v.index for v in h.data.vertices if any(h.vertex_groups[g.group].name in ('nipple', 'nippleTip') and g.weight > 0 for g in v.groups)]
+if _nv: _bg.add(_nv, 1.0, 'REPLACE')
+if _nv and C['mac']['gender'] < 0.5:              # women: smooth the nipple area flat (it otherwise shows through every cloth layer derived from the skin)
+    _bm = bmesh.new(); _bm.from_mesh(h.data); _bm.verts.ensure_lookup_table(); _shp = list(_bm.verts.layers.shape.values())
+    _cs = []
+    for sgn in (1, -1):
+        _p = [h.data.vertices[i].co for i in _nv if h.data.vertices[i].co.x * sgn > 0]
+        if _p: _cs.append(sum(_p, Vector()) / len(_p))
+    _area = [v for v in _bm.verts if any((v.co - c).length < 0.045 for c in _cs)]
+    _bnd = set(v for v in _area if any((v.co - c).length > 0.035 for c in _cs if (v.co - c).length < 0.045))
+    _in = [v for v in _area if v not in _bnd]
+    for _ in range(80):
+        _b = {v: v.co.copy() for v in _in}; bmesh.ops.smooth_vert(_bm, verts=_in, factor=1.0, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        for v in _in:
+            d = v.co - _b[v]
+            for sk in _shp: v[sk] += d
+    _bm.to_mesh(h.data); _bm.free(); h.data.update(); print('nipple area smoothed', len(_in))
 for _n in ['helper-l-eye', 'helper-r-eye', 'joint-l-ankle', 'joint-spine-4', 'joint-mouth', 'joint-head', 'joint-jaw', 'joint-neck', 'joint-l-elbow', 'joint-r-elbow', 'joint-l-shoulder', 'joint-r-shoulder']: joint(_n)
 
 def P(name, **k):
@@ -187,17 +207,23 @@ if C.get('top'):                                       # women: a fitted blouse 
     # flatten the bust to a modest, smooth curve (soft clamp of how far the chest comes forward), in the body and its face-shape keys
     _bm = bmesh.new(); _bm.from_mesh(h.data); _shp = list(_bm.verts.layers.shape.values()); _dl = _bm.verts.layers.deform.verify(); _gi = h.vertex_groups['body'].index
     _st = [v.co.y for v in _bm.verts if v[_dl].get(_gi, 0) > 0.5 and abs(v.co.x) < 0.012 and abs(v.co.z - (_s4.z + (_nk.z - _s4.z) * 0.62)) < 0.02]
-    _Y0 = min(_st) - 0.018
+    _Y0 = min(_st) - 0.012
     for v in _bm.verts:
         if v[_dl].get(_gi, 0) < 0.5: continue
         w = wtop(v.co) * _ss(_nk.y + 0.02, _nk.y - 0.02, v.co.y)
         e = _Y0 - v.co.y
         if w <= 0 or e <= -0.02: continue
-        ny = _Y0 - 0.012 * math.tanh(max(e, 0) / 0.012) if e > 0 else v.co.y
+        ny = _Y0 - 0.003 * math.tanh(max(e, 0) / 0.003) if e > 0 else v.co.y
         d = Vector((0, (ny - v.co.y) * w, 0)); v.co += d
         for sk in _shp: v[sk] += d
+    _vs = [v for v in _bm.verts if v[_dl].get(_gi, 0) > 0.5 and wtop(v.co) > 0.2 and v.co.y < _nk.y]
+    for _ in range(25):
+        _b = {v: v.co.copy() for v in _vs}; bmesh.ops.smooth_vert(_bm, verts=_vs, factor=0.6, use_axis_x=True, use_axis_y=True, use_axis_z=True)
+        for v in _vs:
+            d = v.co - _b[v]
+            for sk in _shp: v[sk] += d
     _bm.to_mesh(h.data); _bm.free(); h.data.update()
-    soft_layer('blouse', wtop, 0.01, topM, rough=0.0, smooth=10)
+    soft_layer('blouse', wtop, 0.008, topM, rough=0.0)
     _sx = abs(_sh.x)
     def wpallu(p):                                   # the saree's pallu: a wide band from the left shoulder across the chest to the right waist, over the blouse
         ax, az, bx, bz = _sx * 0.85, _nk.z - 0.01, -_sx * 0.75, _s4.z + 0.02
@@ -205,7 +231,7 @@ if C.get('top'):                                       # women: a fitted blouse 
         dist = math.hypot(p.x - (ax + t * dx), p.z - (az + t * dz))
         return _ss(0.15, 0.08, dist) * _ss(_s4.z - 0.04, _s4.z, p.z) * _ss(_nk.z + 0.04, _nk.z + 0.0, p.z)
     pM, _ = P('dhoti_pallu', **{'Base Color': (*C['dhoti'], 1), 'Roughness': 0.65})
-    soft_layer('pallu', wpallu, 0.024, pM, rough=0.0, smooth=50)
+    soft_layer('pallu', wpallu, 0.016, pM, rough=0.0)
 dhoti = extract('helper-tights', 'dhoti', dhotiM)
 ank = joint('joint-l-ankle')[0].z; wz = joint('joint-spine-4')[0].z + 0.02
 bm = bmesh.new(); bm.from_mesh(dhoti.data); bm.normal_update()
@@ -319,6 +345,10 @@ for sg in (1, -1):
         side = 'l' if sg > 0 else 'r'; ec, _ = joint(arm % side); sc_, _ = joint('joint-%s-shoulder' % side); p = sc_.lerp(ec, 0.35)
         bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.007, location=p); t = bpy.context.object; t.rotation_euler = (Vector((0, 0, 1)).rotation_difference(ec - sc_)).to_euler(); t.data.materials.append(gold); to_bone(t, bone % side)
 
+# export: drop MakeHuman's stored custom normals (they still carry the original anatomy shading after we reshape the chest / derive cloth layers)
+for o in bpy.data.objects:
+    if o.type == 'MESH' and o.data.has_custom_normals:
+        bpy.context.view_layer.objects.active = o; bpy.ops.mesh.customdata_custom_splitnormals_clear()
 # export
 for o in bpy.data.objects: o.select_set(o.type in ('MESH', 'ARMATURE'))
 bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_selection=True, export_skins=True, export_morph=True, export_morph_normal=False, export_apply=True, export_animations=False, export_yup=True)
