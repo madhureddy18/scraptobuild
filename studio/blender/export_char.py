@@ -59,6 +59,8 @@ CHARS = {
                   skin=(0.66, 0.46, 0.3), hair='white', dhoti=(0.98, 0.95, 0.9), dhoti2=(0.85, 0.8, 0.7), sash=(0.95, 0.65, 0.2), crown='none', stache=True, beard=True),
   'indra':   dict(mac=dict(gender=1.0, age=0.45, muscle=0.7, weight=0.5, proportions=0.7, height=0.75), race=dict(asian=0.2, caucasian=0.55, african=0.25),
                   skin=(0.72, 0.5, 0.34), hair='long', dhoti=(0.95, 0.92, 0.85), dhoti2=(0.9, 0.7, 0.2), sash=(0.2, 0.35, 0.85), crown='kirita', stache=True),
+  'narasimha': dict(mac=dict(gender=1.0, age=0.5, muscle=1.0, weight=0.65, proportions=0.6, height=1.0), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.9, 0.62, 0.26), hair='long', dhoti=(0.98, 0.78, 0.12), dhoti2=(0.9, 0.5, 0.05), sash=(0.85, 0.1, 0.08), crown='none', stache=False),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
