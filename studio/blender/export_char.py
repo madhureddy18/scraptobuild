@@ -19,6 +19,10 @@ CHARS = {
                   skin=(0.6, 0.36, 0.22), hair='long', dhoti=(0.93, 0.9, 0.82), dhoti2=(0.8, 0.65, 0.3), sash=(0.1, 0.25, 0.6), crown='kirita', stache=False),
   'krishna': dict(mac=dict(gender=1.0, age=0.42, muscle=0.55, weight=0.5, proportions=0.7, height=0.65), race=dict(asian=0.25, caucasian=0.45, african=0.3),
                   skin=(0.36, 0.5, 0.8), hair='long', dhoti=(0.98, 0.78, 0.08), dhoti2=(0.9, 0.5, 0.05), sash=(0.8, 0.15, 0.08), crown='kirita', stache=False, feather=True),
+  'bhishma': dict(mac=dict(gender=1.0, age=0.9, muscle=0.55, weight=0.5, proportions=0.65, height=0.75), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.62, 0.4, 0.27), hair='white', dhoti=(0.97, 0.96, 0.93), dhoti2=(0.85, 0.8, 0.7), sash=(0.85, 0.7, 0.3), crown='kirita', stache=True, beard=True),
+  'yudhishthira': dict(mac=dict(gender=1.0, age=0.55, muscle=0.55, weight=0.55, proportions=0.65, height=0.66), race=dict(asian=0.2, caucasian=0.45, african=0.35),
+                  skin=(0.58, 0.36, 0.22), hair='long', dhoti=(0.95, 0.88, 0.72), dhoti2=(0.8, 0.6, 0.3), sash=(0.5, 0.08, 0.12), crown='kirita', stache=True),
   'shalya':  dict(mac=dict(gender=1.0, age=0.78, muscle=0.5, weight=0.6, proportions=0.6, height=0.6), race=dict(asian=0.2, caucasian=0.45, african=0.35),
                   skin=(0.5, 0.3, 0.18), hair='white', dhoti=(0.95, 0.93, 0.88), dhoti2=(0.8, 0.75, 0.6), sash=(0.55, 0.32, 0.12), crown='turban', stache=True, beard=True),
 }
@@ -53,6 +57,7 @@ def _lips():
     gi = h.vertex_groups['lips'].index; pts = [h.matrix_world @ v.co for v in h.data.vertices if any(g.group == gi and g.weight > 0.5 for g in v.groups)]
     return dict(top=max(p.z for p in pts), w=max(abs(p.x) for p in pts), y=min(p.y for p in pts))
 LIPS = _lips()
+BEARD = None
 for _n in ['helper-l-eye', 'helper-r-eye', 'joint-l-ankle', 'joint-spine-4', 'joint-mouth', 'joint-head', 'joint-jaw', 'joint-neck', 'joint-l-elbow', 'joint-r-elbow', 'joint-l-shoulder', 'joint-r-shoulder']: joint(_n)
 
 def P(name, **k):
@@ -90,20 +95,45 @@ def extract(group, name, mat):
     ob.parent = rig; m = ob.modifiers.new('arm', 'ARMATURE'); m.object = rig; return ob
 
 hair = None
+# soft hair layers: a copy of the face/scalp skin (with the face shape keys, so it follows the mouth) pushed out by a smooth weight w(p);
+# where w is small the layer sinks just under the skin, so the visible hairline is a smooth contour instead of jagged polygon edges
+from mathutils import noise as _noise
+def _ss(a, b, x):
+    t = min(1.0, max(0.0, (x - a) / (b - a))); return t * t * (3 - 2 * t)
+def soft_layer(name, wfun, lift, mat, droop=None, rough=0.004):
+    me = h.data.copy(); ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob); ob.matrix_world = h.matrix_world
+    for vg in h.vertex_groups: ob.vertex_groups.new(name=vg.name)
+    bm = bmesh.new(); bm.from_mesh(me); dl = bm.verts.layers.deform.verify(); gi = h.vertex_groups['body'].index; shapes = list(bm.verts.layers.shape.values())
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v[dl].get(gi, 0) < 0.5], context='VERTS'); bm.normal_update()
+    W = {v: wfun(v.co) for v in bm.verts}
+    bmesh.ops.delete(bm, geom=[f for f in bm.faces if max(W[v] for v in f.verts) < 0.06], context='FACES'); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
+    for v in bm.verts:
+        w = W[v]; off = v.normal * (-0.006 + (lift + 0.006) * w + rough * w * _noise.noise(v.co * 90.0))
+        if droop: off.z -= droop(v.co) * w
+        v.co += off
+        for sk in shapes: v[sk] += off
+    for f in bm.faces: f.material_index = 0; f.smooth = True
+    bm.to_mesh(me); bm.free(); me.materials.clear(); me.materials.append(mat)
+    ob.parent = rig; m = ob.modifiers.new('arm', 'ARMATURE'); m.object = rig; return ob
+if C.get('beard'):
+    nkz = joint('joint-neck')[0].z; hcy = joint('joint-head')[0].y; lw, lt = LIPS['w'], LIPS['top']
+    def wbeard(p):
+        ax = abs(p.x); ztop = lt + 0.004 + 0.04 * _ss(lw * 1.5, lw * 2.7, ax)
+        w = _ss(ztop + 0.01, ztop - 0.03, p.z) * _ss(nkz - 0.04, nkz + 0.02, p.z) * _ss(hcy + 0.03, hcy - 0.03, p.y)
+        lip = (1 - _ss(lw * 0.8, lw * 1.5, ax)) * _ss(lt - 0.05, lt - 0.025, p.z)
+        return w * (1 - lip)
+    BEARD = soft_layer('beard', wbeard, 0.012, hairM, droop=lambda p: 0.01 * _ss(lt - 0.03, lt - 0.08, p.z) * (1 - _ss(lw * 1.2, lw * 2.6, abs(p.x))))
 if C['hair'] in ('long', 'white'):
     hair = extract('helper-hair', 'hair', hairM)
     hc0, _ = joint('joint-head'); ey, _ = joint('helper-l-eye')
     bm = bmesh.new(); bm.from_mesh(hair.data)        # keep the long hair behind the ears; the face side is cleared
     bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < hc0.y + 0.015 and v.co.z < ey.z + 0.05], context='VERTS'); bm.to_mesh(hair.data); bm.free()
     sol = hair.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.006; sol.offset = 1
-    cap = extract('body', 'haircap', hairM)          # a scalp cap with a clean hairline above the forehead
-    bm = bmesh.new(); bm.from_mesh(cap.data); bm.normal_update()
-    def keep(p):
-        if p.z < hc0.z - 0.02: return False
-        return p.z > ey.z + 0.045 - abs(p.x) * 0.25 if p.y < hc0.y - 0.02 else p.z > ey.z - 0.03 + (p.y - hc0.y) * 0.3
-    bmesh.ops.delete(bm, geom=[f for f in bm.faces if not keep(f.calc_center_median())], context='FACES'); bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS')
-    for v in bm.verts: v.co += v.normal * 0.006
-    bm.to_mesh(cap.data); bm.free(); cs = cap.modifiers.new('sol', 'SOLIDIFY'); cs.thickness = 0.008; cs.offset = 1
+    def wcap(p):                                     # scalp: a smooth hairline above the forehead, down to the nape at the back
+        zf = ey.z + 0.05 - abs(p.x) * 0.25; zs = ey.z - 0.03 + max(0.0, p.y - hc0.y) * 0.3; tb = _ss(hc0.y - 0.05, hc0.y + 0.01, p.y)
+        zl = zf * (1 - tb) + zs * tb
+        return _ss(zl - 0.008, zl + 0.018, p.z)
+    cap = soft_layer('haircap', wcap, 0.011, hairM, rough=0.003)
 dhoti = extract('helper-tights', 'dhoti', dhotiM)
 ank = joint('joint-l-ankle')[0].z; wz = joint('joint-spine-4')[0].z + 0.02
 bm = bmesh.new(); bm.from_mesh(dhoti.data); bm.normal_update()
@@ -179,8 +209,8 @@ if C['crown'] == 'kirita':
 elif C['crown'] == 'turban':
     for i in range(4):
         bpy.ops.mesh.primitive_torus_add(major_radius=hr * (1.0 - i * 0.12), minor_radius=hr * 0.22, location=(hc.x, hc.y + 0.01, top - hr * 0.45 + i * hr * 0.28)); t = bpy.context.object; t.scale = (1, 1.12, 1); t.data.materials.append(turbM); bpy.ops.object.shade_smooth(); to_bone(t, 'head')
-if C.get('beard'):
-    jc, _ = joint('joint-jaw'); bpy.ops.mesh.primitive_uv_sphere_add(radius=0.045, location=(jc.x, jc.y - 0.06, jc.z - 0.045)); b = bpy.context.object; b.scale = (0.9, 0.55, 1.3); b.data.materials.append(hairM); bpy.ops.object.shade_smooth(); to_bone(b, 'head')
+if C.get('beard'):                                     # a full beard: the chin/jaw skin lifted off the face, skinned like the body
+    pass
 
 # jewellery + waist sash via ray-cast wraps around the torso
 nk, _ = joint('joint-neck'); s4, _ = joint('joint-spine-4')
