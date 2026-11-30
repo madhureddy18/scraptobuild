@@ -49,6 +49,14 @@ CHARS = {
                   skin=(0.7, 0.48, 0.34), hair='long', dhoti=(0.55, 0.2, 0.42), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.72, 0.25), crown='kirita', stache=False, top=(0.55, 0.2, 0.42), blindfold=True),
   'dhritarashtra': dict(mac=dict(gender=1.0, age=0.62, muscle=0.6, weight=0.6, proportions=0.65, height=0.74), race=dict(asian=0.2, caucasian=0.5, african=0.3),
                   skin=(0.6, 0.4, 0.26), hair='long', dhoti=(0.85, 0.7, 0.3), dhoti2=(0.6, 0.4, 0.1), sash=(0.5, 0.1, 0.2), crown='kirita', stache=True, beard=True),
+  'hiranyakashipu': dict(mac=dict(gender=1.0, age=0.55, muscle=0.95, weight=0.6, proportions=0.6, height=0.95), race=dict(asian=0.1, caucasian=0.3, african=0.6),
+                  skin=(0.36, 0.22, 0.15), hair='long', dhoti=(0.55, 0.05, 0.08), dhoti2=(0.2, 0.05, 0.05), sash=(0.95, 0.7, 0.2), crown='kirita', stache=True, beard=False),
+  'prahlada': dict(mac=dict(gender=1.0, age=0.16, muscle=0.5, weight=0.5, proportions=0.6, height=0.5), race=dict(asian=0.2, caucasian=0.45, african=0.35),
+                  skin=(0.62, 0.42, 0.28), hair='long', dhoti=(0.98, 0.78, 0.15), dhoti2=(0.9, 0.5, 0.05), sash=(0.9, 0.3, 0.1), crown='none', stache=False),
+  'kayadhu': dict(mac=dict(gender=0.0, age=0.4, muscle=0.45, weight=0.5, proportions=0.7, height=0.6), race=dict(asian=0.2, caucasian=0.45, african=0.35),
+                  skin=(0.6, 0.4, 0.26), hair='long', dhoti=(0.1, 0.45, 0.35), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=False, top=(0.1, 0.45, 0.35)),
+  'narada':  dict(mac=dict(gender=1.0, age=0.6, muscle=0.45, weight=0.45, proportions=0.65, height=0.68), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.66, 0.46, 0.3), hair='white', dhoti=(0.98, 0.95, 0.9), dhoti2=(0.85, 0.8, 0.7), sash=(0.95, 0.65, 0.2), crown='none', stache=True, beard=True),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene

@@ -53,6 +53,11 @@ SCENES = {
            ([(-80, 1150), (900, 1080), (1800, 1160), (2700, 1090), (3600, 1150), (4180, 1120)], dict(blade=6, foot=200, haze=0.3, swell_scale=(400, 60), rim=0.9)),
            ([(-80, 1320), (1100, 1290), (2200, 1335), (3300, 1295), (4180, 1325)], dict(blade=9, foot=260, haze=0.12, swell=0.4, swell_scale=(520, 90)))],
     trees=(1, [300, 360, 1300, 1360, 2400, 2460, 3400, 3460], 50, dict(haze=0.35))),
+  # Mandara: bleached bone-white sky over scorched ochre ridges (Hiranyakashipu's tapas)
+  'nr_ochre': dict(palette='saffron', seed=81, sky=dict(stops=[(0.0, '#c89a5a'), (0.35, '#e8c48a'), (0.6, '#f6e6c8'), (0.74, '#fff6e6')], sun_xy=(2000, 300), glow='#fffaf0', glow_r=0.35, glow_strength=0.8),
+    hills=[([(-80, 1000), (500, 820), (900, 940), (1400, 700), (1900, 930), (2400, 760), (2900, 950), (3400, 800), (3900, 960), (4180, 900)], dict(blade=3, foot=120, haze=0.45, swell_scale=(200, 60), rim=0.4)),
+           ([(-80, 1160), (900, 1100), (1800, 1170), (2700, 1110), (3600, 1160), (4180, 1130)], dict(blade=6, foot=200, haze=0.25, swell_scale=(400, 60))),
+           ([(-80, 1320), (1100, 1290), (2200, 1335), (3300, 1295), (4180, 1325)], dict(blade=9, foot=260, haze=0.1, swell=0.4, swell_scale=(520, 90)))]),
 }
 names = sys.argv[3:] or list(SCENES)
 for n in names:
