@@ -35,6 +35,16 @@ CHARS = {
                   skin=(0.62, 0.4, 0.26), hair='long', dhoti=(0.72, 0.06, 0.14), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=False, top=(0.72, 0.06, 0.14)),
   'gayatri': dict(mac=dict(gender=0.0, age=0.32, muscle=0.45, weight=0.45, proportions=0.75, height=0.58), race=dict(asian=0.2, caucasian=0.5, african=0.3),
                   skin=(0.66, 0.44, 0.3), hair='long', dhoti=(0.95, 0.72, 0.1), dhoti2=(0.1, 0.5, 0.3), sash=(0.1, 0.55, 0.35), crown='kirita', stache=False, top=(0.1, 0.5, 0.3)),
+  'ashwatthama': dict(mac=dict(gender=1.0, age=0.5, muscle=0.75, weight=0.5, proportions=0.7, height=0.72), race=dict(asian=0.2, caucasian=0.45, african=0.35),
+                  skin=(0.56, 0.34, 0.2), hair='long', dhoti=(0.25, 0.3, 0.32), dhoti2=(0.2, 0.2, 0.2), sash=(0.55, 0.1, 0.1), crown='kirita', stache=True, gem=True),
+  'drona':   dict(mac=dict(gender=1.0, age=0.85, muscle=0.6, weight=0.5, proportions=0.65, height=0.7), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.6, 0.38, 0.24), hair='white', dhoti=(0.95, 0.6, 0.2), dhoti2=(0.8, 0.4, 0.1), sash=(0.9, 0.85, 0.75), crown='none', stache=True, beard=True),
+  'vyasa':   dict(mac=dict(gender=1.0, age=0.95, muscle=0.4, weight=0.45, proportions=0.6, height=0.68), race=dict(asian=0.15, caucasian=0.35, african=0.5),
+                  skin=(0.4, 0.26, 0.17), hair='white', dhoti=(0.85, 0.5, 0.2), dhoti2=(0.7, 0.35, 0.1), sash=(0.85, 0.5, 0.2), crown='none', stache=True, beard=True),
+  'draupadi': dict(mac=dict(gender=0.0, age=0.45, muscle=0.45, weight=0.5, proportions=0.75, height=0.62), race=dict(asian=0.2, caucasian=0.4, african=0.4),
+                  skin=(0.46, 0.3, 0.2), hair='long', dhoti=(0.35, 0.12, 0.5), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=False, top=(0.35, 0.12, 0.5)),
+  'uttara':  dict(mac=dict(gender=0.0, age=0.3, muscle=0.4, weight=0.5, proportions=0.75, height=0.58), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.66, 0.44, 0.3), hair='long', dhoti=(0.95, 0.6, 0.65), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.75, 0.3), crown='kirita', stache=False, top=(0.95, 0.6, 0.65)),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -211,6 +221,11 @@ if C.get('stache'):
     for sg in (1, -1):
         pts = [onface(sg * (0.002 + k * lx * 0.32), lz + 0.007 - 0.0035 * max(0, k - 1.5), LIPS['y'], 0.0025) for k in range(5)]
         curve_mesh('stache_%d' % sg, pts, 0.0032, hairM, 'head', radii=[1.1, 1.3, 1.2, 0.9, 0.35])
+if C.get('gem'):                                          # Ashwatthama's forehead gem: a glowing cyan jewel between the brows
+    gemM, gb = P('gem', **{'Base Color': (0.5, 0.95, 1.0, 1), 'Roughness': 0.05, 'Emission Color': (0.4, 0.95, 1.0, 1), 'Emission Strength': 4.0})
+    _ec = (joint('helper-l-eye')[0] + joint('helper-r-eye')[0]) / 2; _er = joint('helper-l-eye')[1]
+    _gp = onface(0.0, _ec.z + _er * 2.4, _ec.y, 0.004)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16, radius=_er * 0.55, location=_gp); gm = bpy.context.object; gm.scale = (1, 0.6, 1.25); gm.data.materials.append(gemM); bpy.ops.object.shade_smooth(); to_bone(gm, 'head')
 # crown / turban on the head bone
 hc, _ = joint('joint-head'); top = max(v.co.z for v in h.data.vertices); hr = (top - hc.z) * 0.62
 if C['crown'] == 'kirita':
