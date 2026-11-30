@@ -61,6 +61,12 @@ CHARS = {
                   skin=(0.72, 0.5, 0.34), hair='long', dhoti=(0.95, 0.92, 0.85), dhoti2=(0.9, 0.7, 0.2), sash=(0.2, 0.35, 0.85), crown='kirita', stache=True),
   'narasimha': dict(mac=dict(gender=1.0, age=0.5, muscle=1.0, weight=0.65, proportions=0.6, height=1.0), race=dict(asian=0.2, caucasian=0.5, african=0.3),
                   skin=(0.9, 0.62, 0.26), hair='long', dhoti=(0.98, 0.78, 0.12), dhoti2=(0.9, 0.5, 0.05), sash=(0.85, 0.1, 0.08), crown='none', stache=False),
+  'shakuni': dict(mac=dict(gender=1.0, age=0.6, muscle=0.35, weight=0.35, proportions=0.6, height=0.66), race=dict(asian=0.2, caucasian=0.55, african=0.25),
+                  skin=(0.68, 0.48, 0.32), hair='long', dhoti=(0.45, 0.08, 0.1), dhoti2=(0.2, 0.05, 0.05), sash=(0.3, 0.25, 0.1), crown='turban', stache=True),
+  'duryodhana': dict(mac=dict(gender=1.0, age=0.45, muscle=0.85, weight=0.6, proportions=0.65, height=0.8), race=dict(asian=0.2, caucasian=0.45, african=0.35),
+                  skin=(0.55, 0.34, 0.2), hair='long', dhoti=(0.9, 0.7, 0.15), dhoti2=(0.6, 0.1, 0.1), sash=(0.6, 0.08, 0.1), crown='kirita', stache=True),
+  'subala':  dict(mac=dict(gender=1.0, age=0.85, muscle=0.35, weight=0.35, proportions=0.6, height=0.68), race=dict(asian=0.2, caucasian=0.55, african=0.25),
+                  skin=(0.68, 0.48, 0.32), hair='white', dhoti=(0.6, 0.55, 0.48), dhoti2=(0.4, 0.35, 0.3), sash=(0.4, 0.3, 0.2), crown='none', stache=True, beard=True),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
