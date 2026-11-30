@@ -25,6 +25,16 @@ CHARS = {
                   skin=(0.58, 0.36, 0.22), hair='long', dhoti=(0.95, 0.88, 0.72), dhoti2=(0.8, 0.6, 0.3), sash=(0.5, 0.08, 0.12), crown='kirita', stache=True),
   'shalya':  dict(mac=dict(gender=1.0, age=0.78, muscle=0.5, weight=0.6, proportions=0.6, height=0.6), race=dict(asian=0.2, caucasian=0.45, african=0.35),
                   skin=(0.5, 0.3, 0.18), hair='white', dhoti=(0.95, 0.93, 0.88), dhoti2=(0.8, 0.75, 0.6), sash=(0.55, 0.32, 0.12), crown='turban', stache=True, beard=True),
+  'brahma':  dict(mac=dict(gender=1.0, age=0.85, muscle=0.5, weight=0.55, proportions=0.65, height=0.72), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.7, 0.46, 0.28), hair='white', dhoti=(0.85, 0.22, 0.1), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.75, 0.25), crown='kirita', stache=True, beard=True),
+  'vishnu':  dict(mac=dict(gender=1.0, age=0.45, muscle=0.6, weight=0.5, proportions=0.7, height=0.72), race=dict(asian=0.25, caucasian=0.45, african=0.3),
+                  skin=(0.3, 0.45, 0.78), hair='long', dhoti=(0.98, 0.8, 0.1), dhoti2=(0.9, 0.5, 0.05), sash=(0.85, 0.1, 0.1), crown='kirita', stache=False),
+  'shiva':   dict(mac=dict(gender=1.0, age=0.45, muscle=0.75, weight=0.5, proportions=0.7, height=0.74), race=dict(asian=0.2, caucasian=0.45, african=0.35),
+                  skin=(0.62, 0.68, 0.76), hair='long', dhoti=(0.72, 0.48, 0.22), dhoti2=(0.4, 0.25, 0.1), sash=(0.3, 0.3, 0.35), crown='none', stache=False),
+  'savitri': dict(mac=dict(gender=0.0, age=0.42, muscle=0.45, weight=0.5, proportions=0.7, height=0.6), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.62, 0.4, 0.26), hair='long', dhoti=(0.72, 0.06, 0.14), dhoti2=(0.9, 0.6, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=False, top=(0.72, 0.06, 0.14)),
+  'gayatri': dict(mac=dict(gender=0.0, age=0.32, muscle=0.45, weight=0.45, proportions=0.75, height=0.58), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.66, 0.44, 0.3), hair='long', dhoti=(0.95, 0.72, 0.1), dhoti2=(0.1, 0.5, 0.3), sash=(0.1, 0.55, 0.35), crown='kirita', stache=False, top=(0.1, 0.5, 0.3)),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
@@ -134,6 +144,13 @@ if C['hair'] in ('long', 'white'):
         zl = zf * (1 - tb) + zs * tb
         return _ss(zl - 0.008, zl + 0.018, p.z)
     cap = soft_layer('haircap', wcap, 0.011, hairM, rough=0.003)
+if C.get('top'):                                       # women: a fitted blouse (choli) over the chest, sleeveless, from under the bust to the collarbones
+    topM, _ = P('dhoti_top', **{'Base Color': (*C['top'], 1), 'Roughness': 0.6})
+    _nk = joint('joint-neck')[0]; _s4 = joint('joint-spine-4')[0]; _sh = joint('joint-l-shoulder')[0]
+    def wtop(p):
+        zlo = _s4.z + (_nk.z - _s4.z) * 0.42; zhi = _nk.z - 0.07
+        return _ss(zlo - 0.01, zlo + 0.015, p.z) * _ss(zhi + 0.02, zhi - 0.01, p.z) * _ss(abs(_sh.x) * 1.02, abs(_sh.x) * 0.85, abs(p.x))
+    soft_layer('blouse', wtop, 0.006, topM, rough=0.0)
 dhoti = extract('helper-tights', 'dhoti', dhotiM)
 ank = joint('joint-l-ankle')[0].z; wz = joint('joint-spine-4')[0].z + 0.02
 bm = bmesh.new(); bm.from_mesh(dhoti.data); bm.normal_update()

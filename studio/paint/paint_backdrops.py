@@ -21,6 +21,18 @@ SCENES = {
            ([(-80, 1190), (900, 1150), (1800, 1200), (2700, 1160), (3600, 1200), (4180, 1170)], dict(blade=6, foot=200, haze=0.32, swell_scale=(400, 60), rim=0.9)),
            ([(-80, 1340), (1000, 1305), (2100, 1350), (3200, 1315), (4180, 1340)], dict(blade=9, foot=260, haze=0.12, swell=0.4, swell_scale=(520, 90), rim=1.1))],
     trees=(1, [600, 640, 1800, 1840, 3000, 3040, 3080], 46, dict(haze=0.4))),
+  # Pushkar, Rajasthan: hot pale-turquoise sky over sand-gold dunes and the bare Aravalli hills (Brahma's lake)
+  'pk_day': dict(palette='saffron', seed=52, sky=dict(stops=[(0.0, '#2a7fd0'), (0.35, '#5cb0e6'), (0.6, '#b6e2ee'), (0.74, '#f6e4c0')], sun_xy=(1200, 420), glow='#fff2d0', glow_r=0.3, glow_strength=0.45),
+    clouds=[(900, 860, 700, 220, 21, dict(light=SUNNY)), (2500, 820, 900, 260, 23, dict(light=SUNNY)), (3500, 880, 500, 180, 25, dict(n=20, detail=24, light=SUNNY))],
+    hills=[([(-80, 1040), (500, 960), (900, 1010), (1400, 930), (2000, 1020), (2600, 950), (3300, 1000), (3800, 940), (4180, 1030)], dict(blade=3, foot=120, haze=0.6, swell_scale=(260, 50), rim=0.6)),
+           ([(-80, 1170), (900, 1130), (1800, 1185), (2700, 1135), (3600, 1180), (4180, 1150)], dict(blade=5, foot=200, haze=0.3, swell_scale=(500, 50))),
+           ([(-80, 1330), (1100, 1295), (2200, 1340), (3300, 1300), (4180, 1330)], dict(blade=7, foot=260, haze=0.12, swell=0.3, swell_scale=(600, 70)))]),
+  # Pushkar dusk: rose and violet sky, lamps time (the curse, the hill temple, the lake today)
+  'pk_dusk': dict(palette='lilac', seed=57, sky=dict(stops=[(0.0, '#2a2a78'), (0.3, '#6a4fa8'), (0.5, '#d07ab0'), (0.64, '#ff9a7a'), (0.74, '#ffd0a0')], sun_xy=(2900, 990), glow='#ffb080', glow_r=0.3, glow_strength=0.6),
+    clouds=[(800, 700, 900, 300, 31, dict(light=(0.75, 0.35, 0.5), warm='#ff9ab0', warm_k=0.6)), (2200, 640, 1100, 360, 33, dict(light=(0.75, 0.35, 0.5), warm='#ffb090', warm_k=0.6))],
+    hills=[([(-80, 1030), (500, 950), (900, 1000), (1400, 920), (2000, 1010), (2600, 940), (3300, 995), (3800, 930), (4180, 1020)], dict(blade=3, foot=120, haze=0.55, swell_scale=(260, 50), rim=0.9)),
+           ([(-80, 1170), (900, 1130), (1800, 1185), (2700, 1135), (3600, 1180), (4180, 1150)], dict(blade=5, foot=200, haze=0.3, swell_scale=(500, 50), rim=1.0)),
+           ([(-80, 1330), (1100, 1295), (2200, 1340), (3300, 1300), (4180, 1330)], dict(blade=7, foot=260, haze=0.12, swell=0.3, swell_scale=(600, 70), rim=1.1))]),
 }
 names = sys.argv[3:] or list(SCENES)
 for n in names:
