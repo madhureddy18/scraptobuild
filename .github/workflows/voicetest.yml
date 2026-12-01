@@ -1,0 +1,34 @@
+name: voicetest (compare TTS models)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [omni, indicf5, parler]
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+      - if: matrix.model == 'omni'
+        run: pip install -q omnivoice && mkdir -p out && cp -r studio/voices/refs out/ && python studio/voices/omnivoice_gen.py studio/voices/test/omni.json out
+      - if: matrix.model == 'indicf5'
+        run: pip install -q git+https://github.com/ai4bharat/IndicF5.git && mkdir -p out && python studio/voices/test/indicf5_gen.py 2>&1 | tee out/log.txt
+      - if: matrix.model == 'parler'
+        run: pip install -q git+https://github.com/huggingface/parler-tts.git && mkdir -p out && python studio/voices/test/parler_gen.py 2>&1 | tee out/log.txt
+      - name: Push results (even on failure, with the log)
+        if: always()
+        run: |
+          mkdir -p out && cd out && rm -rf refs && git init -q && git checkout -q -b voicetest-${{ matrix.model }}
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com add -A
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com commit -qm "voicetest ${{ matrix.model }} ${{ github.run_id }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voicetest-${{ matrix.model }}
