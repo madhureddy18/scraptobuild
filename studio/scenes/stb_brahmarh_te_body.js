@@ -175,7 +175,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = ['pillar', 'race', 'lie', 'shiva'].includes(l.id) ? 'SHIVA PURANA' : l.id === 'today' || l.id === 'cta' ? 'PUSHKAR, RAJASTHAN' : 'PADMA PURANA';
     const onFrame = t => { stars.upd(t); embers.upd(t); motes.upd(t); };
-    const SFX = [['whoosh', 0.2, 0.5], ['chime', F('hook', 0.3), 0.5], ['whoosh', F('lotus', 0.3), 0.6], ['bass', Bt('lake') + 0.1, 0.9], ['rustle', Bt('lake') + 0.3, 0.5], ['rustle', Bt('yagna'), 0.4], ['chime', F('time', 0.75), 0.5],
+    const SFX = [['splash', Bt('lake') + 0.1, 0.7], ['water', F('lake', 0.4), 0.4], ['firebed', Bt('yagna'), 0.45], ['firebed', F('late', 0.2), 0.35], ['gong', Bt('time') + 2.5, 0.35], ['thud', Bt('curse') + 0.2, 0.5], ['rumble', F('pillar', 0.1), 0.6], ['gong', Bt('pillar') + 0.2, 0.6], ['swell', Bt('race'), 0.5], ['thunder', Bt('shiva') + 0.1, 0.55], ['water', Bt('today'), 0.35], ['whoosh', 0.2, 0.5], ['chime', F('hook', 0.3), 0.5], ['whoosh', F('lotus', 0.3), 0.6], ['bass', Bt('lake') + 0.1, 0.9], ['rustle', Bt('lake') + 0.3, 0.5], ['rustle', Bt('yagna'), 0.4], ['chime', F('time', 0.75), 0.5],
       ['bass', F('arrive', 0.5), 0.6], ['thud', Bt('curse') + 0.4, 0.7], ['riser', Bt('pillar') - 0.6, 0.6], ['bass', Bt('pillar'), 1.0], ['whoosh', Bt('race') + 0.3, 0.7], ['chime', F('lie', 0.3), 0.4], ['bass', Bt('shiva'), 1.0], ['thud', Bt('shiva') + 0.2, 0.8], ['chime', Bt('today'), 0.5], ['chime', Bt('cta'), 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },

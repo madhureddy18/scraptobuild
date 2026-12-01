@@ -10,6 +10,7 @@ KITF=""; grep -q "STORYBOOK" "$REPO/studio/scenes/${SCENE}_body.js" && KITF="$RE
 grep -q "CINEMA_KIT" "$REPO/studio/scenes/${SCENE}_body.js" && KITF="$REPO/studio/scenes/cine_kit.js"   # Pixar-style cinematic kit
 cat "$REPO/studio/scenes/${SCENE}_lines.js" $KITF "$REPO/studio/scenes/${SCENE}_body.js" > scenes/$SCENE.js
 mkdir -p assets/myth && cp "$REPO"/studio/assets/myth/*.glb assets/myth/ 2>/dev/null || true   # MakeHuman characters exported from Blender
+rm -rf assets/sfx && mkdir -p assets/sfx && cp "$REPO"/studio/sfx/*.wav assets/sfx/ 2>/dev/null || true   # earshot sound effects (realistic, MIT/public-domain sources)
 mkdir -p assets/paint && cp "$REPO"/studio/paint/*.jpg assets/paint/ 2>/dev/null || true   # hand-painted backdrops (claude-drawing-skill)
 rm -rf voice/$SCENE && mkdir -p voice/$SCENE && cp "$REPO"/studio/voices/out/$SCENE/*.wav voice/$SCENE/
 echo "kit ready: $SCENE"

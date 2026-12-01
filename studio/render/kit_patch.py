@@ -20,5 +20,7 @@ rep("    const a = mix(info, T, D);",
     "    if (SHn) { const seg = path.join(OUT, `seg_${String(SHi).padStart(2, '0')}.mp4`); ff(['-framerate', String(FPS), '-start_number', String(FA), '-i', path.join(fdir, 'f_%05d.jpg'), '-frames:v', String(FB - FA), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', String(FPS), seg]); console.log('segment:', seg, FA, FB); await browser.close(); srv.close(); return; }\n    const a = mix(info, T, D);")
 rep("    ff(['-framerate', String(FPS), '-i', path.join(fdir, 'f_%05d.jpg'), '-i', a,",
     "    ff([...(process.env.VIDEO_IN ? ['-i', process.env.VIDEO_IN] : ['-framerate', String(FPS), '-i', path.join(fdir, 'f_%05d.jpg')]), '-i', a,")
+rep("  const sfxFile = n => { const f = path.join(lib, n + '.wav');",
+    "  const sfxFile = n => { const real = path.join(__dirname, 'assets', 'sfx', n + '.wav'); if (fs.existsSync(real)) return real; const f = path.join(lib, n + '.wav');")   # real recorded-style sounds made with earshot (studio/sfx) win over the synth recipes
 open(p, 'w').write(s)
 print('kit patched')

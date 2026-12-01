@@ -159,7 +159,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = ['war', 'toe', 'curse', 'end', 'cta'].includes(l.id) ? 'STRI PARVA' : 'ADI PARVA';
     const onFrame = t => { fall.upd(t); lamps.upd(t); stars.upd(t); waveSilk(t); };
-    const SFX = [['whoosh', 0.2, 0.5], ['chime', F('who', 0.3), 0.4], ['chime', F('boon', 0.4), 0.6], ['rustle', Bt('prop'), 0.4], ['bass', Bt('blind'), 0.7], ['rustle', F('cloth', 0.3), 0.5], ['thud', F('cloth', 0.62), 0.5],
+    const SFX = [['wind', Bt('who'), 0.35], ['gong', F('boon', 0.35), 0.4], ['heartbeat', Bt('blind'), 0.4], ['heartbeat', Bt('quiet'), 0.35], ['wind', Bt('war'), 0.5], ['crow', Bt('war') + 0.6, 0.6], ['crow', F('war', 0.55), 0.5], ['crow', F('toe', 0.2), 0.4], ['firebed', Bt('end'), 0.35], ['firebed', F('end', 0.9), 0.3], ['whoosh', 0.2, 0.5], ['chime', F('who', 0.3), 0.4], ['chime', F('boon', 0.4), 0.6], ['rustle', Bt('prop'), 0.4], ['bass', Bt('blind'), 0.7], ['rustle', F('cloth', 0.3), 0.5], ['thud', F('cloth', 0.62), 0.5],
       ['riser', Bt('years'), 0.4], ['bass', Bt('war'), 0.8], ['bass', F('toe', 0.55), 0.8], ['thud', Bt('curse') + 0.4, 0.7], ['chime', F('end', 0.5), 0.5], ['chime', Bt('cta'), 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },

@@ -162,7 +162,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = 'BHAGAVATA PURANA';
     const onFrame = t => { petalsG.upd(t); stars.upd(t); };
-    const SFX = [['whoosh', 0.2, 0.5], ['whoosh', Bt('kayadhu') + 0.3, 0.6], ['chime', Bt('narada'), 0.5], ['chime', F('womb', 0.5), 0.5], ['chime', F('school', 0.7), 0.4], ['bass', F('rage', 0.6), 0.9],
+    const SFX = [['firebed', Bt('recap'), 0.3], ['hooves', Bt('kayadhu'), 0.55], ['horse', F('kayadhu', 0.5), 0.4], ['clang', F('spears', 0.3), 0.6], ['clang', F('spears', 0.36), 0.5], ['elephant', Bt('eleph') + 0.3, 0.9], ['elephant', F('eleph', 0.35), 0.6], ['wind', Bt('cliff'), 0.5], ['firebed', F('cliff', 0.7), 0.6], ['firebed', Bt('safe'), 0.5], ['heartbeat', Bt('fear'), 0.5], ['whoosh', 0.2, 0.5], ['whoosh', Bt('kayadhu') + 0.3, 0.6], ['chime', Bt('narada'), 0.5], ['chime', F('womb', 0.5), 0.5], ['chime', F('school', 0.7), 0.4], ['bass', F('rage', 0.6), 0.9],
       ['zap', F('spears', 0.25), 0.6], ['chime', F('spears', 0.5), 0.5], ['thud', Bt('eleph') + 0.4, 0.8], ['chime', F('eleph', 0.8), 0.5], ['whoosh', F('cliff', 0.15), 0.7], ['chime', Bt('safe'), 0.5], ['bass', Bt('fear'), 0.7], ['chime', Bt('cta'), 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },

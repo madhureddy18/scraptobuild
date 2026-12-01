@@ -166,7 +166,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = 'SAUPTIKA PARVA';
     const onFrame = t => { sparks.upd(t); stars.upd(t); };
-    const SFX = [['whoosh', 0.2, 0.5], ['chime', F('who', 0.5), 0.5], ['chime', Bt('gem'), 0.4], ['bass', Bt('rage'), 0.8], ['whoosh', F('owl', 0.2), 0.6], ['thud', F('owl', 0.6), 0.5], ['rustle', Bt('raid'), 0.5],
+    const SFX = [['wind', Bt('hook'), 0.45], ['owl', Bt('hook') + 1.2, 0.4], ['gong', F('gem', 0.2), 0.3], ['firebed', Bt('rage'), 0.45], ['owl', Bt('owl') + 0.3, 0.6], ['whoosh', F('owl', 0.35), 0.6], ['crow', F('owl', 0.72), 0.7], ['crow', F('owl', 0.8), 0.6], ['crow', F('owl', 0.88), 0.5], ['firebed', Bt('raid'), 0.4], ['sword', F('raid', 0.55), 0.5], ['hooves', Bt('chase'), 0.4], ['boom', F('clash', 0.35), 0.9], ['thunder', F('clash', 0.4), 0.5], ['wind', Bt('belief'), 0.5], ['whoosh', 0.2, 0.5], ['chime', F('who', 0.5), 0.5], ['chime', Bt('gem'), 0.4], ['bass', Bt('rage'), 0.8], ['whoosh', F('owl', 0.2), 0.6], ['thud', F('owl', 0.6), 0.5], ['rustle', Bt('raid'), 0.5],
       ['riser', F('chase', 0.3), 0.6], ['bass', F('clash', 0.35), 1.0], ['thud', F('clash', 0.4), 0.9], ['chime', F('recall', 0.5), 0.5], ['whoosh', F('womb', 0.3), 0.7], ['bass', Bt('curse'), 0.8], ['chime', Bt('belief'), 0.4], ['chime', Bt('cta'), 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },

@@ -120,7 +120,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = ['hook', 'truth'].includes(l.id) ? 'MAHABHARATA' : ['game', 'end'].includes(l.id) ? 'SABHA PARVA' : 'FOLK TALE';
     const onFrame = t => {};
-    const SFX = [['whoosh', 0.2, 0.5], ['rustle', F('hook', 0.5), 0.4], ['chime', Bt('folk'), 0.4], ['rustle', Bt('goat'), 0.4], ['thud', Bt('prison') + 0.3, 0.7], ['bass', Bt('die'), 0.6], ['thud', F('leg', 0.32), 0.7], ['chime', F('bones', 0.6), 0.5],
+    const SFX = [['dice', F('hook', 0.35), 0.8], ['dice', F('hook', 0.7), 0.6], ['chain', Bt('prison') + 0.3, 0.6], ['creak', Bt('prison'), 0.5], ['drop', F('rice', 0.3), 0.5], ['heartbeat', Bt('die'), 0.45], ['chain', F('bones', 0.3), 0.4], ['dice', F('bones', 0.65), 0.7], ['dicethrow', F('game', 0.18), 0.9], ['dice', F('game', 0.4), 0.7], ['dice', Bt('cta') + 0.2, 0.8], ['whoosh', 0.2, 0.5], ['rustle', F('hook', 0.5), 0.4], ['chime', Bt('folk'), 0.4], ['rustle', Bt('goat'), 0.4], ['thud', Bt('prison') + 0.3, 0.7], ['bass', Bt('die'), 0.6], ['thud', F('leg', 0.32), 0.7], ['chime', F('bones', 0.6), 0.5],
       ['rustle', F('game', 0.2), 0.6], ['thud', F('game', 0.6), 0.5], ['bass', Bt('end'), 0.6], ['rustle', Bt('cta') + 0.2, 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },

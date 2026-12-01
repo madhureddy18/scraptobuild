@@ -167,7 +167,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = 'BHAGAVATA PURANA';
     const onFrame = t => { ants.upd(t); drops.upd(t); stars.upd(t); };
-    const SFX = [['whoosh', 0.2, 0.5], ['bass', F('who', 0.42), 0.8], ['thud', Bt('vow') + 0.3, 0.7], ['rustle', Bt('tapas'), 0.4], ['rustle', Bt('anthill'), 0.5], ['riser', Bt('heat'), 0.6], ['chime', Bt('brahma'), 0.6], ['chime', F('brahma', 0.5), 0.5],
+    const SFX = [['firebed', Bt('hook'), 0.3], ['water', F('who', 0.42), 0.45], ['rumble', F('who', 0.5), 0.5], ['wind', Bt('tapas'), 0.45], ['wind', Bt('anthill'), 0.4], ['firebed', Bt('heat'), 0.6], ['rumble', Bt('heat'), 0.4], ['drop', F('brahma', 0.32), 0.5], ['drop', F('brahma', 0.42), 0.4], ['gong', Bt('granted') + 0.1, 0.6], ['crowd', Bt('throne'), 0.35], ['firebed', Bt('twist'), 0.25], ['whoosh', 0.2, 0.5], ['bass', F('who', 0.42), 0.8], ['thud', Bt('vow') + 0.3, 0.7], ['rustle', Bt('tapas'), 0.4], ['rustle', Bt('anthill'), 0.5], ['riser', Bt('heat'), 0.6], ['chime', Bt('brahma'), 0.6], ['chime', F('brahma', 0.5), 0.5],
       ['thud', F('b1', 0.2), 0.4], ['thud', F('b2', 0.2), 0.4], ['thud', F('b3', 0.2), 0.4], ['bass', Bt('granted'), 0.9], ['bass', Bt('throne'), 0.7], ['chime', Bt('twist'), 0.4], ['chime', Bt('cta'), 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },

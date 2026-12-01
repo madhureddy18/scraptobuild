@@ -247,7 +247,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = ['teach', 'sun', 'ashtami', 'source', 'cta'].includes(l.id) ? 'ANUSHASANA PARVA' : 'BHISHMA PARVA';
     const onFrame = t => { motes.upd(t); water.upd(t); stars.upd(t); };
-    const SFX = [['whoosh', 0.2, 0.5], ['zap', F('recap', 0.3), 0.4], ['zap', F('recap', 0.6), 0.4], ['whoosh', F('fall', 0) + 0.4, 0.7], ['bass', F('fall', 0) + 2.0, 1.0], ['thud', F('fall', 0) + 2.0, 0.8],
+    const SFX = [['bowshot', F('recap', 0.25), 0.8], ['arrowpass', F('recap', 0.35), 0.6], ['bowshot', F('recap', 0.65), 0.7], ['arrowhit', F('fall', 0) + 1.9, 0.7], ['bowshot', F('pillow', 0.5), 0.8], ['arrowhit', F('pillow', 0.78), 0.6], ['arrowhit', F('pillow', 0.83), 0.6], ['bowshot', F('thirst', 0.6), 0.8], ['water', Bt('water'), 0.6], ['splash', Bt('water') + 0.1, 0.4], ['wind', Bt('days'), 0.5], ['wind', F('days', 0.5), 0.5], ['gong', F('sun', 0.85), 0.35], ['firebed', Bt('ashtami'), 0.35], ['firebed', F('ashtami', 0.9), 0.3], ['whoosh', 0.2, 0.5], ['zap', F('recap', 0.3), 0.4], ['zap', F('recap', 0.6), 0.4], ['whoosh', F('fall', 0) + 0.4, 0.7], ['bass', F('fall', 0) + 2.0, 1.0], ['thud', F('fall', 0) + 2.0, 0.8],
       ['whoosh', F('pillow', 0.5), 0.6], ['thud', F('pillow', 0.8), 0.5], ['zap', F('thirst', 0.6), 0.5], ['bass', F('thirst', 0.72), 0.8], ['rustle', Bt('water'), 0.5], ['riser', Bt('days'), 0.5], ['chime', F('sun', 0.85), 0.6], ['chime', Bt('ashtami'), 0.5], ['chime', Bt('cta'), 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },

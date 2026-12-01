@@ -142,7 +142,7 @@ window.SCENE = {
     };
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = 'BHAGAVATA PURANA';
     const onFrame = t => { sparks.upd(t); petals.upd(t); };
-    const SFX = [['whoosh', 0.2, 0.5], ['bass', Bt('roar') + 0.2, 0.8], ['chime', F('every', 0.3), 0.4], ['thud', F('strike', 0.55), 1.0], ['bass', F('strike', 0.55), 0.9], ['bass', Bt('burst'), 1.0], ['thud', Bt('burst') + 0.2, 0.9], ['riser', Bt('door') - 0.5, 0.5],
+    const SFX = [['heartbeat', Bt('pillar'), 0.4], ['clang', F('strike', 0.55), 0.8], ['rumble', F('strike', 0.6), 0.7], ['boom', Bt('burst'), 1.0], ['lionroar', F('burst', 0.4), 1.0], ['lionroar', F('nails', 0.45), 0.8], ['wind', Bt('dusk'), 0.45], ['lionroar', Bt('calm') + 0.2, 0.7], ['gong', F('soft', 0.5), 0.35], ['firebed', Bt('end'), 0.3], ['whoosh', 0.2, 0.5], ['bass', Bt('roar') + 0.2, 0.8], ['chime', F('every', 0.3), 0.4], ['thud', F('strike', 0.55), 1.0], ['bass', F('strike', 0.55), 0.9], ['bass', Bt('burst'), 1.0], ['thud', Bt('burst') + 0.2, 0.9], ['riser', Bt('door') - 0.5, 0.5],
       ['whoosh', F('nails', 0.6), 0.8], ['bass', F('nails', 0.6), 0.9], ['chime', F('soft', 0.4), 0.6], ['chime', Bt('end'), 0.5], ['chime', Bt('cta'), 0.5]];
     return C.finish({ SH, SRC, SFX, onFrame });
   },
