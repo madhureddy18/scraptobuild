@@ -1,0 +1,23 @@
+name: preview stills (one frame per line)
+on:
+  workflow_dispatch:
+    inputs:
+      scene: { description: 'Scene name in studio/scenes (without _lines/_body)', default: '' }
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fontconfig)
+      - run: bash studio/render/setup.sh "${{ github.event.inputs.scene }}" kit
+      - run: cd kit/codevid && touch /tmp/stamp && CHROME_PATH=/usr/bin/google-chrome SILENT=1 node render.js scenes/${{ github.event.inputs.scene }}.js --preview lines 2>&1 | tail -30
+      - name: Push stills
+        if: always()
+        run: |
+          mkdir -p pub && find kit/codevid -newer /tmp/stamp -type f \( -name '*.png' -o -name '*.jpg' \) -not -path '*/node_modules/*' -exec cp {} pub/ \; ; ls pub | head -40
+          cd pub && git init -q && git checkout -q -b preview-out
+          git -c user.name=preview-bot -c user.email=bot@users.noreply.github.com add -A && git -c user.name=preview-bot -c user.email=bot@users.noreply.github.com commit -qm "preview ${{ github.run_id }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:preview-out
