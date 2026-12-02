@@ -19,7 +19,7 @@ jobs:
           mkdir -p out
           for s in ${{ github.event.inputs.scenes }}; do
             ffmpeg -v error -y -i studio/voices/test/fulltakes/$s.mp3 -ac 1 -ar 16000 /tmp/$s.wav
-            python studio/voices/align_mms.py studio/voices/stb_${s}_te.json /tmp/$s.wav out/$s.json 2>&1 | tee out/$s.log
+            mkdir -p out/$s && python studio/voices/align_mms.py studio/voices/stb_${s}_te.json /tmp/$s.wav out/$s.json out/$s studio/voices/test/fulltakes/$s.mp3 2>&1 | tee out/$s.log
           done
       - name: Push results
         if: always()
