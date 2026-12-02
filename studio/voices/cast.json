@@ -8,8 +8,10 @@
   "maddy2_te2": "male"
  },
  "cast": {
-  "narrator": "maddy2_te2"
+  "narrator": "gemini:Algenib"
  },
  "speed": 1.0,
- "note": "maddy2_te2 = Maddy's own voice (refs/maddy2_te2.wav, cut from his Vali reel with demucs). Used from 18 Nov 2026 (Karna reel). Old designed narrator tel_m kept in refs."
+ "note": "From 2 Dec 2026 the narrator is Google Gemini TTS voice Algenib (studio/voices/gemini_gen.py, voices_gemini.yml). maddy2_te2 = Maddy's own OmniVoice clone, used 18 Nov – 1 Dec 2026, kept for the old voices.yml.",
+ "engine": "gemini",
+ "gemini_voice": "Algenib"
 }
