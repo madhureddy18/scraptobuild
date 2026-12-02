@@ -34,7 +34,7 @@ def tts(text):
     for attempt in range(6):
         r = requests.post(URL, headers={'x-goog-api-key': K, 'Content-Type': 'application/json'}, json=body, timeout=600)
         if r.status_code == 200: break
-        P('retry', attempt, r.status_code, r.text[:300]); time.sleep(20 * (attempt + 1))
+        P('retry', attempt, r.status_code, r.text[:1500]); time.sleep(45 * (attempt + 1))
     r.raise_for_status()
     b = base64.b64decode(r.json()['candidates'][0]['content']['parts'][0]['inlineData']['data'])
     if b[:4] == b'RIFF':
@@ -72,7 +72,7 @@ def split(a, texts):
 texts = [j['text'] for j in jobs]
 if cfg.get('mode') == 'lines':   # one take per line: exact line ends (use when the one-take cut can't be verified)
     for j in jobs:
-        a = tts(j['text']); save(f'{out}/{j["file"]}', a); P('line', j['file'], f'{len(a)/SR:.2f}s (own take)'); time.sleep(7)
+        a = tts(j['text']); save(f'{out}/{j["file"]}', a); P('line', j['file'], f'{len(a)/SR:.2f}s (own take)'); time.sleep(int(cfg.get('pause', 25)))
     P('done'); sys.exit(0)
 full = tts(' <long pause> '.join(texts))   # long pause = clear line boundary (trimmed later)
 save(f'{out}/full.wav', full)
