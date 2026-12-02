@@ -70,6 +70,10 @@ def split(a, texts):
     return cuts
 
 texts = [j['text'] for j in jobs]
+if cfg.get('mode') == 'lines':   # one take per line: exact line ends (use when the one-take cut can't be verified)
+    for j in jobs:
+        a = tts(j['text']); save(f'{out}/{j["file"]}', a); P('line', j['file'], f'{len(a)/SR:.2f}s (own take)'); time.sleep(7)
+    P('done'); sys.exit(0)
 full = tts(' <long pause> '.join(texts))   # long pause = clear line boundary (trimmed later)
 save(f'{out}/full.wav', full)
 P('take', VOICE, f'{len(full)/SR:.1f}s for {len(texts)} lines')
