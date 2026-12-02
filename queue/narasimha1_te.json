@@ -19,5 +19,7 @@
  "audio_name": "Narasimha Part 1 — Telugu",
  "at": "2026-12-05T19:30:00+05:30",
  "created": "2026-11-30T15:00:00+05:30",
- "style": "realhuman3d"
+ "style": "realhuman3d",
+ "voice": "gemini-algenib",
+ "script": "modern-explainer"
 }
