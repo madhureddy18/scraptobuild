@@ -1,0 +1,24 @@
+name: voices (Gemini, Algenib)
+on:
+  workflow_dispatch:
+    inputs:
+      config: { description: 'Voice config JSON in the repo (studio/voices/stb_<slug>_te.json)', default: 'studio/voices/test/gemini_pipeline_test.json' }
+      tag: { description: 'Optional suffix for the voices-out branch', default: '' }
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests numpy && python studio/voices/gemini_gen.py "${{ github.event.inputs.config }}" out
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Push results to the voices-out-0 branch
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b voices-out-0${{ github.event.inputs.tag }}
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com add -A
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com commit -qm "gemini voices ${{ github.run_id }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:voices-out-0${{ github.event.inputs.tag }}
