@@ -1,6 +1,8 @@
 name: sarvam voice test
 on:
   workflow_dispatch:
+    inputs:
+      only_clone: { description: 'Only the cloned voices', default: '' }
 permissions:
   contents: write
 jobs:
@@ -12,10 +14,11 @@ jobs:
       - run: pip install -q requests && python studio/voices/test/sarvam_gen.py
         env:
           SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+          ONLY_CLONE: ${{ github.event.inputs.only_clone }}
       - name: Push results
         if: always()
         run: |
-          mkdir -p out && cd out && git init -q && git checkout -q -b sarvam-out
+          mkdir -p out && cd out && git init -q && git checkout -q -b sarvam-out${{ github.event.inputs.only_clone && '-clone' || '' }}
           git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com add -A
           git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com commit -qm "sarvam ${{ github.run_id }}" --allow-empty
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sarvam-out
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:sarvam-out${{ github.event.inputs.only_clone && '-clone' || '' }}

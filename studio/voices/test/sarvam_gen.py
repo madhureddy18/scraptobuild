@@ -12,7 +12,8 @@ L = json.load(open('studio/voices/test/lines.json'))['modern']
 r = requests.get(f'{B}/voices', headers=H, timeout=60); P('GET /voices', r.status_code, r.text[:3000])
 clones = []
 try:
-    j = r.json(); items = j if isinstance(j, list) else (j.get('voices') or j.get('data') or j.get('items') or [])
+    j = r.json(); d0 = j.get('data', j) if isinstance(j, dict) else j
+    items = d0 if isinstance(d0, list) else (d0.get('voices') or d0.get('items') or [])
     clones = [v for v in items if str(v.get('id', '')).startswith('svc-')]
 except Exception as e: P('voices parse error', e)
 def save(name, i, b64):
@@ -23,7 +24,7 @@ for c in clones:
         q = requests.post(f'{B}/voices/clone', headers=H, json={'voice_id': c['id'], 'text': t, 'language_code': 'te-IN'}, timeout=120)
         if q.status_code != 200: P('clone FAIL', nm, i, q.status_code, q.text[:500]); continue
         d = q.json(); save(nm, i, d.get('audio_b64') or d.get('audio'))
-VOICES = [('tarun_te_narration', 'bulbul:v4-flash'), ('advait', 'bulbul:v3'), ('kabir', 'bulbul:v3'), ('rahul', 'bulbul:v3')]
+VOICES = [] if os.environ.get('ONLY_CLONE') else [('tarun_te_narration', 'bulbul:v4-flash'), ('advait', 'bulbul:v3'), ('kabir', 'bulbul:v3'), ('rahul', 'bulbul:v3')]
 for spk, model in VOICES:
     for i, t in enumerate(L, 1):
         body = {'text': t, 'language_code': 'te-IN', 'target_language_code': 'te-IN', 'model': model, 'speaker': spk,
