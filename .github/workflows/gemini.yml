@@ -1,0 +1,24 @@
+name: gemini voice test
+on:
+  workflow_dispatch:
+    inputs:
+      voices: { description: 'Comma-separated Gemini voices', default: 'Charon,Fenrir,Orus,Algenib,Sadaltager' }
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python studio/voices/test/gemini_gen.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_VOICES: ${{ github.event.inputs.voices }}
+      - name: Push results
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b gemini-out
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com add -A
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com commit -qm "gemini ${{ github.run_id }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:gemini-out
