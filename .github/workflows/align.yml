@@ -1,0 +1,30 @@
+name: align narration to script (MMS forced alignment)
+on:
+  workflow_dispatch:
+    inputs:
+      scenes: { description: 'Space-separated scene keys: config studio/voices/stb_<key>_te.json + audio studio/voices/test/fulltakes/<key>.mp3', default: '' }
+permissions:
+  contents: write
+jobs:
+  align:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - run: pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q indic_transliteration soundfile
+      - run: |
+          mkdir -p out
+          for s in ${{ github.event.inputs.scenes }}; do
+            ffmpeg -v error -y -i studio/voices/test/fulltakes/$s.mp3 -ac 1 -ar 16000 /tmp/$s.wav
+            python studio/voices/align_mms.py studio/voices/stb_${s}_te.json /tmp/$s.wav out/$s.json 2>&1 | tee out/$s.log
+          done
+      - name: Push results
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b align-out
+          git -c user.name=align-bot -c user.email=bot@users.noreply.github.com add -A
+          git -c user.name=align-bot -c user.email=bot@users.noreply.github.com commit -qm "align ${{ github.run_id }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:align-out
