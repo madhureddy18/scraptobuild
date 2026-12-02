@@ -38,3 +38,16 @@ for k in range(1, len(jobs)):
 json.dump({'audio_sec': wav.size(1) / bundle.sample_rate, 'cuts': cuts,
            'words': [{'w': w, 'line': l + 1, 's': round(a, 3), 'e': round(b, 3)} for w, l, (a, b) in zip(words, line_of, ws)]}, open(outp, 'w'), indent=1)
 for c in cuts: print(c)
+
+# optional: write the cut, trimmed per-line files (same names as the config's jobs) into argv[4]
+if len(sys.argv) > 4:
+    import subprocess, soundfile as sf, numpy as np
+    od = sys.argv[4]; src = sys.argv[5] if len(sys.argv) > 5 else audio   # cut the full-quality file, not the 16 kHz copy
+    a, fsr = sf.read(src, dtype='float32')
+    if a.ndim > 1: a = a.mean(1)
+    edges = [0] + [int(c['cut'] * fsr) for c in cuts] + [len(a)]
+    for k, j in enumerate(jobs):
+        tmp = f"{od}/_raw.wav"; sf.write(tmp, a[edges[k]:edges[k + 1]], fsr)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,apad=pad_dur=0.04',
+                        '-ar', '24000', '-ac', '1', f"{od}/{j['file']}"], check=True)
+    subprocess.run(['rm', '-f', f"{od}/_raw.wav"]); print('wrote', len(jobs), 'lines to', od)
