@@ -1,0 +1,21 @@
+name: sarvam voice test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  tts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python studio/voices/test/sarvam_gen.py
+        env:
+          SARVAM_API_KEY: ${{ secrets.SARVAM_API_KEY }}
+      - name: Push results
+        if: always()
+        run: |
+          mkdir -p out && cd out && git init -q && git checkout -q -b sarvam-out
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com add -A
+          git -c user.name=voices-bot -c user.email=bot@users.noreply.github.com commit -qm "sarvam ${{ github.run_id }}" --allow-empty
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sarvam-out
