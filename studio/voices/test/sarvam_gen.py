@@ -21,9 +21,16 @@ def save(name, i, b64):
 for c in clones:
     nm = 'clone_' + ''.join(ch for ch in str(c.get('name') or c['id'][-6:]) if ch.isalnum())[:20]
     for i, t in enumerate(L, 1):
-        q = requests.post(f'{B}/voices/clone', headers=H, json={'voice_id': c['id'], 'text': t, 'language_code': 'te-IN'}, timeout=120)
+        hf = {'api-subscription-key': K}
+        q = requests.post(f'{B}/voices/clone', headers=hf, files={'voice_id': (None, c['id']), 'text': (None, t), 'language_code': (None, 'te-IN')}, timeout=120)
+        if q.status_code != 200:
+            P('multipart failed', q.status_code, q.text[:300]); q = requests.post(f'{B}/voices/clone', headers=hf, data={'voice_id': c['id'], 'text': t, 'language_code': 'te-IN'}, timeout=120)
         if q.status_code != 200: P('clone FAIL', nm, i, q.status_code, q.text[:500]); continue
-        d = q.json(); save(nm, i, d.get('audio_b64') or d.get('audio'))
+        ct = q.headers.get('content-type', '')
+        if 'json' in ct:
+            d = q.json(); save(nm, i, d.get('audio_b64') or d.get('audio') or (d.get('audios') or [None])[0])
+        else:
+            open(f'out/{nm}_{i:02d}.wav', 'wb').write(q.content); P('ok raw', nm, i, ct)
 VOICES = [] if os.environ.get('ONLY_CLONE') else [('tarun_te_narration', 'bulbul:v4-flash'), ('advait', 'bulbul:v3'), ('kabir', 'bulbul:v3'), ('rahul', 'bulbul:v3')]
 for spk, model in VOICES:
     for i, t in enumerate(L, 1):
