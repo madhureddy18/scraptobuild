@@ -1,0 +1,8 @@
+GET /voices 200 {"status":"success","data":{"voices":[{"id":"svc-bfb7cbd2-0f85-40fc-859b-c40c3fa76536","name":"myvoice","language":"te-IN","gender":null,"accent":null,"descriptor":"entertainment","status":"active","source":"cloned","created_by":"b12df41d-63ff-40fa-a86b-df0ad28b5801","created_by_name":null,"created_by_email":"madhureddyy18@gmail.com","created_at":"2026-12-02T06:39:03.928350Z","has_preview":true,"sample_duration_seconds":14.7120625,"is_favorited":false}],"total":1}}
+ok clone_myvoice 1
+ok clone_myvoice 2
+ok clone_myvoice 3
+ok clone_myvoice 4
+ok clone_myvoice 5
+ok clone_myvoice 6
+done
