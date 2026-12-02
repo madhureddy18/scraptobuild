@@ -128,7 +128,7 @@ window.SCENE = {
         C.HUD = x => { const a = clamp(u * 6) * (1 - prog(u, 0.5, 0.6)); label(x, 'NO WEAPON', 540, 250, 30, '#ffffff', a, 'EB Garamond', '600', 6); }; },
       calm(t, u) { lights({ sun: 2.6 }); place(NRS, 0, 3.0, PI * 0.02, 0); L1(NRS, t, ov(P.roarL, {}), { energy: 1.3 }); lionOn(0.5 + 0.3 * Math.sin(t * 5)); sparkOn = 0.5; sparkC = lion.position.clone();
         const wk = clamp(u * 1.6); const pp = V3(lerp(2.6, 0.5, wk), 0, lerp(0.8, 3.7, wk)); place(PRH, pp.x, pp.z, Math.atan2(0 - pp.x, 3.0 - pp.z), u > 0.7 ? SIT * 0.7 : 0); L1(PRH, t, u > 0.7 ? ov(POSE.crossleg, ov(POSE.namaste, { face: { smile: 0.5, close: 0.4 } })) : ov(POSE.walk(t * 3.5), { face: { smile: 0.3 } }));
-        const k = ease(u); C.cam(V3(lerp(3.6, 2.6, k), lerp(1.6, 1.4, k), lerp(7.5, 6.5, k)), V3(0.2, lerp(2.0, 1.2, k), 3.2), { fov: 42, aper: 0.003 }); },
+        const k = ease(u); C.cam(V3(lerp(2.75, 2.4, k), lerp(1.6, 1.4, k), lerp(6.7, 6.3, k)), V3(0.2, lerp(2.0, 1.2, k), 3.2), { fov: 42, aper: 0.003 }); },   // 2 Dec: start clear of the pillar
       soft(t, u) { lights({ sun: 2.4 }); place(NRS, 0, 3.0, PI * 0.02, 0); L1(NRS, t, ov(mixP(POSE.stand, P.blessHead, ease(clamp(u * 2.5))), { chest: [0.2, 0, 0], neck: [0.3, 0, 0] }), { energy: 0.5 }); lionOn(0.05);
         place(PRH, 0.5, 3.7, Math.atan2(-0.5, -0.7), SIT * 0.7); L1(PRH, t, ov(POSE.crossleg, ov(POSE.namaste, { face: { smile: 0.6, close: 0.6 } }))); halo(PRH, 1.2 * ease(u), 0.5); petalsOn = ease(u); petalsC = V3(0.3, 1.5, 3.4);
         const k = ease(u); if (u < 0.5) lionCam(lerp(1.8, 1.3, k * 2), 0.4, -0.15, { dy: 0.0 }); else C.cam(V3(1.8, 1.4, 6.2), V3(0.3, 1.2, 3.3), { fov: 40, aper: 0.004 }); C.grade({ bloom: 0.3, bloomT: 1.5 }); },
