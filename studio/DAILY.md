@@ -2,6 +2,8 @@
 
 Maddy's standing instructions (19 Nov 2026): **one Telugu reel every day, built start to finish and posted automatically at 7:30 PM IST** without waiting for him. He approved auto-posting for these daily reels.
 
+> **Overrides the scheduled task's prompt (Maddy, 2 Dec 2026):** the prompt still says "Maddy's own cloned voice `maddy2_te2`", "voices.yml" and "2D puppet" — those are retired. Use the Gemini voice `Algenib` via `voices_gemini.yml` and the MODERN EXPLAINER storytelling below, and the REAL-HUMAN 3D look.
+
 ## Style — REAL-HUMAN 3D (Maddy, 30 Nov 2026: "Yes I like it very well, same as it is … replace videos in the queue with new type videos")
 Maddy approved `stb_karnavadha_te` (Karna Vadha). **Every reel now uses this look; the storybook-3D and 2D looks are retired.** All code is on branch `cine-demo` (render with `ref=cine-demo`).
 - Characters: real MakeHuman bodies (MPFB2, CC0) exported from Blender with `python3 studio/blender/export_char.py <name> studio/assets/myth/<name>.glb` (add a `CHARS` entry: macro sliders, skin, hair long/white, dhoti/sash colours, crown kirita/turban, stache, beard). They carry a 53-bone game_engine rig + face shape keys (mouth open / smile / pursing / blink / brows). `pip install bpy` + MPFB2 cloned into `bl_ext.user_default.mpfb`.
