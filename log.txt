@@ -1,0 +1,27 @@
+GET /voices 200 {"status":"success","data":{"voices":[{"id":"svc-bfb7cbd2-0f85-40fc-859b-c40c3fa76536","name":"myvoice","language":"te-IN","gender":null,"accent":null,"descriptor":"entertainment","status":"active","source":"cloned","created_by":"b12df41d-63ff-40fa-a86b-df0ad28b5801","created_by_name":null,"created_by_email":"madhureddyy18@gmail.com","created_at":"2026-12-02T06:39:03.928350Z","has_preview":true,"sample_duration_seconds":14.7120625,"is_favorited":false}],"total":1}}
+voices parse error 'str' object has no attribute 'get'
+ok tarun_te_narration 1
+ok tarun_te_narration 2
+ok tarun_te_narration 3
+ok tarun_te_narration 4
+ok tarun_te_narration 5
+ok tarun_te_narration 6
+ok advait 1
+ok advait 2
+ok advait 3
+ok advait 4
+ok advait 5
+ok advait 6
+ok kabir 1
+ok kabir 2
+ok kabir 3
+ok kabir 4
+ok kabir 5
+ok kabir 6
+ok rahul 1
+ok rahul 2
+ok rahul 3
+ok rahul 4
+ok rahul 5
+ok rahul 6
+done
