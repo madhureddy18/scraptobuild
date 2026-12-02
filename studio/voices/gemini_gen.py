@@ -70,7 +70,8 @@ def split(a, texts):
     return cuts
 
 texts = [j['text'] for j in jobs]
-full = tts(' <long pause> '.join(texts))   # long pause = clear line boundary (trimmed later); save(f'{out}/full.wav', full)
+full = tts(' <long pause> '.join(texts))   # long pause = clear line boundary (trimmed later)
+save(f'{out}/full.wav', full)
 P('take', VOICE, f'{len(full)/SR:.1f}s for {len(texts)} lines')
 cuts = split(full, texts)
 if cuts:
