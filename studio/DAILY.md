@@ -62,9 +62,20 @@ Maddy approved `stb_karnavadha_te` (Karna Vadha). **Every reel now uses this loo
 - No page handle, no watermark, no comment-CTA.
 - Facts: name the source (Valmiki Ramayana, Mahabharata parva, a Purana). If something is folklore or a later version, say "konni kathala prakaaram" in the script and caption. Never present folklore as scripture.
 
+## Bhagavad Gita reels (Maddy, 2 Dec 2026: Gita and mythology on ALTERNATE days, format "shloka + life lesson")
+Rows of type `gita` in TOPICS.md. Same voice (Algenib, one take), same modern explainer tone, same real-human 3D look, Tinglish subtitles. 60–75 s, 12–15 lines.
+- **Line 1 = a modern problem as the hook**, spoken to the viewer ("Exam result gurinchi tension aa? Job lo enta kashtapaddaa gurthimpu raaledaa?").
+- **2–3 lines: the scene** — Kurukshetra, the chariot between the two armies, Arjuna confused, Krishna answering (Bhishma Parva). Vary the moment and light every reel (dawn mist, noon glare, dusk gold, Krishna's close-up, Arjuna's hands dropping the Gandiva, etc.) — never the same opening twice.
+- **The shloka**: one line where the narrator says it slowly and clearly, written in TELUGU script in `omni` (Gemini reads Telugu script best), with commas at the half-verse breaks; at most ~2 lines of the verse (quote only the key half if the verse is long). Show it on screen as a card: Telugu script + "Bhagavad Gita 2.47" (chapter.verse) in the source pill. Subtitle `text` = the verse in Tinglish.
+- **Meaning** in simple everyday Telugu, 1–2 lines ("ante…").
+- **Life lesson**: 3–5 lines applying it to today (exams, job, phone, comparison, anger, breakup, family) with a small concrete example; one modern-life shot is welcome (a student at a desk at night, a phone screen, an office), in the same 3D style.
+- **End**: one strong takeaway line, then "ఇలాంటి గీతా సందేశాల కోసం, ఫాలో అవ్వండి!" (text: "Ilaanti Geetha sandeshaala kosam, *follow* avvandi!").
+- **Accuracy**: verse number and wording from a standard text (e.g. Gita Press / gitasupersite.iitk.ac.in); check on the web. The meaning must match the verse — the life lesson is our application, so phrase it as "ee shlokam manaki cheppedi…", never put modern words in Krishna's mouth. No sectarian claims.
+- Caption: the problem as a question, the verse (Telugu script) with its number, 2–3 lines of meaning/lesson, hashtags `mythscale`, `bhagavadgita`, `gitaeveryday`, + 2 topic tags. Look log row as usual.
+
 ## Series (3 parts, never more)
-- Rows in TOPICS.md marked `series: <name> 1/3`, `2/3`, `3/3` are built on 3 consecutive days.
-- Part 1 and 2 end with: `మిగతా కథ రేపు Part 2 లో, ఫాలో అవ్వండి!` (Part 3 for part 2). Part 2 and 3 start with one quick recap line ("Ninna choosam…").
+- Rows in TOPICS.md marked `series: <name> 1/3`, `2/3`, `3/3` are built in order; with Gita on alternate days the parts post every other day.
+- Part 1 and 2 end with: `మిగతా కథ Part 2 లో, ఫాలో అవ్వండి!` (Part 3 for part 2) — no "repu", since the next part comes two days later. Part 2 and 3 start with one quick recap line ("Mundu part lo choosam…").
 - Part 3 ends the story fully and ends with the normal follow line.
 - Captions/titles say "Part 1/3" etc. Same series hashtag on all 3 parts.
 
