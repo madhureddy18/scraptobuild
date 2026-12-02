@@ -1,0 +1,6 @@
+ok Charon audio/wav
+ok Fenrir audio/wav
+ok Orus audio/wav
+ok Algenib audio/wav
+ok Sadaltager audio/wav
+done
