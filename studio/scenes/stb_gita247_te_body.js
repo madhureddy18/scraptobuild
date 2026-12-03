@@ -118,7 +118,7 @@ window.SCENE = {
     // ================================================================ the student's room (life-lesson set), built far from the battlefield
     const RX = 70, RZ = 0;   // room origin
     const room = new THREE.Group(); room.position.set(RX, 0, RZ); S.add(room); C.hideable(room);
-    const wallM = mat(0x2c2a5a, { roughness: 0.95 }), floorM = mat(0x4a3428, { roughness: 0.9 });
+    const wallM = mat(0x1c1a40, { roughness: 0.95 }), floorM = mat(0x2a1e18, { roughness: 0.9 });
     { const fl = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), floorM); fl.rotation.x = -PI / 2; fl.position.y = 0.01; room.add(fl);
       const ce = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), wallM); ce.rotation.x = PI / 2; ce.position.y = 2.8; room.add(ce);
       const bw = new THREE.Mesh(new THREE.PlaneGeometry(5, 2.8), wallM); bw.position.set(0, 1.4, -1.2); room.add(bw);
@@ -130,7 +130,7 @@ window.SCENE = {
       x.fillStyle = '#10102a'; for (let i = 0; i < 12; i++) { const bx = i * 46 - 10, bh = 80 + r() * 150; x.fillRect(bx, h - bh, 40, bh); for (let k = 0; k < 10; k++) if (r() < 0.35) { x.fillStyle = '#ffd27a'; x.fillRect(bx + 6 + (k % 3) * 11, h - bh + 12 + Math.floor(k / 3) * 22, 6, 9); x.fillStyle = '#10102a'; } } });
     const winDawn = canvasTex(512, 384, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#8fb4e8'); g.addColorStop(0.55, '#ffd3a0'); g.addColorStop(1, '#ff9a6a'); x.fillStyle = g; x.fillRect(0, 0, w, h);
       const sg = x.createRadialGradient(w * 0.6, h * 0.7, 0, w * 0.6, h * 0.7, 120); sg.addColorStop(0, 'rgba(255,250,220,1)'); sg.addColorStop(1, 'rgba(255,220,160,0)'); x.fillStyle = sg; x.fillRect(0, 0, w, h);
-      const r = rng(3); x.fillStyle = '#6a5a7a'; for (let i = 0; i < 12; i++) { const bx = i * 46 - 10, bh = 80 + r() * 150; x.fillRect(bx, h - bh, 40, bh); } });
+      const r = rng(3); x.fillStyle = '#6a5a7a'; for (let i = 0; i < 12; i++) { const bx = i * 46 - 10, bh = 25 + r() * 55; x.fillRect(bx, h - bh, 40, bh); } });
     const winM = new THREE.MeshBasicMaterial({ map: winNight }); const win = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.2), winM); win.position.set(0.3, 1.75, -1.19); room.add(win);
     const frameM = mat(0xe8e0d0); for (const [w, h, px, py] of [[1.7, 0.06, 0.3, 2.38], [1.7, 0.06, 0.3, 1.12], [0.06, 1.3, -0.52, 1.75], [0.06, 1.3, 1.12, 1.75], [0.04, 1.2, 0.3, 1.75]]) { const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), frameM); f.position.set(px, py, -1.17); room.add(f); }
     // desk, chair, lamp, books, notebook + pen, phone, laptop
@@ -170,10 +170,10 @@ window.SCENE = {
     C.setEnv(d => [0.55 + d.y * 0.2, 0.5 + d.y * 0.2, 0.6 + d.y * 0.35]);
     const field = (o = {}) => { const g = o.gold ? 1 : 0; setPaint(g ? 'gold' : 'dawn'); sun.color.set(g ? 0xffc080 : 0xffd8c0); sun.intensity = o.sun ?? 2.6; sun.position.set(g ? -10 : -30, g ? 14 : 22, g ? -60 : -50);
       hemi.color.set(g ? 0xd8b8e8 : 0xe8d8ff); hemi.groundColor.set(0x8a7a60); hemi.intensity = o.hemi ?? 1.0; S.fog.color.set(g ? 0xf0c8a0 : 0xe8c8c0); S.fog.near = 25; S.fog.far = 140; mistOn = g ? 0.4 : 1; lampL.intensity = 0; phGlow.intensity = 0; };
-    const night = (o = {}) => { room.visible = true; S.fog.near = 200; S.fog.far = 400; mistOn = 0; sun.intensity = 0.25; sun.color.set(0x8a9aff); hemi.color.set(0x5a5aa8); hemi.groundColor.set(0x1a1424); hemi.intensity = 0.55;
+    const night = (o = {}) => { room.visible = true; wallM.color.set(0x1c1a40); S.fog.near = 200; S.fog.far = 400; mistOn = 0; sun.intensity = 0.25; sun.color.set(0x8a9aff); hemi.color.set(0x5a5aa8); hemi.groundColor.set(0x1a1424); hemi.intensity = 0.55;
       hemi.intensity = 0.3; lampL.intensity = o.lamp ?? 7; bulb.visible = (o.lamp ?? 7) > 0; winM.map = winNight; winM.needsUpdate = true; phGlow.intensity = o.phone ?? 1.2; books.visible = !o.job; laptop.visible = !!o.job; phone.userData.sc.visible = true; phone.rotation.set(0, -0.35, 0); pen.visible = false;
-      C.grade({ exposure: 0.78, gain: [0.95, 0.96, 1.1], sat: 1.05, vig: 0.4 }); };
-    const morning = () => { room.visible = true; S.fog.near = 200; S.fog.far = 400; mistOn = 0; sun.intensity = 2.4; sun.color.set(0xffc890); sun.position.set(RX - 20, 18, RZ - 60); hemi.color.set(0xffe8d0); hemi.groundColor.set(0x6a5040); hemi.intensity = 1.1;
+      C.grade({ exposure: 0.62, gain: [0.92, 0.95, 1.12], sat: 1.05, vig: 0.5 }); };
+    const morning = () => { room.visible = true; wallM.color.set(0x6a5a8a); S.fog.near = 200; S.fog.far = 400; mistOn = 0; sun.intensity = 2.4; sun.color.set(0xffc890); sun.position.set(RX - 20, 18, RZ - 60); hemi.color.set(0xffe8d0); hemi.groundColor.set(0x6a5040); hemi.intensity = 1.1;
       lampL.intensity = 0; bulb.visible = false; winM.map = winDawn; winM.needsUpdate = true; phGlow.intensity = 0; books.visible = true; laptop.visible = false; phone.rotation.set(PI, -0.35, 0); phone.position.y = 0.79; pen.visible = false; C.grade({ gain: [1.06, 1.0, 0.96], bloom: 0.3, bloomT: 1.6 }); };
 
     // HUD helpers
