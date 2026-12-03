@@ -26,8 +26,8 @@ Maddy can add, remove or reorder rows any time.
 | 18 | Narasimha — the pillar, at dusk, on the threshold | series: Narasimha 3/3 | done 2026-11-23 (batch) |
 | 19 | Shakuni's dice: why he hated the Kauravas' family (folk version, say so) | single | done 2026-11-23 (batch) |
 | 20 | Gita 2.47 karmanye vadhikaraste — exam/job result tension: do your work, let go of the result | gita | done 2026-12-03 |
-| 21 | Arjuna as Brihannala: Urvashi's curse | single | todo |
-| 22 | Gita 6.35 asamshayam mahabaho — can't focus, mind always on the phone: practice + letting go | gita | todo |
+| 21 | Gita 6.35 asamshayam mahabaho — can't focus, mind always on the phone: practice + letting go | gita | todo |
+| 22 | Arjuna as Brihannala: Urvashi's curse | single | todo |
 | 23 | Why did Hanuman burn Lanka? | single | todo |
 | 24 | Gita 3.35 shreyan svadharmo vigunah — Instagram comparison: run your own race | gita | todo |
 | 25 | Draupadi's Akshaya Patra and Durvasa's visit | single | todo |
