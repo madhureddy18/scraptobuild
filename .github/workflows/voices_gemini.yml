@@ -20,8 +20,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: Cut the one take into lines by forced alignment (MMS)
         run: |
-          if [ -f out/full.wav ]; then
-            pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q indic_transliteration soundfile
+          pip install -q torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cpu && pip install -q indic_transliteration soundfile
+          if [ -d out/takes ]; then            # character voices: one or more takes, each cut by its own script
+            for tj in out/takes/take_*.json; do tw=${tj%.json}.wav
+              ffmpeg -v error -y -i $tw -ac 1 -ar 16000 /tmp/t16.wav
+              python studio/voices/align_mms.py $tj /tmp/t16.wav ${tj%.json}_align.json out $tw 2>&1 | tee -a out/log.txt
+            done
+          elif [ -f out/full.wav ]; then
             ffmpeg -v error -y -i out/full.wav -ac 1 -ar 16000 /tmp/full16.wav
             python studio/voices/align_mms.py "${{ github.event.inputs.config }}" /tmp/full16.wav out/align.json out out/full.wav 2>&1 | tee -a out/log.txt
           fi

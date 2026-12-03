@@ -28,13 +28,21 @@ URL = f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generate
 VOICE = cfg.get('voice', 'Algenib'); STY = cfg.get('style', STYLE)
 jobs = cfg['jobs']
 
-def tts(text):
-    body = {'contents': [{'role': 'user', 'parts': [{'text': text, 'speech_metadata': {'style': STY}}]}],
-            'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'voice': VOICE}}}}
+def tts(text, voice=None, style=None, parts=None, speakers=None):
+    """text = one-voice take; or parts=[(speaker, text, style)] + speakers={speaker: voiceName} for a 2-voice take."""
+    if parts:
+        body = {'contents': [{'role': 'user', 'parts': [{'text': t, 'speech_metadata': {'speaker': sp, 'style': st}} for sp, t, st in parts]}],
+                'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'multiSpeakerVoiceConfig': {'speakerVoiceConfigs': [
+                    {'speaker': sp, 'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': vn}}} for sp, vn in speakers.items()]}}}}
+    else:
+        body = {'contents': [{'role': 'user', 'parts': [{'text': text, 'speech_metadata': {'style': style or STY}}]}],
+                'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'voice': voice or VOICE}}}}
     for attempt in range(6):
         r = requests.post(URL, headers={'x-goog-api-key': K, 'Content-Type': 'application/json'}, json=body, timeout=600)
         if r.status_code == 200: break
-        P('retry', attempt, r.status_code, r.text[:1500]); time.sleep(45 * (attempt + 1))
+        P('retry', attempt, r.status_code, r.text[:1500])
+        if r.status_code == 429 and 'quota' in r.text.lower() and attempt >= 1: break   # daily quota: don't burn time
+        time.sleep(45 * (attempt + 1))
     r.raise_for_status()
     b = base64.b64decode(r.json()['candidates'][0]['content']['parts'][0]['inlineData']['data'])
     if b[:4] == b'RIFF':
@@ -70,6 +78,26 @@ def split(a, texts):
     return cuts
 
 texts = [j['text'] for j in jobs]
+# ---- CHARACTER VOICES (Maddy, 3 Dec 2026): a job may carry "who" (arjuna, krishna…); cfg["cast"] maps who -> Gemini voice.
+# Take 1 = narrator + the most-speaking character in ONE 2-speaker request; every other character = its own one-voice take.
+# Each take is written as out/takes/take_N.wav + take_N.json (that take's jobs) so the workflow can cut each take by alignment.
+whos = [j.get('who', 'narrator') for j in jobs]
+chars = sorted({w for w in whos if w != 'narrator'}, key=lambda w: -whos.count(w))
+if chars:
+    cast = cfg.get('cast', {}); styles = cfg.get('styles', {}); os.makedirs(f'{out}/takes', exist_ok=True)
+    def cstyle(w): return styles.get(w) or f"Speaking as {w.capitalize()} in the story, fully in character, natural emotional spoken Telugu, as an actor would say this line."
+    main = chars[0]; groups = [['narrator', main]] + [[c] for c in chars[1:]]
+    for n, g in enumerate(groups, 1):
+        idx = [i for i, w in enumerate(whos) if w in g]
+        if not idx: continue
+        if len(g) == 2 and any(whos[i] == 'narrator' for i in idx):
+            spk = {'Narrator': cast.get('narrator', VOICE), main.capitalize(): cast.get(main, 'Orus')}
+            a = tts(None, parts=[('Narrator' if whos[i] == 'narrator' else main.capitalize(), jobs[i]['text'], STY if whos[i] == 'narrator' else cstyle(main)) for i in idx], speakers=spk)
+        else:
+            w = whos[idx[0]]; a = tts(' <long pause> '.join(jobs[i]['text'] for i in idx), voice=cast.get(w, VOICE if w == 'narrator' else 'Orus'), style=STY if w == 'narrator' else cstyle(w))
+        save(f'{out}/takes/take_{n}.wav', a); json.dump({'jobs': [jobs[i] for i in idx]}, open(f'{out}/takes/take_{n}.json', 'w'), ensure_ascii=False)
+        P('take', n, '+'.join(g), f'{len(a)/SR:.1f}s for {len(idx)} lines'); time.sleep(8)
+    P('done (multi-voice; cut each take by alignment)'); sys.exit(0)
 if cfg.get('mode') == 'lines':   # one take per line: exact line ends (use when the one-take cut can't be verified)
     for j in jobs:
         a = tts(j['text']); save(f'{out}/{j["file"]}', a); P('line', j['file'], f'{len(a)/SR:.2f}s (own take)'); time.sleep(int(cfg.get('pause', 25)))
