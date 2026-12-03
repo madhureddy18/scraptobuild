@@ -171,8 +171,8 @@ window.SCENE = {
     const field = (o = {}) => { const g = o.gold ? 1 : 0; setPaint(g ? 'gold' : 'dawn'); sun.color.set(g ? 0xffc080 : 0xffd8c0); sun.intensity = o.sun ?? 2.6; sun.position.set(g ? -10 : -30, g ? 14 : 22, g ? -60 : -50);
       hemi.color.set(g ? 0xd8b8e8 : 0xe8d8ff); hemi.groundColor.set(0x8a7a60); hemi.intensity = o.hemi ?? 1.0; S.fog.color.set(g ? 0xf0c8a0 : 0xe8c8c0); S.fog.near = 25; S.fog.far = 140; mistOn = g ? 0.4 : 1; lampL.intensity = 0; phGlow.intensity = 0; };
     const night = (o = {}) => { room.visible = true; S.fog.near = 200; S.fog.far = 400; mistOn = 0; sun.intensity = 0.25; sun.color.set(0x8a9aff); hemi.color.set(0x5a5aa8); hemi.groundColor.set(0x1a1424); hemi.intensity = 0.55;
-      lampL.intensity = o.lamp ?? 7; bulb.visible = (o.lamp ?? 7) > 0; winM.map = winNight; winM.needsUpdate = true; phGlow.intensity = o.phone ?? 1.2; books.visible = !o.job; laptop.visible = !!o.job; phone.userData.sc.visible = true; phone.rotation.set(0, -0.35, 0); pen.visible = false;
-      C.grade({ gain: [1.0, 0.98, 1.06], sat: 1.05 }); };
+      hemi.intensity = 0.3; lampL.intensity = o.lamp ?? 7; bulb.visible = (o.lamp ?? 7) > 0; winM.map = winNight; winM.needsUpdate = true; phGlow.intensity = o.phone ?? 1.2; books.visible = !o.job; laptop.visible = !!o.job; phone.userData.sc.visible = true; phone.rotation.set(0, -0.35, 0); pen.visible = false;
+      C.grade({ exposure: 0.78, gain: [0.95, 0.96, 1.1], sat: 1.05, vig: 0.4 }); };
     const morning = () => { room.visible = true; S.fog.near = 200; S.fog.far = 400; mistOn = 0; sun.intensity = 2.4; sun.color.set(0xffc890); sun.position.set(RX - 20, 18, RZ - 60); hemi.color.set(0xffe8d0); hemi.groundColor.set(0x6a5040); hemi.intensity = 1.1;
       lampL.intensity = 0; bulb.visible = false; winM.map = winDawn; winM.needsUpdate = true; phGlow.intensity = 0; books.visible = true; laptop.visible = false; phone.rotation.set(PI, -0.35, 0); phone.position.y = 0.79; pen.visible = false; C.grade({ gain: [1.06, 1.0, 0.96], bloom: 0.3, bloomT: 1.6 }); };
 
@@ -195,9 +195,9 @@ window.SCENE = {
         C.cam(V3(lerp(9, 6.5, k), lerp(6.5, 3.4, k), lerp(14, 8.5, k)), V3(0, lerp(1.6, 2.0, k), lerp(-4, -1, k)), { fov: 40 }); C.HUD = chapter('KURUKSHETRA', 'the first morning', clamp(prog(u, 0.1, 0.25)) * (1 - prog(u, 0.85, 1))); },
       sit(t, u) { field({ sun: 2.4 }); krishnaFwd(t); const k = ease(u); const sitK = ease(prog(u, 0.25, 0.6));
         if (sitK < 0.5) { onDeck(ARJ, -0.45, 0.05, FWD - 0.15); L1(ARJ, t, ov(P.holdBow, { neck: [0.2 * sitK, 0, 0], face: { sad: 0.6, brow: 0.4 } })); bowInHand(ARJ); } else { arjunaSit(t); bowOnDeck(); }
-        ch.updateMatrixWorld(true); const c = ch.localToWorld(V3(-0.4, 1.4, 0)); C.cam(c.clone().add(V3(lerp(3.6, 2.8, k), lerp(0.9, 0.5, k), lerp(-2.6, -2.0, k))), c.clone().add(V3(0, lerp(0.3, -0.1, sitK), 0)), { fov: 36, aper: 0.006 }); },
+        const h = headPos(ARJ); C.cam(h.clone().add(V3(lerp(2.4, 1.7, k), lerp(1.3, 1.0, k), lerp(2.8, 2.0, k))), h.clone().add(V3(0, lerp(-0.2, -0.45, sitK), 0)), { fov: 36, aper: 0.006 }); },   // rear-left, above the panels
       fear(t, u) { field({ sun: 2.2, hemi: 0.9 }); krishnaFwd(t); arjunaSit(t, P.headHand, { sad: 1, close: 0.3, brow: 0.5 }); bowOnDeck(); const k = ease(u);
-        camOn(ARJ, lerp(1.6, 1.15, k), 0.45, -0.1, 30, 0.014, -0.08); C.grade({ sat: 0.88, gain: [0.98, 0.98, 1.05] }); },
+        { const h = headPos(ARJ); C.cam(h.clone().add(V3(lerp(1.3, 0.95, k), lerp(0.55, 0.35, k), lerp(1.2, 0.85, k))), h.clone().add(V3(0, -0.12, 0)), { fov: 30, aper: 0.014 }); } C.grade({ sat: 0.88, gain: [0.98, 0.98, 1.05] }); },
       krishna(t, u) { field({ sun: 2.8 }); krishnaBack(t, POSE.stand, { smile: 0.55 + 0.1 * ease(u) }); arjunaSit(t); bowOnDeck(); const k = ease(u);
         camOn(KRS, lerp(1.7, 1.2, k), -0.5, 0.0, 30, 0.012); C.HUD = chapter('CHAPTER 2', 'Verse 47', clamp(prog(u, 0.45, 0.6)) * (1 - prog(u, 0.92, 1))); },
       shloka(t, u) { field({ sun: 2.8 }); krishnaBack(t, P.teach); arjunaSit(t, P.lookUp, { sad: 0.4, wide: 0.2 }); bowOnDeck(); haloAt(KRS, lerp(2.2, 3.2, ease(u)), 0.75);
@@ -217,7 +217,7 @@ window.SCENE = {
       twist(t, u) { field({ gold: 1, sun: 3.0 }); krishnaBack(t, POSE.stand, { smile: 0.6 }); const up = ease(prog(u, 0.05, 0.5));
         if (up < 0.5) { arjunaSit(t, P.lookUp, { sad: 0, smile: 0.2 }); bowOnDeck(); } else { onDeck(ARJ, -0.45, 0.05, FWD - 0.15); L1(ARJ, t, ov(P.holdBow, { face: { smile: 0.15, brow: -0.2 } })); bowInHand(ARJ); }
         const h = headPos(ARJ); const k = ease(u); C.cam(h.clone().add(V3(lerp(2.6, 2.1, k), lerp(-1.2, -0.7, k), lerp(-2.2, -1.6, k))), h.clone().add(V3(0, -0.2, 0)), { fov: 36, aper: 0.006 }); C.grade({ bloom: 0.4, bloomT: 1.4 }); },
-      takeaway(t, u) { morning(); const k = ease(u); C.cam(rp(lerp(0.4, 1.1, k), lerp(1.15, 1.5, k), lerp(0.2, 1.4, k)), rp(0.2, lerp(0.95, 1.3, k), -0.8), { fov: 36, aper: 0.004 }); },
+      takeaway(t, u) { morning(); const k = ease(u); C.cam(rp(lerp(0.55, 0.95, k), lerp(1.25, 1.45, k), lerp(0.55, 1.6, k)), rp(0.25, lerp(1.25, 1.55, k), -1.1), { fov: 40, aper: 0.003 }); },   // desk + the sunrise window
       cta(t, u) { field({ gold: 1, sun: 3.0 }); krishnaFwd(t, { smile: 0.4 }); onDeck(ARJ, -0.45, 0.05, FWD - 0.15); L1(ARJ, t, ov(P.holdBow, { face: { smile: 0.2 } })); bowInHand(ARJ); const k = ease(u);
         C.cam(V3(lerp(6, 9, k), lerp(2.2, 4, k), lerp(-6, -10, k)), V3(0, 2.2, 0), { fov: 40 }); const a = eo(clamp(u * 2.5));
         C.HUD = x => { let g = x.createLinearGradient(0, 0, 0, 820); g.addColorStop(0, `rgba(10,8,30,${0.9 * a})`); g.addColorStop(1, 'rgba(10,8,30,0)'); x.fillStyle = g; x.fillRect(0, 0, 1080, 820);
