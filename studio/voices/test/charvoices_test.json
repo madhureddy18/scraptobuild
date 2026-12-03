@@ -1,0 +1,35 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": {
+  "narrator": "Algenib",
+  "arjuna": "Orus",
+  "krishna": "Charon"
+ },
+ "styles": {
+  "arjuna": "Arjuna, a great warrior suddenly confused and close to tears, asking his closest friend for help, in spoken Telugu.",
+  "krishna": "Krishna, calm, warm and gently smiling, explaining with quiet authority, in spoken Telugu."
+ },
+ "jobs": [
+  {
+   "text": "యుద్ధం మొదలయ్యే ముందు, అర్జునుడు విల్లు కింద పెట్టేసి, కృష్ణుడి వైపు చూశాడు.",
+   "file": "01.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "కేశవా, నా సొంత వాళ్ళతో ఎలా యుద్ధం చేయను? నా మనసు ఎందుకు ఇంత భయపడుతోంది?",
+   "file": "02.wav",
+   "who": "arjuna"
+  },
+  {
+   "text": "అప్పుడు కృష్ణుడు చిరునవ్వుతో చెప్పాడు.",
+   "file": "03.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "పార్థా, నీ పని నువ్వు చెయ్. ఫలితం గురించి భయపడకు.",
+   "file": "04.wav",
+   "who": "krishna"
+  }
+ ]
+}
