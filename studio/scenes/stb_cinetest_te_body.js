@@ -127,8 +127,8 @@ window.SCENE = {
     S.fog = new THREE.Fog(0xd9944f, 10, 95);
     const sun = new THREE.DirectionalLight(0xffb060, 4.2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 5, far: 160 }); sun.shadow.bias = -0.0004; S.add(sun);
     const rim = new THREE.DirectionalLight(0xffd8a0, 0); S.add(rim);
-    const hemi = new THREE.HemisphereLight(0x5a7aa8, 0x4a2a14, 0.55); S.add(hemi);   // cool sky fill vs warm bounce = teal/orange
-    C.setEnv(d => [0.45 + d.y * 0.15, 0.38 + d.y * 0.18, 0.34 + d.y * 0.3]);
+    const hemi = new THREE.HemisphereLight(0x3a5a88, 0x2a1408, 0.22); S.add(hemi);   // weak cool fill vs warm bounce = teal/orange, faces mostly in shadow
+    C.setEnv(d => [0.12 + d.y * 0.06, 0.12 + d.y * 0.08, 0.16 + d.y * 0.14]);
     // giant setting sun: disc + glow, always placed on the line from camera through a chosen horizon point
     const discTex = canvasTex(512, 512, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,236,170,1)'); g.addColorStop(0.62, 'rgba(255,178,70,1)'); g.addColorStop(0.7, 'rgba(255,150,50,0.9)'); g.addColorStop(1, 'rgba(255,120,30,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
     const disc = new THREE.Sprite(new THREE.SpriteMaterial({ map: discTex, fog: false, depthWrite: false, transparent: true, color: new THREE.Color(1.6, 1.3, 1.0) })); disc.renderOrder = -1; S.add(disc); C.hideable(disc);
@@ -137,13 +137,13 @@ window.SCENE = {
       sun.position.copy(p.clone().sub(camPos).normalize().multiplyScalar(60).add(V3(0, 8, 0))); sun.target.position.set(0, 1, 0); sun.target.updateMatrixWorld(); };
     // haze: big soft layers between the camera and the far plane (additive, warm)
     const hazeTex = canvasTex(256, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,190,110,0)'); g.addColorStop(0.55, 'rgba(255,170,90,0.55)'); g.addColorStop(1, 'rgba(255,160,80,0.0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
-    const hazes = [0, 1, 2, 3].map(i => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: hazeTex, depthWrite: false, transparent: true, opacity: 0.35, color: new THREE.Color(1.0, 0.75, 0.5) })); S.add(m); C.hideable(m); return m; });
-    const hazeOn = (camPos, look, a = 1) => { const f = look.clone().sub(camPos).normalize(); hazes.forEach((m, i) => { const d = [9, 18, 32, 55][i]; m.position.copy(camPos).addScaledVector(f, d); m.position.y = camPos.y - 0.5 + i * 0.6; m.scale.set(d * 2.2, d * 0.9, 1); m.material.opacity = a * [0.18, 0.22, 0.28, 0.35][i]; m.visible = true; }); };
+    const hazes = [0, 1, 2, 3].map(i => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: hazeTex, depthWrite: false, transparent: true, opacity: 0.35, color: new THREE.Color(1.0, 0.6, 0.3) })); S.add(m); C.hideable(m); return m; });
+    const hazeOn = (camPos, look, a = 1) => { const f = look.clone().sub(camPos).normalize(); hazes.forEach((m, i) => { const d = [9, 18, 32, 55][i]; m.position.copy(camPos).addScaledVector(f, d); m.position.y = camPos.y - 0.5 + i * 0.6; m.scale.set(d * 2.2, d * 0.9, 1); m.material.opacity = a * [0.0, 0.06, 0.12, 0.2][i]; m.visible = true; }); };
     // dust drifting in the light
     let motesOn = 0, motesC = V3(0, 1.5, 0); const motes = pts(220, new THREE.Color(2.2, 1.5, 0.7), (i, t) => { if (!motesOn) return [0, -99, 0, 0, 0]; const ph = (t * 0.05 + hash(i)) % 1;
       return [motesC.x + (hash(i + 1) - 0.5) * 6 + Math.sin(t * 0.3 + i) * 0.3, motesC.y + (hash(i + 2) - 0.5) * 3 + ph * 0.8, motesC.z + (hash(i + 3) - 0.5) * 6, 0.012 + hash(i + 4) * 0.02, motesOn * 0.8 * Math.sin(ph * PI)]; });
     // the ridge for the silhouette shot
-    const ridge = new THREE.Mesh(new THREE.SphereGeometry(30, 48, 16, 0, TAU, 0, PI * 0.12), mat(0x1a0d06, { roughness: 1 })); ridge.position.set(0, -26.4, -40); S.add(ridge); C.hideable(ridge);
+    const ridge = new THREE.Mesh(new THREE.SphereGeometry(30, 48, 16, 0, TAU, 0, PI * 0.12), mat(0x1a0d06, { roughness: 1 })); ridge.position.set(84, -26.4, 0); S.add(ridge); C.hideable(ridge);
     // Pandava silhouettes (five brothers + Krishna): clones of our rigs, varied height, with weapons
     const LINE = [['assets/myth/yudhishthira.glb', 1.0, 'spear'], ['assets/myth/karna.glb', 1.08, 'mace'], ['assets/myth/arjuna.glb', 1.0, 'bow'], ['assets/myth/krishna.glb', 0.98, ''], ['assets/myth/arjuna.glb', 0.95, 'sword'], ['assets/myth/yudhishthira.glb', 0.94, 'spear']]
       .map(([u, s, w], i) => { const M = gltfChar(u, { seed: 2 + i * 1.3, scale: s }); const wp = new THREE.Group();
@@ -156,18 +156,18 @@ window.SCENE = {
     const strM = new THREE.MeshBasicMaterial({ color: 0xf8f0d8 }); const strs = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, 1, 4), strM); S.add(m); C.hideable(m); return m; });
     const P2 = { aim: { shL: [-1.5, 0.15, 0.1], elL: [0, 0, 0], curlL: 1.2, shR: [-1.45, -0.35, -0.2], elR: [-2.1, 0, 0], curlR: 0.9, chest: [0, 0.25, 0], neck: [0, -0.25, 0] },
       bless: { shR: [-2.4, 0.0, -0.3], elR: [-0.5, 0, 0], wrR: [-0.6, 0, 0], curlR: 0.05, shL: [0.05, 0, 0.12], elL: [-0.3, 0, 0] } };
-    const grade = (o = {}) => C.grade(Object.assign({ exposure: 1.0, lift: [0.0, 0.025, 0.05], gain: [1.1, 0.98, 0.84], sat: 1.12, vig: 0.55, bloom: 0.45, bloomT: 1.25, bloomR: 0.6, grain: 0.03, ca: 0.0018 }, o));
-    const golden = (o = {}) => { setPaint('gold'); domeM.uniforms.top.value.set(0x2a2a5a); domeM.uniforms.hor.value.set(0xff9a4a); S.fog.color.set(0xd9944f); S.fog.near = o.fogNear ?? 10; S.fog.far = o.fogFar ?? 95;
-      sun.intensity = o.sun ?? 4.2; rim.intensity = 0; hemi.intensity = o.hemi ?? 0.55; mistOn = o.dust ?? 0.5; windK = o.wind ?? 0.6; motesOn = o.motes ?? 1; grade(o.grade); };
-    const silh = (o = {}) => { setPaint('gold'); domeM.uniforms.top.value.set(0x4a1a10); domeM.uniforms.hor.value.set(0xffa040); S.fog.color.set(0xff8a30); S.fog.near = 30; S.fog.far = 200; sun.intensity = 0.15; hemi.intensity = 0.05; mistOn = 0; motesOn = 0;
+    const grade = (o = {}) => C.grade(Object.assign({ exposure: 0.92, lift: [0.0, 0.012, 0.035], gain: [1.14, 0.97, 0.8], sat: 1.18, vig: 0.7, bloom: 0.55, bloomT: 1.05, bloomR: 0.65, grain: 0.035, ca: 0.0018 }, o));
+    const golden = (o = {}) => { setPaint('gold'); domeM.uniforms.top.value.set(0x141432); domeM.uniforms.hor.value.set(0xe8702a); S.fog.color.set(0xb8642a); S.fog.near = o.fogNear ?? 14; S.fog.far = o.fogFar ?? 110; ch.visible = true;
+      sun.intensity = (o.sun ?? 4.2) * 1.5; rim.intensity = 0; hemi.intensity = o.hemi ?? 0.22; mistOn = o.dust ?? 0.5; windK = o.wind ?? 0.6; motesOn = o.motes ?? 1; grade(o.grade); };
+    const silh = (o = {}) => { setPaint('gold'); ch.visible = false; domeM.uniforms.top.value.set(0x4a1a10); domeM.uniforms.hor.value.set(0xffa040); S.fog.color.set(0xff8a30); S.fog.near = 30; S.fog.far = 200; sun.intensity = 0.15; hemi.intensity = 0.05; mistOn = 0; motesOn = 0;
       grade({ exposure: 1.05, lift: [0.0, 0.0, 0.0], gain: [1.15, 0.95, 0.75], sat: 1.25, vig: 0.6, bloom: 0.55, bloomT: 1.1 }); };
     const camAt = (pos, look, o = {}) => { C.cam(pos, look, Object.assign({ fov: 32, aper: 0.0 }, o)); return [pos, look]; };
 
     // ================================================================ shots
     const SH = {
       sun(t, u, s) { silh(); const lt = t - s.t0; const k = ease(u);
-        const pos = V3(0, lerp(1.0, 1.2, k), lerp(6.5, 5.2, k)), look = V3(0, 2.1, -40); camAt(pos, look, { fov: 30 }); sunAt(pos, V3(0, 0, -1), 64, 0.075);
-        LINE.forEach(({ M, wp, w }, i) => { const x = (i - 2.5) * 1.05 + Math.sin(i * 7) * 0.12; place(M, x, -37.4 - Math.abs(i - 2.5) * 0.15, (i - 2.5) * 0.12, 3.6 - Math.abs(x) * 0.012); M.apply(life(M, t, POSE.stand, { energy: 0.6 }), t); C.mocap(M, i % 2 ? 'listen' : 'explain', lt, { at: 2 + i * 1.7, w: 0.55, armsDown: 0.5 });
+        const pos = V3(lerp(50.5, 51.8, k), lerp(1.0, 1.2, k), 0), look = V3(84, 2.1, 0); camAt(pos, look, { fov: 30 }); sunAt(pos, V3(1, 0, 0), 64, 0.075);
+        LINE.forEach(({ M, wp, w }, i) => { const z = (i - 2.5) * 1.05 + Math.sin(i * 7) * 0.12; place(M, 81.4 + Math.abs(i - 2.5) * 0.15, z, -PI / 2 + (i - 2.5) * 0.12, 3.6 - Math.abs(z) * 0.012); M.apply(life(M, t, POSE.stand, { energy: 0.6 }), t); C.mocap(M, i % 2 ? 'listen' : 'explain', lt, { at: 2 + i * 1.7, w: 0.55, armsDown: 0.5 });
           if (w) { M.root.updateMatrixWorld(true); const hp = M.hands.R.wr.getWorldPosition(V3(0, 0, 0)); wp.position.copy(hp).add(V3(0, w === 'mace' ? 0.35 : 0.5, 0)); wp.rotation.set(0, 0, w === 'mace' ? 0.5 : 0.08); wp.visible = true; } });
         C.HUD = x => { label(x, 'MAHABHARATAM', 540, 1540, 58, '#ffe0b0', clamp(prog(u, 0.25, 0.5)) * (1 - prog(u, 0.9, 1)), 'EB Garamond', '600', 14); }; },
       profile(t, u, s) { golden({ sun: 4.6 }); const lt = t - s.t0; krishnaFwd(t); arjunaStand(t, POSE.stand, { brow: 0.35, squint: 0.3 }); C.mocap(ARJ, 'listen', lt, { at: 4, w: 0.5, upper: true }); bowInHand(ARJ);
