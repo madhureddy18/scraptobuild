@@ -528,6 +528,47 @@ window.CINEMA = (K, T) => {
       M.face(t, p.face || {}); };
     heroes.push(M); return M;
   }
+  // ================================================================ MOTION CAPTURE (4 Dec 2026): real recorded human movement on our MakeHuman rigs.
+  // window.MOCAP[name] = {fps, n, joints, data} from studio/mocap/bvh_to_json.py (CMU mocap, performer facing +Z, leg length 1).
+  // C.mocap(M, name, t, o): call AFTER M.apply(life(...)) (which still drives face, fingers and breathing). Every body bone is turned so it
+  // points where the performer's matching limb points (direction matching), pelvis turned with the hips, pelvis height follows the hips.
+  // o: { at: seconds into the clip at t, speed: 1, w: 0..1 blend, upper: true = arms/spine/neck only (legs keep the pose, e.g. seated),
+  //      loop: 'pingpong' | 'wrap' | 'clamp', mirror: false, armsDown: 0..1 pulls hands toward the sides (calmer) }
+  const _mv = (a, b) => b.clone().sub(a);
+  const _fr = (clip, f, j) => { const k = (f * clip.nj + clip.ix[j]) * 3, d = clip.data; return V3(d[k], d[k + 1], d[k + 2]); };
+  const _clip = name => { const c = window.MOCAP && window.MOCAP[name]; if (!c) return null; if (!c.ix) { c.ix = {}; c.joints.forEach((j, i) => c.ix[j] = i); c.nj = c.joints.length; } return c; };
+  const _pos = (clip, ft, j, mirror) => { const f0 = Math.floor(ft), f1 = Math.min(clip.n - 1, f0 + 1), a = ft - f0; let jj = j; if (mirror) jj = j.startsWith('Left') ? 'Right' + j.slice(4) : j.startsWith('Right') ? 'Left' + j.slice(5) : j;
+    const p = _fr(clip, f0, jj).lerp(_fr(clip, f1, jj), a); if (mirror) p.x = -p.x; return p; };
+  const _qA = new THREE.Quaternion(), _qB = new THREE.Quaternion(), _qC = new THREE.Quaternion();
+  const _aim = (b, c, dW, w) => { if (!b || !c) return; b.updateWorldMatrix(true, false); c.updateWorldMatrix(false, false); const pb = b.getWorldPosition(V3(0, 0, 0)), pc = c.getWorldPosition(V3(0, 0, 0));
+    const cur = pc.sub(pb).normalize(); if (cur.lengthSq() < 1e-8) return; _qA.setFromUnitVectors(cur, dW.clone().normalize()); if (w < 1) _qA.slerp(_qB.identity(), 1 - w);
+    b.getWorldQuaternion(_qB); _qB.premultiply(_qA); b.parent.getWorldQuaternion(_qC); b.quaternion.copy(_qC.invert().multiply(_qB)); b.updateMatrixWorld(true); };
+  C.mocap = (M, name, t, o = {}) => { const clip = _clip(name); if (!clip) return; const B = M.B, w = o.w ?? 1;
+    let ft = ((o.at || 0) + t * (o.speed || 1)) * clip.fps; const L = clip.n - 1;
+    if ((o.loop || 'pingpong') === 'pingpong') { const m = ft % (2 * L); ft = m < L ? m : 2 * L - m; } else if (o.loop === 'wrap') ft = ft % L; else ft = Math.min(L, Math.max(0, ft));
+    const P = j => _pos(clip, ft, j, o.mirror);
+    M.root.updateMatrixWorld(true); const rq = M.root.getWorldQuaternion(new THREE.Quaternion());
+    const W = v => v.applyQuaternion(rq);   // performer space -> world (scale-free directions)
+    // pelvis: height + orientation (hip line + spine up)
+    if (!o.upper) { if (M._mocapLeg == null) { const a = B.thigh_l.getWorldPosition(V3(0, 0, 0)), k = B.calf_l.getWorldPosition(V3(0, 0, 0)), f = B.foot_l.getWorldPosition(V3(0, 0, 0)); M._mocapLeg = (a.distanceTo(k) + k.distanceTo(f)) / (M.root.getWorldScale(V3(0, 0, 0)).y || 1); M._mocapHipsY = B.pelvis.position.y; M._mocapSrcHips = null; }
+      const hy = P('Hips').y; if (M._mocapSrcHips == null) M._mocapSrcHips = _pos(clip, 0, 'Hips').y;
+      B.pelvis.position.y = M._mocapHipsY + (hy - M._mocapSrcHips) * M._mocapLeg * w * (B.pelvis.parent ? 1 / (B.pelvis.parent.getWorldScale(V3(0, 0, 0)).y / (M.root.getWorldScale(V3(0, 0, 0)).y || 1) || 1) : 1); }
+    { const right = W(_mv(P('LeftUpLeg'), P('RightUpLeg'))), up = W(_mv(P('Hips'), P('Spine1')));
+      B.pelvis.updateWorldMatrix(true, false); const cr = _mv(B.thigh_l.getWorldPosition(V3(0, 0, 0)), B.thigh_r.getWorldPosition(V3(0, 0, 0))).normalize();
+      _qA.setFromUnitVectors(cr, right.clone().normalize()); const cu = _mv(B.pelvis.getWorldPosition(V3(0, 0, 0)), B.spine_03.getWorldPosition(V3(0, 0, 0))).applyQuaternion(_qA);
+      const rn = right.clone().normalize(), pu = cu.sub(rn.clone().multiplyScalar(cu.dot(rn))).normalize(), du = up.clone().sub(rn.clone().multiplyScalar(up.dot(rn))).normalize();
+      const ang = Math.atan2(pu.clone().cross(du).dot(rn), pu.dot(du)); _qA.premultiply(_qC.setFromAxisAngle(rn, ang)); if (w < 1) _qA.slerp(_qB.identity(), 1 - w);
+      B.pelvis.getWorldQuaternion(_qB); _qB.premultiply(_qA); B.pelvis.parent.getWorldQuaternion(_qC); B.pelvis.quaternion.copy(_qC.invert().multiply(_qB)); B.pelvis.updateMatrixWorld(true); }
+    const D = (a, b) => W(_mv(P(a), P(b)));
+    _aim(B.spine_01, B.spine_03, D('LowerBack', 'Spine1'), w); _aim(B.spine_03, B.neck_01, D('Spine1', 'Neck'), w); _aim(B.neck_01, B.head, D('Neck', 'Head'), w * 0.8);
+    const ad = o.armsDown || 0;
+    for (const [s, S] of [['l', 'Left'], ['r', 'Right']]) {
+      _aim(B['clavicle_' + s], B['upperarm_' + s], D(S + 'Shoulder', S + 'Arm'), w * 0.7);
+      let ua = D(S + 'Arm', S + 'ForeArm'); if (ad) ua.lerp(V3(0, -1, 0).applyQuaternion(_qC.identity()), ad).normalize();
+      _aim(B['upperarm_' + s], B['lowerarm_' + s], ua, w); _aim(B['lowerarm_' + s], B['hand_' + s], D(S + 'ForeArm', S + 'Hand'), w);
+      _aim(B['hand_' + s], B['middle_01_' + s] || B['index_01_' + s], D(S + 'Hand', S + 'HandIndex1'), w * 0.6);
+      if (!o.upper) { _aim(B['thigh_' + s], B['calf_' + s], D(S + 'UpLeg', S + 'Leg'), w); _aim(B['calf_' + s], B['foot_' + s], D(S + 'Leg', S + 'Foot'), w); _aim(B['foot_' + s], B['ball_' + s], D(S + 'Foot', S + 'ToeBase'), w * 0.8); } }
+  };
   // procedural life: breathing, weight shift, gaze drift, talking head motion, hand gestures while speaking
   const life = (M, t, base, o = {}) => { const s = (M.o.seed || 1), v = o.talk || 0, a = o.energy ?? 1;
     const n1 = Math.sin(t * 0.7 + s) * 0.6 + Math.sin(t * 1.31 + s * 2) * 0.4, n2 = Math.sin(t * 0.53 + s * 3) * 0.6 + Math.sin(t * 1.07 + s) * 0.4, br = Math.sin(t * 1.7 + s);
