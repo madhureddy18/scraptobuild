@@ -159,14 +159,14 @@ window.SCENE = {
     const grade = (o = {}) => C.grade(Object.assign({ exposure: 0.92, lift: [0.0, 0.012, 0.035], gain: [1.14, 0.97, 0.8], sat: 1.18, vig: 0.7, bloom: 0.55, bloomT: 1.05, bloomR: 0.65, grain: 0.035, ca: 0.0018 }, o));
     const golden = (o = {}) => { setPaint('gold'); domeM.uniforms.top.value.set(0x141432); domeM.uniforms.hor.value.set(0xe8702a); S.fog.color.set(0xb8642a); S.fog.near = o.fogNear ?? 14; S.fog.far = o.fogFar ?? 110; ch.visible = true;
       sun.intensity = (o.sun ?? 4.2) * 1.5; rim.intensity = 0; hemi.intensity = o.hemi ?? 0.22; mistOn = o.dust ?? 0.5; windK = o.wind ?? 0.6; motesOn = o.motes ?? 1; grade(o.grade); };
-    const silh = (o = {}) => { setPaint('gold'); ch.visible = false; domeM.uniforms.top.value.set(0x4a1a10); domeM.uniforms.hor.value.set(0xffa040); S.fog.color.set(0xff8a30); S.fog.near = 30; S.fog.far = 200; sun.intensity = 0.15; hemi.intensity = 0.05; mistOn = 0; motesOn = 0;
+    const silh = (o = {}) => { setPaint('gold'); ch.visible = false; domeM.uniforms.top.value.set(0x4a1a10); domeM.uniforms.hor.value.set(0xffa040); S.fog.color.set(0xff8a30); S.fog.near = 400; S.fog.far = 900; sun.intensity = 0.15; hemi.intensity = 0.05; mistOn = 0; motesOn = 0;
       grade({ exposure: 1.05, lift: [0.0, 0.0, 0.0], gain: [1.15, 0.95, 0.75], sat: 1.25, vig: 0.6, bloom: 0.55, bloomT: 1.1 }); };
     const camAt = (pos, look, o = {}) => { C.cam(pos, look, Object.assign({ fov: 32, aper: 0.0 }, o)); return [pos, look]; };
 
     // ================================================================ shots
     const SH = {
       sun(t, u, s) { silh(); const lt = t - s.t0; const k = ease(u);
-        const pos = V3(lerp(50.5, 51.8, k), lerp(1.0, 1.2, k), 0), look = V3(84, 2.1, 0); camAt(pos, look, { fov: 30 }); sunAt(pos, V3(1, 0, 0), 64, 0.075);
+        const pos = V3(lerp(50.5, 51.8, k), lerp(1.0, 1.2, k), 0), look = V3(84, 2.1, 0); camAt(pos, look, { fov: 30 }); sunAt(pos, V3(1, 0, 0), 70, 0.07); disc.material.fog = false; disc.scale.set(78, 78, 1); glow.scale.set(160, 160, 1);
         LINE.forEach(({ M, wp, w }, i) => { const z = (i - 2.5) * 1.05 + Math.sin(i * 7) * 0.12; place(M, 81.4 + Math.abs(i - 2.5) * 0.15, z, -PI / 2 + (i - 2.5) * 0.12, 3.6 - Math.abs(z) * 0.012); M.apply(life(M, t, POSE.stand, { energy: 0.6 }), t); C.mocap(M, i % 2 ? 'listen' : 'explain', lt, { at: 2 + i * 1.7, w: 0.55, armsDown: 0.5 });
           if (w) { M.root.updateMatrixWorld(true); const hp = M.hands.R.wr.getWorldPosition(V3(0, 0, 0)); wp.position.copy(hp).add(V3(0, w === 'mace' ? 0.35 : 0.5, 0)); wp.rotation.set(0, 0, w === 'mace' ? 0.5 : 0.08); wp.visible = true; } });
         C.HUD = x => { label(x, 'MAHABHARATAM', 540, 1540, 58, '#ffe0b0', clamp(prog(u, 0.25, 0.5)) * (1 - prog(u, 0.9, 1)), 'EB Garamond', '600', 14); }; },
