@@ -1,0 +1,19 @@
+take 1 narrator+krishna 89.5s for 13 lines
+take 2 arjuna 9.7s for 1 lines
+done (multi-voice; cut each take by alignment)
+Downloading: "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt" to /home/runner/.cache/torch/hub/checkpoints/model.pt
+  0%|          | 0.00/1.18G [00:00<?, ?B/s]  2%|▏         | 29.4M/1.18G [00:00<00:04, 307MB/s]  5%|▌         | 64.8M/1.18G [00:00<00:03, 344MB/s]  8%|▊         | 102M/1.18G [00:00<00:03, 364MB/s]  12%|█▏        | 144M/1.18G [00:00<00:02, 394MB/s] 15%|█▌        | 185M/1.18G [00:00<00:02, 406MB/s] 20%|█▉        | 235M/1.18G [00:00<00:02, 447MB/s] 23%|██▎       | 278M/1.18G [00:00<00:02, 445MB/s] 27%|██▋       | 320M/1.18G [00:00<00:02, 442MB/s] 30%|███       | 362M/1.18G [00:00<00:02, 413MB/s] 35%|███▍      | 417M/1.18G [00:01<00:01, 460MB/s] 39%|███▉      | 470M/1.18G [00:01<00:01, 489MB/s] 44%|████▎     | 526M/1.18G [00:01<00:01, 516MB/s] 48%|████▊     | 575M/1.18G [00:01<00:01, 514MB/s] 52%|█████▏    | 626M/1.18G [00:01<00:01, 519MB/s] 57%|█████▋    | 685M/1.18G [00:01<00:00, 548MB/s] 62%|██████▏   | 744M/1.18G [00:01<00:00, 570MB/s] 66%|██████▋   | 799M/1.18G [00:01<00:00, 546MB/s] 71%|███████   | 851M/1.18G [00:01<00:00, 530MB/s] 75%|███████▍  | 902M/1.18G [00:01<00:00, 522MB/s] 80%|███████▉  | 960M/1.18G [00:02<00:00, 545MB/s] 84%|████████▍ | 0.99G/1.18G [00:02<00:00, 545MB/s] 88%|████████▊ | 1.04G/1.18G [00:02<00:00, 536MB/s] 93%|█████████▎| 1.09G/1.18G [00:02<00:00, 526MB/s] 97%|█████████▋| 1.14G/1.18G [00:02<00:00, 546MB/s]100%|██████████| 1.18G/1.18G [00:02<00:00, 499MB/s]
+{'line': 2, 'prev_end': 6.121, 'next_start': 7.461, 'cut': 6.791}
+{'line': 3, 'prev_end': 13.201, 'next_start': 13.682, 'cut': 13.442}
+{'line': 4, 'prev_end': 18.582, 'next_start': 19.362, 'cut': 18.972}
+{'line': 5, 'prev_end': 25.583, 'next_start': 26.543, 'cut': 26.063}
+{'line': 6, 'prev_end': 35.944, 'next_start': 36.924, 'cut': 36.434}
+{'line': 7, 'prev_end': 46.145, 'next_start': 47.185, 'cut': 46.665}
+{'line': 8, 'prev_end': 55.546, 'next_start': 55.846, 'cut': 55.696}
+{'line': 9, 'prev_end': 61.887, 'next_start': 62.407, 'cut': 62.147}
+{'line': 10, 'prev_end': 68.308, 'next_start': 68.748, 'cut': 68.528}
+{'line': 11, 'prev_end': 72.948, 'next_start': 73.668, 'cut': 73.308}
+{'line': 12, 'prev_end': 82.709, 'next_start': 83.009, 'cut': 82.859}
+{'line': 13, 'prev_end': 86.37, 'next_start': 86.91, 'cut': 86.64}
+wrote 13 lines to out
+wrote 1 lines to out
