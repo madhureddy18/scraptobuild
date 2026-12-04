@@ -1,0 +1,25 @@
+name: remux (new subtitles / music level, same picture)
+on:
+  workflow_dispatch:
+    inputs:
+      scene: { description: 'Scene name (e.g. stb_gita635_te)', default: '' }
+      tag: { description: 'render-out branch suffix the picture lives on (e.g. -gita635)', default: '' }
+      music_gain: { description: 'Music level, 1.0 = as rendered (0.5 quieter, 1.5 louder)', default: '1.0' }
+permissions:
+  contents: write
+jobs:
+  remux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fontconfig)
+      - run: git clone -q --depth 1 -b render-out${{ github.event.inputs.tag }} "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" prev && ls -la prev && test -f prev/${{ github.event.inputs.scene }}_pic.mp4 || (echo "No picture-only copy on render-out${{ github.event.inputs.tag }}: this reel was rendered before 4 Dec 2026, run render.yml instead"; exit 1)
+      - run: bash studio/render/setup.sh "${{ github.event.inputs.scene }}" kit
+      - run: ffmpeg -v error -y -i studio/music/epic_bed.mp3 -af "volume=${{ github.event.inputs.music_gain }}" /tmp/music.mp3
+      - run: cd kit/codevid && CHROME_PATH=/usr/bin/google-chrome VIDEO_IN=$GITHUB_WORKSPACE/prev/${{ github.event.inputs.scene }}_pic.mp4 MUSIC_FILE=/tmp/music.mp3 node render.js scenes/${{ github.event.inputs.scene }}.js
+      - name: Push the re-mixed reel (picture copy kept)
+        run: |
+          mkdir pub && cp kit/codevid/out/${{ github.event.inputs.scene }}.mp4 pub/ && cp prev/${{ github.event.inputs.scene }}_pic.mp4 pub/ && cd pub && git init -q && git checkout -q -b render-out${{ github.event.inputs.tag }}
+          git -c user.name=render-bot -c user.email=bot@users.noreply.github.com add -A && git -c user.name=render-bot -c user.email=bot@users.noreply.github.com commit -qm "remux ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" render-out${{ github.event.inputs.tag }}
