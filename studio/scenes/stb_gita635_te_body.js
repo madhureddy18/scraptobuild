@@ -184,8 +184,8 @@ window.SCENE = {
     const field = (o = {}) => { const g = o.gold ? 1 : 0; setPaint(g ? 'gold' : 'dawn'); sun.color.set(g ? 0xffc080 : 0xfff2dc); sun.intensity = o.sun ?? 3.3; sun.position.set(g ? -10 : 30, g ? 14 : 40, g ? -60 : 20);
       hemi.color.set(g ? 0xd8b8e8 : 0xdff0ff); hemi.groundColor.set(0xb08a50); hemi.intensity = o.hemi ?? 1.0; S.fog.color.set(g ? 0xf0c8a0 : 0xf0dcb0); S.fog.near = 25; S.fog.far = 140; windK = o.wind ?? 1; mistOn = windK; lampL.intensity = 0; phGlow.intensity = 0;
       C.grade({ gain: [1.04, 1.0, 0.95], sat: 1.12 }); };
-    const night = (o = {}) => { room.visible = true; wallM.color.set(0x0e3438); S.fog.near = 200; S.fog.far = 400; mistOn = 0; windK = 0; sun.intensity = 0.2; sun.color.set(0x7ac8d8); hemi.color.set(0x2a6a7a); hemi.groundColor.set(0x0a1414); hemi.intensity = 0.35;
-      lampL.intensity = o.lamp ?? 0; bulb.visible = (o.lamp ?? 0) > 0; winM.map = winNight; winM.needsUpdate = true; book.visible = !!o.book; plant.visible = true; timer.visible = !!o.timer; C.grade({ exposure: 0.7, gain: [0.92, 1.0, 1.04], sat: 1.08, vig: 0.5 }); };
+    const night = (o = {}) => { room.visible = true; wallM.color.set(0x0e3438); S.fog.near = 200; S.fog.far = 400; mistOn = 0; windK = 0; sun.intensity = 0.2; sun.color.set(0x7ac8d8); hemi.color.set(0x2a6a7a); hemi.groundColor.set(0x0a1414); hemi.intensity = 0.2;
+      lampL.intensity = o.lamp ?? 0; bulb.visible = (o.lamp ?? 0) > 0; winM.map = winNight; winM.needsUpdate = true; book.visible = !!o.book; plant.visible = true; timer.visible = !!o.timer; C.grade({ exposure: 0.55, gain: [0.9, 1.0, 1.06], sat: 1.08, vig: 0.55 }); };
     const morning = () => { room.visible = true; wallM.color.set(0x5aa8a8); S.fog.near = 200; S.fog.far = 400; mistOn = 0; windK = 0; sun.intensity = 2.6; sun.color.set(0xfff0d0); sun.position.set(RX - 20, 22, RZ - 60); hemi.color.set(0xfff4e0); hemi.groundColor.set(0x6a5040); hemi.intensity = 1.15;
       lampL.intensity = 0; bulb.visible = false; winM.map = winDay; winM.needsUpdate = true; book.visible = true; timer.visible = true; plant.visible = true; C.grade({ gain: [1.05, 1.02, 0.97], bloom: 0.3, bloomT: 1.6 }); };
 
@@ -205,7 +205,7 @@ window.SCENE = {
 
     // ================================================================ shots
     const SH = {
-      hook(t, u) { night(); phoneAt('bed', t); const k = ease(u); C.cam(rp(lerp(-0.9, -1.3, k), lerp(1.35, 0.95, k), lerp(1.4, 0.6, k)), rp(-1.55, 0.54, 0.25), { fov: 34, aper: 0.012 });
+      hook(t, u) { night(); phoneAt('bed', t); const k = ease(u); C.cam(rp(lerp(0.2, -0.6, k), lerp(1.5, 1.0, k), lerp(2.2, 1.0, k)), rp(lerp(-1.3, -1.5, k), lerp(0.9, 0.6, k), lerp(-0.3, 0.2, k)), { fov: lerp(46, 36, k), aper: 0.008 });   // bed, pillow, window, then the glowing phone
         C.HUD = titleHUD('BHAGAVAD GITA', '6.35  ·  THE RESTLESS MIND', clamp(prog(t, 0.4, 1.0)) * (1 - prog(t, 2.8, 3.4))); },
       field(t, u) { field({ wind: 1.2 }); krishnaFwd(t); arjunaStand(t, P.holdBow, { brow: 0.4, sad: 0.3 }); bowInHand(ARJ); const k = ease(u);
         C.cam(V3(lerp(-10, -7, k), lerp(3.5, 2.6, k), lerp(9, 6, k)), V3(0, 2.0, lerp(-2, 0, k)), { fov: 40, shake: 0.004 }); C.HUD = chapter('KURUKSHETRA', 'a restless wind', clamp(prog(u, 0.1, 0.25)) * (1 - prog(u, 0.85, 1))); },
@@ -232,7 +232,7 @@ window.SCENE = {
         C.HUD = x => { chips([['🔔 NOTIFICATION', 540, 520]], prog(u, 0.02, 0.2), 1 - prog(u, 0.45, 0.55))(x); chips([['LATER ✓', 540, 620]], prog(u, 0.55, 0.75))(x); }; },
       twist(t, u) { field({ gold: 1, wind: lerp(1.0, 0.1, ease(u)) }); krishnaFwd(t, { smile: 0.4 }); showReins(); arjunaStand(t, P.holdBow, { smile: 0.15 }); bowInHand(ARJ); KRS.root.updateMatrixWorld(true);
         const hp = KRS.hands.R.wr.getWorldPosition(V3(0, 0, 0)); const k = ease(u); C.cam(hp.clone().add(V3(lerp(1.4, 1.0, k), lerp(0.3, 0.15, k), lerp(-1.2, -0.8, k))), hp.clone().add(V3(0, 0.05, -0.6 * k)), { fov: 34, aper: 0.01 }); C.grade({ bloom: 0.35, bloomT: 1.5 }); },
-      takeaway(t, u) { morning(); phoneAt('shelf', t); const k = ease(u); C.cam(rp(lerp(0.2, -0.1, k), lerp(1.3, 1.55, k), lerp(0.6, 1.5, k)), rp(0.7, lerp(0.95, 1.2, k), -0.85), { fov: 40, aper: 0.003 }); },
+      takeaway(t, u) { morning(); phoneAt('shelf', t); const k = ease(u); C.cam(rp(lerp(0.6, 0.3, k), lerp(1.3, 1.5, k), lerp(1.2, 2.2, k)), rp(0.05, lerp(1.1, 1.35, k), -1.1), { fov: 50, aper: 0.002 }); },   // window sun + desk with book, plant, timer
       cta(t, u) { field({ gold: 1, wind: 0.1 }); krishnaFwd(t, { smile: 0.4 }); showReins(); arjunaStand(t, P.holdBow, { smile: 0.2 }); bowInHand(ARJ); const k = ease(u);
         C.cam(V3(lerp(-6, -9, k), lerp(2.2, 4, k), lerp(-6, -10, k)), V3(0, 2.2, 0), { fov: 40 }); const a = eo(clamp(u * 2.5));
         C.HUD = x => { let g = x.createLinearGradient(0, 0, 0, 820); g.addColorStop(0, `rgba(6,24,30,${0.9 * a})`); g.addColorStop(1, 'rgba(6,24,30,0)'); x.fillStyle = g; x.fillRect(0, 0, 1080, 820);
