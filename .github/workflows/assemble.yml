@@ -1,0 +1,35 @@
+name: assemble only (reuse a render run's frame segments)
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: 'render.yml run id whose seg-* artifacts to reuse', default: '' }
+      scene: { description: 'Scene name', default: '' }
+      music: { description: 'Music bed in the repo', default: 'studio/music/epic_bed.mp3' }
+      tag: { description: 'render-out branch suffix', default: '' }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: command -v ffmpeg || (for i in 1 2 3; do timeout 180 sudo apt-get update -qq && timeout 300 sudo apt-get install -y -qq ffmpeg fontconfig && break; sleep 10; done)
+        timeout-minutes: 15
+      - run: bash studio/render/setup.sh "${{ github.event.inputs.scene }}" kit
+      - uses: actions/download-artifact@v4
+        with:
+          path: segs
+          pattern: seg-*
+          merge-multiple: true
+          run-id: ${{ github.event.inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Join segments, add voice, music, SFX and captions
+        run: |
+          ls segs/seg_*.mp4 | sort | sed "s#^#file '$PWD/#;s#\$#'#" > list.txt && ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy all.mp4
+          cd kit/codevid && CHROME_PATH=/usr/bin/google-chrome VIDEO_IN=$GITHUB_WORKSPACE/all.mp4 MUSIC_FILE=$GITHUB_WORKSPACE/${{ github.event.inputs.music }} node render.js scenes/${{ github.event.inputs.scene }}.js
+      - name: Push the finished reel to the render-out branch
+        run: |
+          mkdir pub && cp kit/codevid/out/${{ github.event.inputs.scene }}.mp4 pub/ && cp $GITHUB_WORKSPACE/all.mp4 pub/${{ github.event.inputs.scene }}_pic.mp4 && cd pub && mkdir -p autodm && echo '{"git":{"deploymentEnabled":false}}' > autodm/vercel.json && git init -q && git checkout -q -b render-out${{ github.event.inputs.tag }}
+          git -c user.name=render-bot -c user.email=bot@users.noreply.github.com add -A && git -c user.name=render-bot -c user.email=bot@users.noreply.github.com commit -qm "render ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" render-out${{ github.event.inputs.tag }}
