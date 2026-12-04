@@ -21,5 +21,6 @@
  "created": "2026-11-30T15:00:00+05:30",
  "style": "realhuman3d",
  "voice": "gemini-algenib",
- "script": "modern-explainer"
+ "script": "modern-explainer",
+ "scene": "stb_gandharirh_te"
 }
