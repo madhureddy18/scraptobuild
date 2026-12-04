@@ -548,7 +548,10 @@ window.CINEMA = (K, T) => {
     if ((o.loop || 'pingpong') === 'pingpong') { const m = ft % (2 * L); ft = m < L ? m : 2 * L - m; } else if (o.loop === 'wrap') ft = ft % L; else ft = Math.min(L, Math.max(0, ft));
     const P = j => _pos(clip, ft, j, o.mirror);
     M.root.updateMatrixWorld(true); const rq = M.root.getWorldQuaternion(new THREE.Quaternion());
-    const W = v => v.applyQuaternion(rq);   // performer space -> world (scale-free directions)
+    // lockYaw (default on): remove the performer's turning so the character keeps the facing the shot gave it (gestures stay)
+    let yq = null; if (o.lockYaw !== false) { const r0 = _mv(_pos(clip, 0, 'LeftUpLeg', o.mirror), _pos(clip, 0, 'RightUpLeg', o.mirror)), r1 = _mv(P('LeftUpLeg'), P('RightUpLeg'));
+      const dy = Math.atan2(r1.x, r1.z) - Math.atan2(r0.x, r0.z); yq = new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), -dy); }
+    const W = v => { if (yq) v.applyQuaternion(yq); return v.applyQuaternion(rq); };   // performer space -> world (scale-free directions)
     // pelvis: height + orientation (hip line + spine up)
     if (!o.upper) { if (M._mocapLeg == null) { const a = B.thigh_l.getWorldPosition(V3(0, 0, 0)), k = B.calf_l.getWorldPosition(V3(0, 0, 0)), f = B.foot_l.getWorldPosition(V3(0, 0, 0)); M._mocapLeg = (a.distanceTo(k) + k.distanceTo(f)) / (M.root.getWorldScale(V3(0, 0, 0)).y || 1); M._mocapHipsY = B.pelvis.position.y; M._mocapSrcHips = null; }
       const hy = P('Hips').y; if (M._mocapSrcHips == null) M._mocapSrcHips = _pos(clip, 0, 'Hips').y;
