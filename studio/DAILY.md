@@ -84,6 +84,17 @@ Rows of type `gita` in TOPICS.md. Same voice (Algenib, one take), same modern ex
 - Part 3 ends the story fully and ends with the normal follow line.
 - Captions/titles say "Part 1/3" etc. Same series hashtag on all 3 parts.
 
+## Reel Review page (Maddy, 4 Dec 2026) — https://claude.ai/artifact/Dqs9NVxancDbiqkevVwTjL
+Maddy's private page to watch every queued reel and change it before it posts (idea borrowed from OpenFilm's editor + overrides). Its database has two collections:
+- `reels/<slug>` (written by Claude only): slug, title, at, caption, hashtags, first_comment, cover_t, music_gain, video (`/_blob/<asset id>` = a 540p preview uploaded to the artifact), scene, lines [{id, who, text, t}], duration, kind, voices.
+- `reviews/<slug>` (written by Maddy from the page): status ("approve" | "hold" | ""), at, caption, hashtags, first_comment, cover_t, music_gain, subs {line id: new subtitle}, note, rev (changes on every save), applied (= the rev Claude last applied).
+**Every run, first thing (even when the queue is full and nothing else is built):**
+1. `ArtifactData list reviews` (url above). For each doc whose `rev` != `applied`: export them to a JSON list and run `python3 studio/review/apply_overrides.py <file> --cine <cine-demo checkout>`. It edits queue json (caption, hashtags, first comment, time), moves held reels to `queue/held/` (and back on approve), re-cuts the cover, and patches subtitle text in the scene's `_lines.js` on cine-demo.
+2. For every `REMUX <scene> <gain>` line: commit + push cine-demo, dispatch `remux.yml` (ref cine-demo, scene, tag `-<slug>`, music_gain). Reels rendered before 4 Dec have no `_pic` copy → dispatch `render.yml` instead (music level: make a scaled copy of epic_bed.mp3 in the repo and pass it as `music`). Then copy the new MP4 into `queue/`.
+3. For every `NOTE` line: do what Maddy asks if it is a small fix; otherwise message him.
+4. Commit + push main, then `ArtifactData update reviews/<slug>` with `applied: <rev>` (pin `if_version`), and refresh `reels/<slug>` (at, caption, cover_t, music_gain, a new preview video if re-mixed).
+**When a reel is queued:** make a 540p preview (`ffmpeg -vf scale=540:-2 -crf 31 -maxrate 900k`), upload it as an asset of the artifact (Artifact publish `asset: true`, `url` above), and `ArtifactData set reels/<slug>` with the fields above (lines with start times: render timeline starts at 0.45 s, + each line's `gap` before it, + the trimmed wav durations). When a reel has posted, delete its `reels/` and `reviews/` docs and its asset.
+
 ## Steps
 0. **First convert old-style queued reels (see Queue conversion above).** Then: **skip new topics when the queue is full (Maddy, 23 Nov 2026: "generate another 5 videos and schedule it, then you don't need to create again for many days until those scheduled ones are completed").** Count the reels in `queue/*.json` whose `at` is after today. If there are 2 or more, build nothing this run: no reel, no commit, no message to Maddy. Build again only when 1 or 0 future reels are left, so the daily posts never run dry.
 1. `git pull`. Take the first `todo` row in `studio/TOPICS.md`. If the topic list has fewer than 5 todo rows, add 10 new good topics (with 1 new 3-part series among them) at the end.
