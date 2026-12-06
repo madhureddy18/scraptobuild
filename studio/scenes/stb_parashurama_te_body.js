@@ -240,10 +240,10 @@ window.SCENE = {
         C.HUD = chapter('JAMADAGNI’S ASHRAM', 'the calf of the homa cow', clamp(prog(u, 0.05, 0.18)) * (1 - prog(u, 0.45, 0.55))); },
       return(t, u) { ashram(t); cow.visible = true; cow.position.copy(bp(3.2, 0, 1.6)); cow.rotation.y = 2.4; cow.idle(t);
         place(JM, BX + 2.4, BZ + 0.6, -0.6); L1(JM, t, ov(POSE.stand, { face: { sad: 0.7 } }));
-        const wk = sst(0, 0.4, u); place(PR, BX + lerp(-3, 0.4, wk), BZ + lerp(6, 2.6, wk), 2.6); const pose = u < 0.4 ? ov(POSE.walk(t * 5), P.axeShoulder) : mixP0(P.axeShoulder, P.axeLow, sst(0.55, 0.75, u));
+        const wk = sst(0, 0.4, u); place(PR, BX + lerp(-3, 0.4, wk), BZ + lerp(6, 2.6, wk), 2.6); const pose = u < 0.4 ? ov(POSE.walk(t * 5), P.axeShoulder) : P.axeShoulder;
         L1(PR, t, ov(pose, { face: { angry: sst(0.5, 0.8, u) * 0.8 } })); axeIn(PR, 'R', sst(0.65, 0.9, u) * 1.2);
         const k = ease(u); if (u < 0.55) C.cam(bp(lerp(4.5, 3.6, k), 1.4, lerp(7, 5.5, k)), headPos(PR).add(V3(0, -0.3, 0)), { fov: 38, aper: 0.006 });
-        else { axe.updateMatrixWorld(true); const ap = axe.localToWorld(V3(0.25, 0.5, 0)); C.cam(ap.clone().add(V3(0.9, 0.25, 0.9)), ap, { fov: 30, aper: 0.02 }); } },
+        else camAt(PR, lerp(2.2, 1.6, sst(0.55, 1, u)), 0.7, -0.15, 34, 0.012, -0.1); },
       arms(t, u) { if (u < 2) { hall(t, { grade: { exposure: 1.0 + 0.6 * Math.max(0, 1 - Math.abs(u - 0.36) * 12) } }); place(KV, CX, CZ - 8.15, 0, 0.5); const hit = sst(0.3, 0.36, u);
           L1(KV, t, ov(P.throne, { chest: [-0.1 - hit * 0.3, 0, 0], face: { angry: 0.5, brow: 0.6 + hit * 0.4, open: hit * 0.5 } })); armFan(KV, 1, sst(0.34, 0.75, u) * 1.4, t);
           place(PR, CX + 0.9, CZ - 4.6, PI * 0.92); L1(PR, t, mixP0(P.raise, P.strike, sst(0.22, 0.34, u))); axeIn(PR, 'R', 0.8);
@@ -264,9 +264,9 @@ window.SCENE = {
         const n = Math.max(1, Math.min(21, Math.round(1 + 20 * sst(0.12, 0.72, u)))); C.HUD = counter(n, clamp(prog(u, 0.05, 0.15))); },
       // the five lakes from above; he kneels at the edge and offers tarpana with cupped hands
       lakes(t, u) { storm(t, {}); place(PR, -0.2, -0.0, PI, 0); L1(PR, t, ov(P.kneel, { face: { sad: 0.6, close: 0.3 } }));
-        axeAt(0.8, 0.55, 0.35, 0.15, 0.4, -0.12, 0.3); const k = ease(u);
+        axeAt(2.6, 0.55, -1.2, 0.15, 0.4, -0.12, 0.3); const k = ease(u);
         if (u < 0.5) C.cam(V3(lerp(-4, 0, k * 2), lerp(16, 11, k * 2), lerp(12, 8, k * 2)), V3(0, 0, -6), { fov: 44 });
-        else C.cam(V3(1.4, 0.6, 1.4), headPos(PR).add(V3(-0.1, -0.35, -0.5)), { fov: 34, aper: 0.014 });
+        else C.cam(V3(0.5, 1.25, -2.3), headPos(PR).add(V3(0, -0.2, 0)), { fov: 34, aper: 0.01 });
         C.HUD = chapter('SAMANTAPANCHAKA', 'five lakes', clamp(prog(u, 0.08, 0.2)) * (1 - prog(u, 0.42, 0.5))); },
       ancestors(t, u) { storm(t, { m: 0.18 * u, mist: 1, embers: 0.4 }); place(PR, -0.2, 0, PI, 0); L1(PR, t, ov(P.kneel, { neck: [-0.25, 0, 0], face: { wide: 0.6, brow: 0.5 } }));
         const r = eo(sst(0.1, 0.8, u)); ANC.forEach((M, i) => { place(M, (i - 1) * 2.2, -6.5 + Math.abs(i - 1) * 0.8, 0, -1.6 + 1.62 * r); L1(M, t, ov(i === 0 ? POSE.bless : POSE.stand, { face: { smile: 0.15 } })); });
