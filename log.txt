@@ -1,0 +1,20 @@
+take 1 narrator+richika 75.2s for 14 lines
+take 2 parashurama 6.3s for 1 lines
+done (multi-voice; cut each take by alignment)
+Downloading: "https://dl.fbaipublicfiles.com/mms/torchaudio/ctc_alignment_mling_uroman/model.pt" to /home/runner/.cache/torch/hub/checkpoints/model.pt
+  0%|          | 0.00/1.18G [00:00<?, ?B/s]  4%|▍         | 47.8M/1.18G [00:00<00:02, 500MB/s]  8%|▊         | 98.2M/1.18G [00:00<00:02, 517MB/s] 12%|█▏        | 148M/1.18G [00:00<00:02, 497MB/s]  16%|█▋        | 196M/1.18G [00:00<00:02, 500MB/s] 20%|██        | 244M/1.18G [00:00<00:02, 488MB/s] 24%|██▍       | 292M/1.18G [00:00<00:01, 495MB/s] 28%|██▊       | 342M/1.18G [00:00<00:01, 504MB/s] 32%|███▏      | 390M/1.18G [00:00<00:01, 504MB/s] 36%|███▋      | 439M/1.18G [00:00<00:01, 501MB/s] 40%|████      | 486M/1.18G [00:01<00:01, 496MB/s] 44%|████▍     | 534M/1.18G [00:01<00:01, 492MB/s] 48%|████▊     | 581M/1.18G [00:01<00:01, 491MB/s] 52%|█████▏    | 628M/1.18G [00:01<00:01, 487MB/s] 56%|█████▌    | 674M/1.18G [00:01<00:01, 479MB/s] 60%|█████▉    | 720M/1.18G [00:01<00:01, 468MB/s] 64%|██████▎   | 766M/1.18G [00:01<00:00, 472MB/s] 68%|██████▊   | 814M/1.18G [00:01<00:00, 481MB/s] 71%|███████▏  | 860M/1.18G [00:01<00:00, 481MB/s] 75%|███████▌  | 907M/1.18G [00:01<00:00, 484MB/s] 79%|███████▉  | 955M/1.18G [00:02<00:00, 491MB/s] 83%|████████▎ | 0.98G/1.18G [00:02<00:00, 487MB/s] 87%|████████▋ | 1.02G/1.18G [00:02<00:00, 464MB/s] 91%|█████████ | 1.07G/1.18G [00:02<00:00, 456MB/s] 94%|█████████▍| 1.11G/1.18G [00:02<00:00, 458MB/s] 98%|█████████▊| 1.15G/1.18G [00:02<00:00, 452MB/s]100%|██████████| 1.18G/1.18G [00:02<00:00, 480MB/s]
+{'line': 2, 'prev_end': 4.761, 'next_start': 5.501, 'cut': 5.131}
+{'line': 3, 'prev_end': 9.503, 'next_start': 10.243, 'cut': 9.873}
+{'line': 4, 'prev_end': 18.465, 'next_start': 19.005, 'cut': 18.735}
+{'line': 5, 'prev_end': 24.186, 'next_start': 24.627, 'cut': 24.406}
+{'line': 6, 'prev_end': 29.168, 'next_start': 29.828, 'cut': 29.498}
+{'line': 7, 'prev_end': 33.429, 'next_start': 33.869, 'cut': 33.649}
+{'line': 8, 'prev_end': 39.39, 'next_start': 40.111, 'cut': 39.751}
+{'line': 9, 'prev_end': 42.551, 'next_start': 43.232, 'cut': 42.891}
+{'line': 10, 'prev_end': 49.893, 'next_start': 50.914, 'cut': 50.403}
+{'line': 11, 'prev_end': 53.034, 'next_start': 53.874, 'cut': 53.454}
+{'line': 12, 'prev_end': 56.815, 'next_start': 57.695, 'cut': 57.255}
+{'line': 13, 'prev_end': 61.996, 'next_start': 62.957, 'cut': 62.477}
+{'line': 14, 'prev_end': 72.079, 'next_start': 72.639, 'cut': 72.359}
+wrote 14 lines to out
+wrote 1 lines to out
