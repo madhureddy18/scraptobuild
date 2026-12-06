@@ -1,0 +1,403 @@
+{
+ "targetName": "Mahabharata War Chariot",
+ "sourceImage": "../ref/chariot_ref.png",
+ "preSpecAssessment": {
+  "objectClass": {
+   "primaryType": "war chariot (ratha) with domed canopy",
+   "primaryDomain": "object",
+   "formLanguage": [
+    "geometric base",
+    "organic ornament",
+    "radial wheels",
+    "bell dome"
+   ],
+   "structureKind": [
+    "vehicle",
+    "assembly"
+   ],
+   "motionPotential": [
+    "wheel spin",
+    "pennant flutter",
+    "chamara sway",
+    "horse tack bob"
+   ],
+   "materialFamilies": [
+    "polished gold metal",
+    "red-orange cloth",
+    "ivory plume",
+    "red glass beads"
+   ],
+   "notes": "Painted illustration; riders and horses out of scope (scene supplies them); horse tack in scope."
+  },
+  "complexity": {
+   "tier": "complex",
+   "scores": {
+    "silhouetteComplexity": 0.7,
+    "componentCount": 0.7,
+    "hierarchyDepth": 0.6,
+    "repetitionDensity": 0.8,
+    "materialLayerCount": 0.5,
+    "localDetailDensity": 0.7,
+    "occlusionRisk": 0.6,
+    "actionReadinessNeed": 0.6
+   },
+   "estimatedCounts": {
+    "macroComponents": 6,
+    "mesoComponents": 14,
+    "microFeatureGroups": 8,
+    "materialLayers": 5,
+    "repetitionSystems": 5
+   },
+   "reasoning": [
+    "6 macro assemblies (car, wheels+axle, canopy, pole+yoke, flag mast, tack)",
+    "repetition: spokes x16, rim pearls x32, tassels x24, dome ribs x12, bead strands",
+    "occlusion by horses and dust on lower car"
+   ]
+  },
+  "specDepthDecision": {
+   "requiredDepth": "complex",
+   "minimumComponentLevels": [
+    "macro",
+    "meso",
+    "micro"
+   ],
+   "needsRepetitionSystems": true,
+   "needsMaterialLocalOverrides": true,
+   "needsMultipleReviewViews": true,
+   "needsActionReadyHierarchy": true,
+   "rationale": "Choose simple/moderate/complex/ultra-complex from observed structure, not from a hardcoded domain."
+  },
+  "unknownsToResolveBeforeImplementation": [
+   "far wheel and far panel hidden: mirrored",
+   "spoke count ~16 inferred",
+   "pole/yoke hidden behind horses: straight pole + cross yoke",
+   "car interior/floor not visible"
+  ],
+  "detailInventory": {
+   "scanMethod": "component-zones",
+   "targetMinDetails": 10,
+   "note": "Enumerate every identity-defining small detail before authoring the spec. Each detail must map to a component.localFeatures entry or material.localOverrides entry, never prose only. Use forge/stage1_intake/build_detail_inventory.py to scan zones.",
+   "details": [
+    {
+     "id": "dome-rim-pearls",
+     "description": "bead row of pearl spheres along the flared dome rim",
+     "component": "canopy-dome",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "dome-tassel-fringe",
+     "description": "hanging tassel fringe under the rim",
+     "component": "canopy-dome",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "dome-lotus-ribs",
+     "description": "12 vertical embossed ribs on the bell dome",
+     "component": "canopy-dome",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "finial-kalasha",
+     "description": "stacked rings + kalasha pot + spike on the dome apex",
+     "component": "canopy-finial",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "swallowtail-pennant",
+     "description": "saffron swallow-tail pennant on a tall mast",
+     "component": "flag",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "wheel-spokes",
+     "description": "~16 turned spokes",
+     "component": "wheel",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "wheel-felloe-tyre",
+     "description": "thick felloe with outer tyre ring",
+     "component": "wheel",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "panel-rosettes",
+     "description": "embossed rosettes on side panels",
+     "component": "car-body",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "red-drape",
+     "description": "red cloth drape over the panel top edge",
+     "component": "car-body",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "rear-scroll",
+     "description": "curled scroll ornament at the rear",
+     "component": "car-body",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "chamara-plume",
+     "description": "white yak-tail plume at the rear",
+     "component": "car-body",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "column-capitals",
+     "description": "turned baluster columns with capitals",
+     "component": "canopy-columns",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    },
+    {
+     "id": "tack-breastplate",
+     "description": "gold breastplate with red bead strands per horse",
+     "component": "horse-tack",
+     "evidence": "reference painting",
+     "mapsTo": "localFeatures"
+    }
+   ]
+  },
+  "anatomy": {
+   "applies": false,
+   "styleHeads": 0.0,
+   "proportions": {
+    "headUnit": 0.0,
+    "torso": 0.0,
+    "legs": 0.0,
+    "shoulderWidth": 0.0,
+    "hipWidth": 0.0
+   },
+   "pose": {
+    "type": "unassessed",
+    "jointAngles": {}
+   },
+   "faceLandmarks": {
+    "eyeLine": 0.0,
+    "eyeSpacing": 0.0,
+    "noseBase": 0.0,
+    "mouthLine": 0.0,
+    "hairline": 0.0
+   },
+   "features": [],
+   "confidence": 0.0,
+   "note": "Only meaningful when objectClass.primaryDomain is character or hybrid. Set applies=true and fill from forge/stage1_intake/extract_landmarks.py. See grimoire/character/reconstruction.md and grimoire/character/likeness_maximization.md."
+  },
+  "sourceImage": "../ref/chariot_ref.png"
+ },
+ "qualityContract": {
+  "qualityBar": "complex",
+  "definitionOfDone": [
+   "The rendered model matches the reference silhouette, primary proportions, visible component hierarchy, material response, and most recognizable local features for the selected fidelity tier."
+  ],
+  "minimumSpecDepth": {
+   "macroComponents": 3,
+   "mesoComponents": 8,
+   "microFeatureGroups": 5,
+   "materialLayers": 3,
+   "repetitionSystems": 1,
+   "reviewViewpoints": 4
+  },
+  "featureGroups": [
+   {
+    "id": "overall-silhouette",
+    "name": "Overall silhouette and proportions",
+    "required": true,
+    "qualityCriteria": [
+     "Bounding shape, dominant curves, negative spaces, and scale relationships are explicitly described."
+    ],
+    "evidenceRefs": [
+     "full-object"
+    ],
+    "failureModes": [
+     "model reads as a generic placeholder instead of the reference object",
+     "major proportions are guessed without evidence"
+    ]
+   },
+   {
+    "id": "primary-structure",
+    "name": "Primary structure and hierarchy",
+    "required": true,
+    "qualityCriteria": [
+     "Major parts, joints, seams, contact points, and parent-child relationships are named before code generation."
+    ],
+    "evidenceRefs": [
+     "full-object"
+    ],
+    "failureModes": [
+     "large visible parts are merged into one mesh",
+     "component hierarchy is too shallow for the observed complexity"
+    ]
+   },
+   {
+    "id": "attachment-joint-correctness",
+    "name": "Attachment and joint correctness",
+    "required": true,
+    "qualityCriteria": [
+     "Every visible child appendage, branch, limb, handle, connector, tube, cable, horn, wing, leg, or hinged part has an attachment contract with parent socket, localStart/localEnd, contact type, embed/overlap, and gap tolerance."
+    ],
+    "evidenceRefs": [
+     "full-object"
+    ],
+    "failureModes": [
+     "child part root floats away from the parent",
+     "branch/limb/tube is centered in space instead of pivoting from its root",
+     "parent-child transform mixes world and local coordinates"
+    ]
+   },
+   {
+    "id": "surface-material-response",
+    "name": "Surface material response",
+    "required": true,
+    "qualityCriteria": [
+     "Albedo zones, roughness, normal/bump/displacement intent, cavity dirt, edge wear, and local overrides are specified where visible.",
+     "Important materials define independent albedo, roughness, height/normal, and AO responses instead of reusing one texture for unrelated PBR channels.",
+     "Surface response is decomposed into macro, meso, and micro frequency bands with scale and amplitude tied to object scale."
+    ],
+    "evidenceRefs": [
+     "full-object"
+    ],
+    "failureModes": [
+     "surface looks like flat plastic",
+     "local material variation is missing or not tied to image evidence"
+    ]
+   },
+   {
+    "id": "reference-lookdev",
+    "name": "Reference color, material, and lighting response",
+    "required": true,
+    "qualityCriteria": [
+     "Material-pass names the reference-derived albedo palette, roughness variation, tactile normal/bump/displacement response, and local masks.",
+     "When a source image is available, run reference PBR extraction and require confidence >= 0.7 before treating maps as implementation-ready.",
+     "Lighting-pass names key/fill/rim or environment light, exposure, tone mapping, background, and contact shadow behavior.",
+     "Neutral, grazing-angle, and reference-matched renders prove that surface relief survives relighting and is not painted into albedo."
+    ],
+    "evidenceRefs": [
+     "full-object"
+    ],
+    "failureModes": [
+     "model has acceptable shape but reads as flat shaded or plastic",
+     "colors are a generic average instead of reference-observed local color zones",
+     "lighting is evenly ambient and cannot reproduce the source value range"
+    ]
+   }
+  ],
+  "visualDeltaChecks": [
+   "silhouette and negative-space delta",
+   "component hierarchy depth delta",
+   "repetition density and distribution delta",
+   "material albedo/roughness/normal response delta",
+   "local feature placement and scale delta"
+  ],
+  "antiShallowSpecRules": [
+   "Do not proceed to code if qualityContract.qualityBar is unassessed.",
+   "Do not proceed to code if the spec only contains a root component for a moderate or complex object.",
+   "Do not proceed to code if required featureGroups are not represented by componentTree, materials, or repetitionSystems.",
+   "Do not proceed to code if visible local features are described only in prose and not attached to components/materials/evidenceRefs.",
+   "Do not proceed past structural-pass if attached child parts lack attachment.parentSocket, localStart, localEnd, embedDepth/overlap, and gapTolerance.",
+   "Do not pass material look-dev when albedo is reused as roughness, height, normal, or AO.",
+   "Do not pass material look-dev without macro, meso, and micro surface frequency bands for close-up materials.",
+   "Do not pass reference-fidelity material look-dev from a source image without usable referencePbr maps or an explicit documented limitation.",
+   "Do not patch a spec with extracted PBR maps when extraction confidence is below the target threshold unless the user explicitly accepts lower fidelity.",
+   "Do not place adjacent separate-geometry parts below 0.02 world-unit seam overlap (source: grimoire/build/geometry_patterns.md).",
+   "Do not satisfy raised or recessed relief, fasteners, or grip structure with a map alone when the feature affects form; use geometry or displacement (source: grimoire/build/geometry_patterns.md)."
+  ]
+ },
+ "authoringInstruction": "Fill observed object class, complexity reasoning, featureGroups, visualDeltaChecks, and unknowns before generating or implementing ObjectSculptSpec.",
+ "localSpecSearch": {
+  "collection": "core_3d",
+  "query": "Mahabharata War Chariot chariot wheel spokes dome canopy gold metal ornament",
+  "index": {
+   "status": "rebuilt",
+   "reason": "missing",
+   "fingerprint": "62f2831e1d52eeb6dbb94a87c44fa25b1f4926626a7b1f8c2bcadc63e04e9471"
+  },
+  "matches": [
+   {
+    "record_id": "core.pbr-anisotropy",
+    "file_path": "docs/raw/img2threejs-skill-dataset.json",
+    "heading": null,
+    "key_path": "categories.material_pbr[6]",
+    "score": 2.97305122627,
+    "snippets": [
+     "Directional specular stretching seen on brushed or grooved metal, where reflections elongate along the grain direction. Hi\u1ec7n t\u01b0\u1ee3ng ph\u1ea3n x\u1ea1 specular k\u00e9o d\u00e0i theo m\u1ed9t h\u01b0\u1edbng, th\u1ea5y tr\u00ean kim lo\u1ea1i \u0111\u01b0\u1ee3c ch\u1ea3i x\u01b0\u1edbc ho\u1eb7c c\u00f3 r\u00e3nh, ph\u1ea3n x\u1ea1 k\u00e9o d\u00e0i theo ..."
+    ],
+    "source_refs": [
+     {
+      "path": "docs/raw/img2threejs-skill-dataset.json",
+      "heading": null,
+      "key_path": "categories.material_pbr[6]"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "kind": "source",
+      "ref": "docs/raw/img2threejs-skill-dataset.json",
+      "note": "img2threejs NotebookLM research distillation"
+     }
+    ]
+   },
+   {
+    "record_id": "core.pbr-metalness",
+    "file_path": "docs/raw/img2threejs-skill-dataset.json",
+    "heading": null,
+    "key_path": "categories.material_pbr[0]",
+    "score": 2.829638435022,
+    "snippets": [
+     "Binary or scalar property defining whether a surface is dielectric (0.0) or conductive metal (1.0); intermediate values blend the two. Thu\u1ed9c t\u00ednh nh\u1ecb ph\u00e2n ho\u1eb7c v\u00f4 h\u01b0\u1edbng x\u00e1c \u0111\u1ecbnh b\u1ec1 m\u1eb7t l\u00e0 \u0111i\u1ec7n m\u00f4i (0.0) hay kim lo\u1ea1i d\u1eabn \u0111i\u1ec7n (1.0); gi\u00e1 tr\u1ecb trung ..."
+    ],
+    "source_refs": [
+     {
+      "path": "docs/raw/img2threejs-skill-dataset.json",
+      "heading": null,
+      "key_path": "categories.material_pbr[0]"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "kind": "source",
+      "ref": "docs/raw/img2threejs-skill-dataset.json",
+      "note": "img2threejs NotebookLM research distillation"
+     }
+    ]
+   },
+   {
+    "record_id": "core.shader-mapping-lathegeometry-turnedradially-symmetric-parts",
+    "file_path": "docs/raw/img2threejs-skill-dataset.json",
+    "heading": null,
+    "key_path": "categories.rendering_shader_mapping[9]",
+    "score": 2.209820354725,
+    "snippets": [
+     "... c\u00e1ch xoay m\u1ed9t bi\u00ean d\u1ea1ng 2D quanh m\u1ed9t tr\u1ee5c. Recognition cues: Contoured, fully radially-symmetric part \u2014 turned wood/metal handle, some muzzle device shapes, adjustment knobs D\u1ea5u hi\u1ec7u nh\u1eadn di\u1ec7n: B\u1ed9 ph\u1eadn c\u00f3 bi\u00ean d\u1ea1ng, \u0111\u1ed1i x\u1ee9ng tr\u1ee5c ho\u00e0n ..."
+    ],
+    "source_refs": [
+     {
+      "path": "docs/raw/img2threejs-skill-dataset.json",
+      "heading": null,
+      "key_path": "categories.rendering_shader_mapping[9]"
+     }
+    ],
+    "evidence_refs": [
+     {
+      "kind": "source",
+      "ref": "docs/raw/img2threejs-skill-dataset.json",
+      "note": "img2threejs NotebookLM research distillation"
+     }
+    ]
+   }
+  ]
+ }
+}
