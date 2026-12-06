@@ -58,6 +58,24 @@ SCENES = {
     hills=[([(-80, 1000), (500, 820), (900, 940), (1400, 700), (1900, 930), (2400, 760), (2900, 950), (3400, 800), (3900, 960), (4180, 900)], dict(blade=3, foot=120, haze=0.45, swell_scale=(200, 60), rim=0.4)),
            ([(-80, 1160), (900, 1100), (1800, 1170), (2700, 1110), (3600, 1160), (4180, 1130)], dict(blade=6, foot=200, haze=0.25, swell_scale=(400, 60))),
            ([(-80, 1320), (1100, 1290), (2200, 1335), (3300, 1295), (4180, 1325)], dict(blade=9, foot=260, haze=0.1, swell=0.4, swell_scale=(520, 90)))]),
+  # Parashurama (6 Dec 2026): Narmada riverbank at a misty JADE dawn (Jamadagni's ashram, Mahishmati across the water)
+  'pr_mist': dict(palette='meadow', seed=91, sky=dict(stops=[(0.0, '#3e6e78'), (0.3, '#6e9c9c'), (0.52, '#a8c8bc'), (0.66, '#dce8dc'), (0.74, '#f2f0e2')], sun_xy=(1500, 980), glow='#fff8e8', glow_r=0.3, glow_strength=0.45),
+    clouds=[(900, 860, 1100, 220, 93, dict(light=(0.5, 0.7, 0.4))), (3000, 820, 1000, 240, 95, dict(light=(0.5, 0.7, 0.4)))],
+    hills=[([(-80, 1040), (500, 980), (1100, 1030), (1700, 960), (2400, 1035), (3000, 975), (3600, 1030), (4180, 990)], dict(blade=4, foot=120, haze=0.75, swell_scale=(300, 40), rim=0.3)),
+           ([(-80, 1180), (900, 1140), (1800, 1190), (2700, 1150), (3600, 1190), (4180, 1160)], dict(blade=6, foot=200, haze=0.5, swell_scale=(400, 60))),
+           ([(-80, 1330), (900, 1300), (2000, 1345), (3100, 1310), (4180, 1335)], dict(blade=9, foot=260, haze=0.25, swell=0.4, swell_scale=(520, 90)))],
+    trees=(1, [200, 260, 900, 960, 1020, 2200, 2260, 3300, 3360, 3420, 3900], 60, dict(haze=0.55))),
+  # Parashurama: charcoal storm with a COPPER eclipse glow at the horizon (the twenty-one campaigns, the five lakes)
+  'pr_storm': dict(palette='ember', seed=97, sky=dict(stops=[(0.0, '#0e0a10'), (0.3, '#2a1618'), (0.52, '#5a2a1e'), (0.66, '#b0582a'), (0.74, '#e89a58')], sun_xy=(2300, 1000), glow='#ffb070', glow_r=0.22, glow_strength=0.7),
+    clouds=[(800, 700, 1200, 420, 101, dict(light=(0.3, 0.5, 0.4), warm='#c86a3a', warm_k=0.5)), (2600, 640, 1400, 460, 103, dict(light=(0.3, 0.5, 0.4), warm='#d87a40', warm_k=0.6)), (3700, 760, 800, 300, 105, dict(n=30, detail=40, light=(0.3, 0.5, 0.4), warm='#c86a3a', warm_k=0.5))],
+    hills=[([(-80, 1070), (600, 1030), (1300, 1075), (2100, 1020), (2900, 1065), (3600, 1030), (4180, 1060)], dict(blade=4, foot=120, haze=0.55, swell_scale=(300, 40), rim=0.8)),
+           ([(-80, 1200), (800, 1160), (1700, 1210), (2500, 1170), (3400, 1210), (4180, 1180)], dict(blade=6, foot=200, haze=0.3, swell_scale=(400, 60), rim=0.9))]),
+  # Parashurama: pale SILVER-blue dawn after the storm (the ancestors, the lakes made holy, Kurukshetra ages later)
+  'pr_silver': dict(palette='lilac', seed=107, sky=dict(stops=[(0.0, '#34507e'), (0.3, '#6a86b4'), (0.52, '#b4c6de'), (0.66, '#e6ecf2'), (0.74, '#fbf4e6')], sun_xy=(1900, 1010), glow='#fffaf0', glow_r=0.3, glow_strength=0.6),
+    clouds=[(1000, 760, 1000, 260, 111, dict(light=(0.7, 0.4, 0.5), warm='#f4dccc', warm_k=0.35)), (3100, 700, 1100, 280, 113, dict(light=(0.7, 0.4, 0.5), warm='#f4dccc', warm_k=0.35))],
+    hills=[([(-80, 1080), (700, 1045), (1500, 1085), (2300, 1035), (3100, 1080), (4180, 1050)], dict(blade=4, foot=120, haze=0.65, swell_scale=(300, 40), rim=0.6)),
+           ([(-80, 1200), (900, 1165), (1800, 1210), (2700, 1170), (3600, 1205), (4180, 1180)], dict(blade=6, foot=200, haze=0.4, swell_scale=(400, 60), rim=0.7)),
+           ([(-80, 1335), (1100, 1300), (2200, 1345), (3300, 1305), (4180, 1335)], dict(blade=9, foot=260, haze=0.15, swell=0.4, swell_scale=(520, 90)))]),
 }
 names = sys.argv[3:] or list(SCENES)
 for n in names:

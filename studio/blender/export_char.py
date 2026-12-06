@@ -67,6 +67,12 @@ CHARS = {
                   skin=(0.55, 0.34, 0.2), hair='long', dhoti=(0.9, 0.7, 0.15), dhoti2=(0.6, 0.1, 0.1), sash=(0.6, 0.08, 0.1), crown='kirita', stache=True),
   'subala':  dict(mac=dict(gender=1.0, age=0.85, muscle=0.35, weight=0.35, proportions=0.6, height=0.68), race=dict(asian=0.2, caucasian=0.55, african=0.25),
                   skin=(0.68, 0.48, 0.32), hair='white', dhoti=(0.6, 0.55, 0.48), dhoti2=(0.4, 0.35, 0.3), sash=(0.4, 0.3, 0.2), crown='none', stache=True, beard=True),
+  'parashurama': dict(mac=dict(gender=1.0, age=0.5, muscle=0.85, weight=0.5, proportions=0.7, height=0.76), race=dict(asian=0.2, caucasian=0.4, african=0.4),
+                  skin=(0.5, 0.3, 0.18), hair='long', dhoti=(0.86, 0.4, 0.08), dhoti2=(0.6, 0.25, 0.05), sash=(0.5, 0.33, 0.18), crown='none', stache=True, beard=True),
+  'jamadagni': dict(mac=dict(gender=1.0, age=0.9, muscle=0.45, weight=0.45, proportions=0.62, height=0.7), race=dict(asian=0.2, caucasian=0.45, african=0.35),
+                  skin=(0.6, 0.4, 0.26), hair='white', dhoti=(0.93, 0.88, 0.75), dhoti2=(0.8, 0.7, 0.5), sash=(0.85, 0.45, 0.15), crown='none', stache=True, beard=True),
+  'kartavirya': dict(mac=dict(gender=1.0, age=0.55, muscle=0.9, weight=0.6, proportions=0.65, height=0.86), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.62, 0.42, 0.28), hair='long', dhoti=(0.08, 0.42, 0.36), dhoti2=(0.9, 0.7, 0.2), sash=(0.95, 0.75, 0.25), crown='kirita', stache=True),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
