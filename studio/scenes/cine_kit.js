@@ -583,7 +583,7 @@ window.CINEMA = (K, T) => {
     const RUD = new THREE.MeshStandardMaterial({ color: 0x5a2a14, roughness: 0.85 });
     if (o.mala === 'rudraksha') { chain(0.16, { beads: 1, bead: 0.008, mat: RUD }); chain(0.26, { beads: 1, bead: 0.009, mat: RUD, width: 1.1 }); }
     for (const sd of ['l', 'r']) {
-      if (o.keyura) o.keyura === 'rudraksha' ? ring('upperarm_' + sd, 'lowerarm_' + sd, 0.3, { beads: 16, th: 0.007, mat: RUD }) : (ring('upperarm_' + sd, 'lowerarm_' + sd, 0.3, { th: 0.011, gem: RUBY }), ring('upperarm_' + sd, 'lowerarm_' + sd, 0.36, { th: 0.005 }));
+      if (o.keyura) o.keyura === 'rudraksha' ? ring('upperarm_' + sd, 'lowerarm_' + sd, 0.3, { beads: 16, th: 0.007, mat: RUD }) : ring('upperarm_' + sd, 'lowerarm_' + sd, 0.45, { th: 0.01, gem: RUBY });
       if (o.kankana) o.kankana === 'rudraksha' ? ring('lowerarm_' + sd, 'hand_' + sd, 0.86, { beads: 14, th: 0.006, mat: RUD }) : (ring('lowerarm_' + sd, 'hand_' + sd, 0.84, { th: 0.008 }), ring('lowerarm_' + sd, 'hand_' + sd, 0.9, { th: 0.006 }));
       if (o.anklet) ring('calf_' + sd, 'foot_' + sd, 0.9, { src: 'all', th: 0.006, beads: 22 });
       if (o.kundala) { const h = bp('head'); let best = null; for (const p of pts.skin) { if (Math.abs(p.z - h.z) > 0.035 || p.y < h.y - 0.01 || p.y > h.y + 0.06) continue; const sx = sd === 'l' ? p.x : -p.x; if (sx > 0 && (!best || sx > (sd === 'l' ? best.x : -best.x))) best = p; }
