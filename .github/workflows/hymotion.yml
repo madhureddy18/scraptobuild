@@ -30,8 +30,8 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/Tencent-Hunyuan/HY-Motion-1.0 hym
           cd hym && git lfs install && git lfs pull --include "scripts/gradio/static/assets/dump_wooden/*,stats/*"
-          pip install -q torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
-          grep -v -e fbxsdkpy -e extra-index-url -e '^torch' -e bitsandbytes requirements.txt > req.txt && pip install -q -r req.txt
+          pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          grep -v -e fbxsdkpy -e extra-index-url -e '^torch==' -e '^torchvision' -e bitsandbytes requirements.txt > req.txt && pip install -q -r req.txt
       - name: weights (DiT + CLIP + Qwen3-8B)
         run: |
           cd hym && python3 -c "
@@ -43,7 +43,7 @@ jobs:
       - name: generate
         run: |
           cd hym && cp ../studio/mocap/hy_gen.py . && mkdir -p /mnt/out
-          python3 hy_gen.py ckpts/tencent/${{ github.event.inputs.model }} ../${{ github.event.inputs.prompts }} /mnt/out ${{ github.event.inputs.steps }} 2>&1 | tee /mnt/out/log.txt
+          set -o pipefail; python3 hy_gen.py ckpts/tencent/${{ github.event.inputs.model }} ../${{ github.event.inputs.prompts }} /mnt/out ${{ github.event.inputs.steps }} 2>&1 | tee /mnt/out/log.txt
       - name: push clips to hymotion-out${{ github.event.inputs.tag }}
         if: always()
         run: |
