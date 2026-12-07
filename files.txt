@@ -1,0 +1,50 @@
+./files.txt
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/variances
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/feat.params
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/mixture_weights
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/transition_matrices
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/means
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/feature_transform
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/noisedict
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/README
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/acoustic-model/mdef
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/en-us-phone.lm.bin
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/en-us.lm.bin
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/res/sphinx/cmudict-en-us.dict
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/MagixVegas/Import Rhubarb.cs
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/MagixVegas/Debug Rhubarb.cs
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/MagixVegas/Import Rhubarb.cs.config
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/MagixVegas/Debug Rhubarb.cs.config
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/MagixVegas/README.adoc
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/AdobeAfterEffects/Rhubarb Lip Sync.jsx
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/AdobeAfterEffects/demo/egg.aep
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/AdobeAfterEffects/demo/egg.ai
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/AdobeAfterEffects/demo/riddle.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/AdobeAfterEffects/README.adoc
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/EsotericSoftwareSpine/rhubarb-for-spine-1.14.0.jar
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/extras/EsotericSoftwareSpine/README.adoc
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-uint8-audition.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-flac-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int24-audacity.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-float32-audacity.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-float32-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int16-soundforge.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-uint8-soundforge.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int32-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int16-audacity.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-vorbis-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-float32-soundforge.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-float64-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int16-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int24-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int24-soundforge.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int16-audition.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int32-soundforge.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-float32-audition.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-uint8-ffmpeg.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/sine-triangle-int24-audition.wav
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/tests/resources/README.adoc
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/LICENSE.md
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/CHANGELOG.md
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/rhubarb
+./Rhubarb-Lip-Sync-1.14.0-Linux/Rhubarb-Lip-Sync-1.14.0-Linux/README.adoc
