@@ -1,0 +1,5 @@
+# name | prompt (English, under 30 words) | seconds
+hy_drawbow | A person stands sideways, raises a bow with the left arm, pulls the string back to the cheek with the right hand, holds, then releases. | 4
+hy_kneelpray | A person slowly kneels down on both knees and joins the palms together in front of the chest in prayer. | 4
+hy_fallback | A person is hit in the chest, staggers backward two steps and falls onto their back. | 4
+hy_bless | A person raises the right hand, palm facing forward, in a calm blessing gesture, then slowly lowers it. | 4
