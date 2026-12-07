@@ -37,12 +37,42 @@ window.SCENE = {
     const hemi = new THREE.HemisphereLight(0xf0d8ff, 0x8a6a50, 1.0); S.add(hemi);
     C.setEnv(d => [0.55 + d.y * 0.2, 0.48 + d.y * 0.2, 0.55 + d.y * 0.35]);
 
+    const flags = [];
     // ---------------------------------------------------------------- cast + swords
     const ARJ = gltfChar('assets/myth/arjuna.glb', { seed: 3.3 }), KAR = gltfChar('assets/myth/karna.glb', { seed: 1.7 });
     const blade = (len = 0.85) => { const g = new THREE.Group(); const steel = mat(0xd8dde4, { metalness: 0.9, roughness: 0.22 });
       const bl = new THREE.Mesh(new THREE.BoxGeometry(0.05, len, 0.008), steel); bl.position.y = 0.09 + len / 2; g.add(bl); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.12, 4), steel); tip.scale.z = 0.2; tip.position.y = 0.09 + len + 0.06; g.add(tip);
       const guard = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.03, 0.05), GOLD); guard.position.y = 0.075; g.add(guard); const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.14, 8), mat(0x5a2a1a)); g.add(grip);
       const pom = new THREE.Mesh(new THREE.SphereGeometry(0.028, 10, 8), RUBY); pom.position.y = -0.08; g.add(pom); shadowAll(g); S.add(g); return g; };
+    // ornaments (Mahabharata warriors: kirita + gold haaras, armlets, bracelets, waist chain; Karna has already given his kundalas to Indra by the war)
+    C.adorn(ARJ, C.ADORN.warrior); C.adorn(KAR, Object.assign({}, C.ADORN.warrior, { haar: 3, pendant: 'emerald', anklet: true }));
+    // ---------------------------------------------------------------- battlefield set: two armies in formation, banners, chariots, dead trees, hills
+    const soldierGeo = (tunic, turb) => { const parts = []; const add = (g, col) => { C.paint(g, () => new THREE.Color(col)); parts.push(g); };
+      const b = new THREE.CapsuleGeometry(0.2, 0.75, 4, 8); b.translate(0, 0.9, 0); add(b, tunic); const lg = new THREE.CylinderGeometry(0.17, 0.12, 0.6, 8); lg.translate(0, 0.3, 0); add(lg, 0xe8dcc0);
+      const hd = new THREE.SphereGeometry(0.13, 10, 8); hd.translate(0, 1.6, 0); add(hd, 0x8a5a3a); const tb = new THREE.SphereGeometry(0.15, 10, 6, 0, TAU, 0, PI / 2); tb.translate(0, 1.66, 0); add(tb, turb);
+      const sh = new THREE.CylinderGeometry(0.28, 0.28, 0.04, 12); sh.rotateX(PI / 2); sh.translate(-0.24, 1.0, 0.16); add(sh, 0xb08a3a); const sp = new THREE.CylinderGeometry(0.015, 0.015, 2.4, 4); sp.translate(0.28, 1.6, 0); add(sp, 0x6a4a2a);
+      const tip = new THREE.ConeGeometry(0.04, 0.18, 6); tip.translate(0.28, 2.85, 0); add(tip, 0xc8c8d0); return C.merge(parts); };
+    for (const [xc, dir, tunic, turb, flagCol] of [[-16, PI / 2, 0xd8d0b8, 0x2a5ac0, 0x3a6ad0], [16, -PI / 2, 0xa82020, 0xd8a020, 0xe0a020]]) {
+      const geo = soldierGeo(tunic, turb), n = 2200, im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), n); const r = rng(Math.abs(xc) * 7 + (xc > 0 ? 3 : 1)), m4 = new THREE.Matrix4(), q = new THREE.Quaternion();
+      let i = 0; for (let blk = -4; blk <= 4; blk++) for (let row = 0; row < 12; row++) for (let col = 0; col < 22 && i < n; col++, i++) {
+        const z = blk * 9 + (col - 11) * 0.38 + (r() - 0.5) * 0.1, x = xc + Math.sign(xc) * (row * 0.9 + Math.abs(blk) * 1.2) + (r() - 0.5) * 0.2; q.setFromEuler(new THREE.Euler(0, dir + (r() - 0.5) * 0.2, 0)); m4.compose(V3(x, 0, z), q, V3(1, 0.95 + r() * 0.12, 1)); im.setMatrixAt(i, m4); }
+      im.count = i; S.add(im);
+      for (let k = -4; k <= 4; k++) { const z = k * 9; const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 5.5, 6), mat(0x6a4a2a)); pole.position.set(xc - Math.sign(xc) * 1.5, 2.75, z); S.add(pole);
+        const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.8, 8, 2), mat(flagCol, { side: THREE.DoubleSide })); fl.position.set(xc - Math.sign(xc) * 1.5, 5.0, z + 0.7); fl.rotation.y = PI / 2; S.add(fl); flags.push(fl); } }
+    // broken chariot (tilted, one wheel in the sand) + a dead tree, near the duel
+    { const g = new THREE.Group(); const deck = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.14, 1.4), GOLD2); deck.position.y = 0.7; deck.rotation.z = 0.25; g.add(deck);
+      const pan = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.6, 0.06), mat(0xa8162a)); pan.position.set(0, 1.05, 0.68); pan.rotation.z = 0.25; g.add(pan);
+      const wh = new THREE.Group(); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.06, 10, 40), GOLD2); wh.add(rim); for (let k = 0; k < 12; k++) { const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.8, 5), mat(0x7a4a22)); sp.rotation.z = k / 12 * PI; wh.add(sp); }
+      wh.position.set(0.6, 0.55, 0.8); wh.rotation.set(0.3, 0, 0.1); g.add(wh); const wh2 = wh.clone(); wh2.position.set(-1.6, 0.06, -1.2); wh2.rotation.set(-PI / 2 + 0.05, 0, 0.4); g.add(wh2);
+      g.position.set(-4.5, 0, -3.5); g.rotation.y = 0.6; shadowAll(g); S.add(g); }
+    const tree = (x, z, s) => { const g = new THREE.Group(), bark = mat(0x4a3424, { roughness: 1 }); const br = (p, d, len, r, lv) => { const e = p.clone().addScaledVector(d, len); const m = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.7, r, len, 6), bark); m.position.copy(p).lerp(e, 0.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), d); g.add(m);
+        if (lv > 0) for (let k = 0; k < 2 + (lv > 2 ? 1 : 0); k++) { const nd = d.clone().add(V3(Math.sin(k * 2.4 + lv) * 0.8, 0.25, Math.cos(k * 2.1 + lv) * 0.8)).normalize(); br(e, nd, len * 0.68, r * 0.62, lv - 1); } };
+      br(V3(0, 0, 0), V3(0, 1, 0), 1.8, 0.16, 4); g.position.set(x, 0, z); g.scale.setScalar(s); shadowAll(g); S.add(g); };
+    tree(5.5, -5, 1.3); tree(-7, 4, 1.1); tree(9, 6, 1.5); tree(-10, -9, 1.6);
+    // distant blue hills ring (layers in the haze)
+    for (const [r0, col, hgt] of [[95, 0x8a7aa8, 9], [120, 0x9c8eb8, 14]]) { const n = 90, g = new THREE.BufferGeometry(), v = []; for (let k = 0; k < n; k++) { const a0 = k / n * TAU, a1 = (k + 1) / n * TAU, h0 = hgt * (0.5 + 0.5 * Math.sin(k * 0.7) * Math.cos(k * 0.31)), h1 = hgt * (0.5 + 0.5 * Math.sin((k + 1) * 0.7) * Math.cos((k + 1) * 0.31));
+        v.push(Math.cos(a0) * r0, 0, Math.sin(a0) * r0, Math.cos(a1) * r0, 0, Math.sin(a1) * r0, Math.cos(a1) * r0, h1, Math.sin(a1) * r0, Math.cos(a0) * r0, 0, Math.sin(a0) * r0, Math.cos(a1) * r0, h1, Math.sin(a1) * r0, Math.cos(a0) * r0, h0, Math.sin(a0) * r0); }
+      g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); S.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: col, side: THREE.DoubleSide, fog: true }))); }
     const swA = blade(), swK = blade();
     // grip the sword in the right fist: blade = the thumb side, perpendicular to the fingers
     const grip = (M, sw) => { sw.visible = true; M.root.updateMatrixWorld(true); const B = M.B; const h = B.hand_r.getWorldPosition(V3(0, 0, 0)), m = B.middle_01_r.getWorldPosition(V3(0, 0, 0)), th = B.thumb_01_r.getWorldPosition(V3(0, 0, 0));
@@ -84,6 +114,6 @@ window.SCENE = {
     const SRC = {}; for (const l of window.STB_LINES) SRC[l.id] = 'MOTION TEST';
     const SFX = [['sword', F('clash', 0.12), 0.7], ['clang', F('clash', 0.35), 0.8], ['clang', F('clash', 0.62), 0.8], ['whoosh', F('counter', 0.15), 0.7], ['clang', F('counter', 0.4), 0.8],
       ['whoosh', F('hit', 0.1), 0.6], ['thud', F('hit', 0.3), 0.9], ['thud', F('fall', 0.45), 0.9], ['bass', F('fall', 0.45), 0.6]];
-    return C.finish({ SH, SRC, SFX, onFrame: t => { dust.upd(t); } });
+    return C.finish({ SH, SRC, SFX, onFrame: t => { dust.upd(t); flags.forEach((f, i) => { const p = f.geometry.attributes.position; for (let k = 0; k < p.count; k++) { const x = (k % 9) / 8; p.setZ(k, Math.sin(t * 5 + x * 4 + i) * 0.12 * x); } p.needsUpdate = true; }); } });
   },
 };

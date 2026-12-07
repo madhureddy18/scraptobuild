@@ -497,7 +497,7 @@ window.CINEMA = (K, T) => {
         const m = q.material; if (m && m.name) { if (/skin/.test(m.name)) q.material = new THREE.MeshPhysicalMaterial({ color: m.color, roughness: 0.72, specularIntensity: 0.35, sheen: 0.25, sheenRoughness: 0.6, sheenColor: new THREE.Color(0xff8a6a) });
           else if (/eye/.test(m.name)) q.material = new THREE.MeshPhysicalMaterial({ map: m.map, roughness: 0.1, clearcoat: 1, clearcoatRoughness: 0.03 });
           else if (/hair|lash/.test(m.name)) q.material = new THREE.MeshPhysicalMaterial({ color: m.color, roughness: 0.42, sheen: 0.6, sheenColor: new THREE.Color(m.color).lerp(new THREE.Color(0xffffff), 0.25), sheenRoughness: 0.35 });
-          else if (/dhoti|sash|turban|peacock/.test(m.name)) { const c = new THREE.Color(m.color); q.material = o.cloth && o.cloth[m.name] ? o.cloth[m.name] : new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.65, sheen: 0.8, sheenColor: c.clone().lerp(new THREE.Color(0xffffff), 0.3), sheenRoughness: 0.4, side: THREE.DoubleSide }); } } } });
+          else if (/dhoti|sash|turban|peacock/.test(m.name)) { const c = new THREE.Color(m.color); q.material = o.cloth && o.cloth[m.name] ? o.cloth[m.name] : new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.65, sheen: 0.8, sheenColor: c.clone().lerp(new THREE.Color(0xffffff), 0.3), sheenRoughness: 0.4, side: THREE.DoubleSide }); } if (q.material !== m && !q.material.name) q.material.name = m.name; } } });
     g.updateMatrixWorld(true); root.updateMatrixWorld(true);
     const rootInv = new THREE.Quaternion(), tq = new THREE.Quaternion(); g.getWorldQuaternion(rootInv); rootInv.invert();
     const rest = {}; for (const n in B) { const b = B[n]; const pw = new THREE.Quaternion(); if (b.parent) b.parent.getWorldQuaternion(pw); pw.premultiply(rootInv); rest[n] = { q: b.quaternion.clone(), p: b.position.clone(), pw, pwi: pw.clone().invert() }; }
@@ -528,6 +528,73 @@ window.CINEMA = (K, T) => {
       M.face(t, p.face || {}); };
     heroes.push(M); return M;
   }
+  // ================================================================ ORNAMENTS (7 Dec 2026, Maddy: "ornaments to people if they are like that in mythology")
+  // C.adorn(M, o): jewellery FITTED to this character's own mesh (ring contours measured from the skin/cloth vertices, chains draped on the
+  // chest surface) and parented to the bones, so it moves with every pose and mocap clip. Call once right after gltfChar().
+  // o: { haar: 0..3 gold necklace strands, pearls: true (one pearl strand), pendant: 'ruby'|'emerald'|'kaustubha'|null, keyura: armlets,
+  //      kankana: bracelets, anklet, belt: gold waist chain (over the dhoti), kundala: 'gold'|'sun' (Karna's) earrings,
+  //      mala: 'vaijayanti' (flower garland to the knees, Krishna/Vishnu) | 'rudraksha' (sages, Shiva) | 'marigold', gold: material }
+  // presets: C.ADORN.king, .warrior, .krishna, .sage, .queen, .shiva
+  C.ADORN = { warrior: { haar: 2, pendant: 'ruby', keyura: true, kankana: true, belt: true }, king: { haar: 3, pearls: true, pendant: 'emerald', keyura: true, kankana: true, belt: true, kundala: 'gold', anklet: true },
+    krishna: { haar: 2, pearls: true, pendant: 'kaustubha', keyura: true, kankana: true, belt: true, kundala: 'gold', anklet: true, mala: 'vaijayanti' }, sage: { mala: 'rudraksha' },
+    queen: { haar: 3, pearls: true, pendant: 'ruby', keyura: true, kankana: true, belt: true, kundala: 'gold', anklet: true }, shiva: { mala: 'rudraksha', keyura: 'rudraksha', kankana: 'rudraksha' } };
+  C.adorn = (M, o = {}) => { if (typeof o === 'string') o = C.ADORN[o]; if (!M.B) return M; const B = M.B, root = M.root; root.updateMatrixWorld(true);
+    const inv = root.matrixWorld.clone().invert(), tmp = V3(0, 0, 0);
+    // body samples in root space: skin + cloth (no hair/eyes)
+    const pts = { skin: [], all: [] }; M.g.traverse(q => { if (!q.isMesh || !q.geometry.attributes.position) return; const nm = (q.material && q.material.name) || ''; if (/hair|lash|eye|brow|teeth|tongue/i.test(nm)) return;
+      const isSkin = /skin/i.test(nm) || q.material.isMeshPhysicalMaterial && !/dhoti|sash|turban|peacock|crown/i.test(nm); const n = q.geometry.attributes.position.count, st = Math.max(1, Math.floor(n / 9000));
+      for (let i = 0; i < n; i += st) { if (q.isSkinnedMesh) q.getVertexPosition(i, tmp); else tmp.fromBufferAttribute(q.geometry.attributes.position, i); const w = q.localToWorld(tmp.clone()).applyMatrix4(inv); pts.all.push(w); if (isSkin) pts.skin.push(w); } });
+    const bp = n => B[n] ? B[n].getWorldPosition(V3(0, 0, 0)).applyMatrix4(inv) : null;
+    const G = o.gold || GOLD, mk = [];
+    const attach = (mesh, bone) => { const b = B[bone]; b.updateMatrixWorld(true); mesh.applyMatrix4(b.matrixWorld.clone().invert().multiply(root.matrixWorld)); b.add(mesh); mesh.castShadow = true; mk.push(mesh); return mesh; };
+    // ring fitted around a limb: contour radius per angle, measured from the vertices in a thin slab across the bone
+    const ring = (a, b, f, { bone = a, src = 'skin', pad = 0.006, th = 0.009, slab = 0.012, beads = 0, mat = G, gem = null } = {}) => { const pa = bp(a), pb = bp(b); if (!pa || !pb) return;
+      const ax = pb.clone().sub(pa).normalize(), c = pa.clone().lerp(pb, f); const u = Math.abs(ax.y) < 0.9 ? V3(0, 1, 0).cross(ax).normalize() : V3(1, 0, 0).cross(ax).normalize(), v = ax.clone().cross(u);
+      const NB = 24, rad = new Array(NB).fill(0); for (const p of pts[src]) { const d = p.clone().sub(c); const along = d.dot(ax); if (Math.abs(along) > slab) continue; const x = d.dot(u), y = d.dot(v), r = Math.hypot(x, y); if (r > 0.16) continue;
+        const k = Math.floor(((Math.atan2(y, x) + PI) / TAU) * NB) % NB; rad[k] = Math.max(rad[k], r); }
+      const mean = rad.filter(r => r > 0).reduce((s, r) => s + r, 0) / Math.max(1, rad.filter(r => r > 0).length) || 0.04; for (let k = 0; k < NB; k++) { if (!rad[k]) rad[k] = mean; }
+      const sm = rad.map((r, k) => (rad[(k + NB - 1) % NB] + 2 * r + rad[(k + 1) % NB]) / 4);
+      const P = sm.map((r, k) => { const t = (k + 0.5) / NB * TAU - PI; return c.clone().addScaledVector(u, Math.cos(t) * (r + pad)).addScaledVector(v, Math.sin(t) * (r + pad)); });
+      if (beads) { const g = new THREE.SphereGeometry(th * 1.1, 8, 6); const curve = new THREE.CatmullRomCurve3(P, true); const n = beads; for (let i = 0; i < n; i++) { const m = new THREE.Mesh(g, mat); m.position.copy(curve.getPointAt(i / n)); attach(m, bone); } }
+      else attach(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P, true), 64, th, 8, true), mat), bone);
+      if (gem) { const front = P.reduce((m, p) => p.z > m.z ? p : m, P[0]); const g2 = new THREE.Mesh(new THREE.SphereGeometry(th * 1.6, 12, 8), gem); g2.position.copy(front).add(V3(0, 0, th)); attach(g2, bone); } return P; };
+    // front body surface at (x, y) in root space (max z of nearby vertices) for draping chains
+    const surf = (x, y, r = 0.03) => { let z = -1; for (const p of pts.all) if (Math.abs(p.x - x) < r && Math.abs(p.y - y) < r && p.z > z) z = p.z; return z; };
+    const nk = bp('neck_01'), ch = bp('spine_03'), pel = bp('pelvis'); const collar = ch.clone().lerp(nk, 0.85);
+    // neck contour (back half of every chain)
+    const neckP = ring('spine_03', 'neck_01', 0.85, { bone: 'spine_03', src: 'all', pad: 0.008, th: 0.0001 }); if (neckP) { const m = mk.pop(); m.parent.remove(m); }
+    const chain = (drop, { th = 0.006, mat = G, beads = 0, bead = 0.009, pend = null, width = 1, bone = 'spine_03', flowers = false } = {}) => {
+      if (!neckP) return; const sideL = neckP.reduce((m, p) => p.x > m.x ? p : m, neckP[0]), sideR = neckP.reduce((m, p) => p.x < m.x ? p : m, neckP[0]);
+      const back = neckP.filter(p => p.z < collar.z).sort((a, b) => Math.atan2(a.x, -(a.z - collar.z)) - Math.atan2(b.x, -(b.z - collar.z)));
+      const front = []; const n = 28; for (let i = 0; i <= n; i++) { const s2 = i / n, x = lerp(sideL.x, sideR.x, s2) * width, y = collar.y - drop * Math.pow(Math.sin(PI * s2), 0.85) - 0.004;
+        const z = Math.max(surf(x, y, drop > 0.3 ? 0.045 : 0.03) + (flowers ? bead : th) + 0.004, lerp(sideL.z, sideR.z, s2)); front.push(V3(x, y, z)); }
+      const P = [...front, ...back.reverse()]; const curve = new THREE.CatmullRomCurve3(P, true);
+      if (beads) { const L = curve.getLength(), k = Math.floor(L / (bead * 2.1)); const g = flowers ? new THREE.IcosahedronGeometry(bead, 1) : new THREE.SphereGeometry(bead, 10, 8);
+        for (let i = 0; i < k; i++) { const pm = Array.isArray(mat) ? mat[i % mat.length] : mat; const m = new THREE.Mesh(g, pm); m.position.copy(curve.getPointAt(i / k)); if (flowers) m.scale.set(1, 0.7, 1); attach(m, bone); } }
+      else attach(new THREE.Mesh(new THREE.TubeGeometry(curve, 160, th, 6, true), mat), bone);
+      if (pend) { const low = front[n >> 1]; const pg = new THREE.Group(); const setting = new THREE.Mesh(new THREE.TorusGeometry(0.018, 0.004, 8, 20), G); pg.add(setting);
+        const gm = new THREE.Mesh(new THREE.SphereGeometry(0.014, 14, 10), pend); gm.scale.z = 0.6; pg.add(gm); const drop2 = new THREE.Mesh(new THREE.SphereGeometry(0.007, 8, 6), PEARL); drop2.position.y = -0.026; pg.add(drop2);
+        pg.position.copy(low).add(V3(0, -0.016, 0.006)); attach(pg, bone); } };
+    const GEM = { ruby: RUBY, emerald: EMER, kaustubha: new THREE.MeshPhysicalMaterial({ color: 0x3a7cff, roughness: 0.02, clearcoat: 1, emissive: 0x0a2a8a, emissiveIntensity: 0.6 }) };
+    for (let i = 0; i < (o.haar || 0); i++) chain(0.05 + i * 0.045, { th: 0.0055 - i * 0.0006, pend: i === (o.haar - 1) && o.pendant ? GEM[o.pendant] : null });
+    if (o.pearls) chain(0.075 + (o.haar || 0) * 0.03, { beads: 1, bead: 0.0065, mat: PEARL });
+    if (o.mala === 'vaijayanti') { const fl = [0xf6f0e6, 0xff7a1a, 0xc8102e, 0xffd23a, 0x2e8b57].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.7 })); chain(Math.max(0.5, collar.y - pel.y + 0.35), { beads: 1, bead: 0.016, mat: fl, flowers: true, width: 1.25 }); }
+    if (o.mala === 'marigold') { const fl = [0xff8a00, 0xffb300].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 })); chain(0.22, { beads: 1, bead: 0.017, mat: fl, flowers: true, width: 1.15 }); }
+    const RUD = new THREE.MeshStandardMaterial({ color: 0x5a2a14, roughness: 0.85 });
+    if (o.mala === 'rudraksha') { chain(0.16, { beads: 1, bead: 0.008, mat: RUD }); chain(0.26, { beads: 1, bead: 0.009, mat: RUD, width: 1.1 }); }
+    for (const sd of ['l', 'r']) {
+      if (o.keyura) o.keyura === 'rudraksha' ? ring('upperarm_' + sd, 'lowerarm_' + sd, 0.3, { beads: 16, th: 0.007, mat: RUD }) : (ring('upperarm_' + sd, 'lowerarm_' + sd, 0.3, { th: 0.011, gem: RUBY }), ring('upperarm_' + sd, 'lowerarm_' + sd, 0.36, { th: 0.005 }));
+      if (o.kankana) o.kankana === 'rudraksha' ? ring('lowerarm_' + sd, 'hand_' + sd, 0.86, { beads: 14, th: 0.006, mat: RUD }) : (ring('lowerarm_' + sd, 'hand_' + sd, 0.84, { th: 0.008 }), ring('lowerarm_' + sd, 'hand_' + sd, 0.9, { th: 0.006 }));
+      if (o.anklet) ring('calf_' + sd, 'foot_' + sd, 0.9, { src: 'all', th: 0.006, beads: 22 });
+      if (o.kundala) { const h = bp('head'); let best = null; for (const p of pts.skin) { if (Math.abs(p.z - h.z) > 0.035 || p.y < h.y - 0.01 || p.y > h.y + 0.06) continue; const sx = sd === 'l' ? p.x : -p.x; if (sx > 0 && (!best || sx > (sd === 'l' ? best.x : -best.x))) best = p; }
+        if (best) { const g = new THREE.Group(); if (o.kundala === 'sun') { const disc = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.005, 24), G); disc.rotation.z = PI / 2; g.add(disc);
+              for (let k = 0; k < 12; k++) { const r = new THREE.Mesh(new THREE.ConeGeometry(0.005, 0.014, 4), G); const a = k / 12 * TAU; r.position.set(0, Math.cos(a) * 0.03, Math.sin(a) * 0.03); r.rotation.x = a; g.add(r); }
+              const gm = new THREE.Mesh(new THREE.SphereGeometry(0.009, 12, 8), RUBY); gm.position.x = (sd === 'l' ? 1 : -1) * 0.004; g.add(gm); g.position.copy(best).add(V3((sd === 'l' ? 1 : -1) * 0.012, -0.045, 0)); }
+            else { const hoop = new THREE.Mesh(new THREE.TorusGeometry(0.016, 0.0035, 8, 24), G); hoop.rotation.y = PI / 2; g.add(hoop); const gm = new THREE.Mesh(new THREE.SphereGeometry(0.006, 10, 8), RUBY); gm.position.y = -0.016; g.add(gm);
+              g.position.copy(best).add(V3((sd === 'l' ? 1 : -1) * 0.008, -0.03, 0)); }
+          attach(g, 'head'); } } }
+    if (o.belt) { ring('pelvis', 'spine_01', 0.55, { src: 'all', th: 0.009, pad: 0.004, gem: RUBY }); ring('pelvis', 'spine_01', 0.45, { src: 'all', th: 0.005, pad: 0.004, beads: 40 }); }
+    M.ornaments = mk; return M; };
   // ================================================================ MOTION CAPTURE (4 Dec 2026): real recorded human movement on our MakeHuman rigs.
   // window.MOCAP[name] = {fps, n, joints, data} from studio/mocap/bvh_to_json.py (CMU mocap, performer facing +Z, leg length 1).
   // C.mocap(M, name, t, o): call AFTER M.apply(life(...)) (which still drives face, fingers and breathing). Every body bone is turned so it
