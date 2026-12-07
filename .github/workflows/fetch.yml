@@ -1,0 +1,26 @@
+name: fetch (download free assets into a branch)
+on:
+  workflow_dispatch:
+    inputs:
+      urls: { description: 'Space-separated URLs to download', required: true }
+      branch: { description: 'Output branch', default: 'fetch-out' }
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: download
+        run: |
+          mkdir out && cd out
+          for u in ${{ inputs.urls }}; do
+            f=$(basename "${u%%\?*}")
+            echo "== $u"; curl -fL --retry 3 -A "Mozilla/5.0" -o "$f" "$u" && ls -la "$f" || echo "FAILED $u" | tee -a log.txt
+          done
+          for z in *.zip; do [ -f "$z" ] && unzip -q -o "$z" -d "${z%.zip}" && rm "$z"; done
+          find . -type f | head -400 > files.txt; cat files.txt
+      - name: push
+        run: |
+          cd out && git init -q -b "${{ inputs.branch }}" && git add -A
+          git -c user.name=bot -c user.email=bot@example.com commit -qm "fetch"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "${{ inputs.branch }}"
