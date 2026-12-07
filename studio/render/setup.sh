@@ -9,7 +9,8 @@ mkdir -p ~/.fonts && for u in "ofl/fredoka/Fredoka%5Bwdth,wght%5D.ttf:Fredoka" "
 KITF=""; grep -q "STORYBOOK" "$REPO/studio/scenes/${SCENE}_body.js" && KITF="$REPO/studio/scenes/stb_storybook_kit.js"   # 3D storybook reels share one kit
 grep -q "CINEMA_KIT" "$REPO/studio/scenes/${SCENE}_body.js" && KITF="$REPO/studio/scenes/cine_kit.js"   # Pixar-style cinematic kit
 MOC=""; grep -q "MOCAP" "$REPO/studio/scenes/${SCENE}_body.js" && MOC=$(ls "$REPO"/studio/mocap/clips/*.js 2>/dev/null | tr '\n' ' ')   # motion-capture clips (CMU mocap)
-cat "$REPO/studio/scenes/${SCENE}_lines.js" $MOC $KITF "$REPO/studio/scenes/${SCENE}_body.js" > scenes/$SCENE.js
+LIPS=""; [ -f "$REPO/studio/voices/out/$SCENE/lips.js" ] && LIPS="$REPO/studio/voices/out/$SCENE/lips.js"   # Rhubarb lip-sync visemes (studio/voices/lips.py)
+cat "$REPO/studio/scenes/${SCENE}_lines.js" $LIPS $MOC $KITF "$REPO/studio/scenes/${SCENE}_body.js" > scenes/$SCENE.js
 mkdir -p assets/myth && cp "$REPO"/studio/assets/myth/*.glb assets/myth/ 2>/dev/null || true   # MakeHuman characters exported from Blender
 rm -rf assets/sfx && mkdir -p assets/sfx && cp "$REPO"/studio/sfx/*.wav assets/sfx/ 2>/dev/null || true   # earshot sound effects (realistic, MIT/public-domain sources)
 mkdir -p assets/paint && cp "$REPO"/studio/paint/*.jpg assets/paint/ 2>/dev/null || true   # hand-painted backdrops (claude-drawing-skill)

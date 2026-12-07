@@ -571,7 +571,20 @@ window.CINEMA = (K, T) => {
       _aim(B['upperarm_' + s], B['lowerarm_' + s], ua, w); _aim(B['lowerarm_' + s], B['hand_' + s], D(S + 'ForeArm', S + 'Hand'), w);
       _aim(B['hand_' + s], B['middle_01_' + s] || B['index_01_' + s], D(S + 'Hand', S + 'HandIndex1'), w * 0.6);
       if (!o.upper) { _aim(B['thigh_' + s], B['calf_' + s], D(S + 'UpLeg', S + 'Leg'), w); _aim(B['calf_' + s], B['foot_' + s], D(S + 'Leg', S + 'Foot'), w); _aim(B['foot_' + s], B['ball_' + s], D(S + 'Foot', S + 'ToeBase'), w * 0.8); } }
+    // o.travel (7 Dec 2026): move the whole character by the performer's hip travel (lunges, steps, knock-backs) so feet don't slide.
+    // Use loop 'clamp' with it. o.travel = scale (1 = true distance).
+    if (o.travel && !o.upper && M._mocapLeg) { const h = P('Hips'), h0 = _pos(clip, 0, 'Hips', o.mirror); const d = W(V3(h.x - h0.x, 0, h.z - h0.z)).multiplyScalar(M._mocapLeg * M.root.getWorldScale(V3(0, 0, 0)).y * o.travel);
+      M.root.position.x += d.x; M.root.position.z += d.z; M.root.updateMatrixWorld(true); }
   };
+  // C.mocapLen(name): clip length in seconds
+  C.mocapLen = name => { const c = _clip(name); return c ? (c.n - 1) / c.fps : 0; };
+  // ================================================================ LIP SYNC (7 Dec 2026): Rhubarb Lip Sync mouth shapes (MIT, phonetic recognizer = any language)
+  // window.LIPS[lineId] = [[t, shape], ...]  shapes A=closed (m/b/p) B=teeth (most consonants) C=open (e) D=wide open (aa) E=round (o) F=pucker (oo/w) G=f/v H=l X=rest
+  const VIS = { A: [0, 0, 1, 0], B: [0.22, 0, 0.1, 0.3], C: [0.55, 0, 0, 0.35], D: [0.95, 0, 0, 0.1], E: [0.5, 0.45, 0, 0], F: [0.2, 0.95, 0, 0], G: [0.12, 0, 0.45, 0.2], H: [0.5, 0, 0, 0.15], X: [0.03, 0, 0.2, 0] };
+  C.lips = t => { const LP = window.LIPS; if (!LP) return null; for (const l of LINES) { const cues = LP[l.id]; if (!cues || t < Bt(l.id) || t >= Et(l.id)) continue;
+      const lt = t - Bt(l.id); let i = 0; while (i + 1 < cues.length && cues[i + 1][0] <= lt) i++; const cur = VIS[cues[i][1]] || VIS.X, prev = i > 0 ? (VIS[cues[i - 1][1]] || VIS.X) : VIS.X;
+      const k = clamp((lt - cues[i][0]) / 0.06), m = (a, b) => a + (b - a) * k;
+      return { open: m(prev[0], cur[0]), oo: m(prev[1], cur[1]), mm: m(prev[2], cur[2]), wide: m(prev[3], cur[3]) }; } return null; };
   // procedural life: breathing, weight shift, gaze drift, talking head motion, hand gestures while speaking
   const life = (M, t, base, o = {}) => { const s = (M.o.seed || 1), v = o.talk || 0, a = o.energy ?? 1;
     const n1 = Math.sin(t * 0.7 + s) * 0.6 + Math.sin(t * 1.31 + s * 2) * 0.4, n2 = Math.sin(t * 0.53 + s * 3) * 0.6 + Math.sin(t * 1.07 + s) * 0.4, br = Math.sin(t * 1.7 + s);
@@ -582,7 +595,9 @@ window.CINEMA = (K, T) => {
     addR('head', 0.04 * Math.sin(t * 0.9 + s) * a + v * 0.06 * Math.sin(t * 5.1 + 1), 0.06 * n2 * a + v * 0.04 * Math.sin(t * 3.3), 0.03 * n1 * a);
     if (o.gesture) { const g = o.gesture * (0.5 + 0.5 * Math.sin(t * 2.2 + s)); addR('shR', -0.25 * g, 0.1 * g, -0.1 * g); addR('elR', -0.6 * g, 0, 0); addR('shL', -0.12 * g * v, 0, 0.05 * g); }
     addR('shL', 0.02 * n1 * a, 0, 0.02 * br); addR('shR', 0.02 * n2 * a, 0, -0.02 * br);
-    if (v > 0) { const env = v; p.face.open = Math.max(p.face.open || 0, env); p.face.oo = Math.max(0, Math.sin(t * 9.1 + s)) * env * 0.6; p.face.mm = env < 0.12 ? 0.5 : 0; p.face.brow = (p.face.brow || 0) + env * 0.35; }
+    const vis = v > 0 ? C.lips(t) : null;
+    if (vis) { const shut = vis.mm > 0.5; p.face.open = Math.max(p.face.open || 0, shut ? 0.04 : vis.open * 0.55 + v * 0.55); p.face.oo = vis.oo; p.face.mm = vis.mm; p.face.smile = Math.max(p.face.smile || 0, vis.wide * 0.5); p.face.brow = (p.face.brow || 0) + v * 0.35; }
+    else if (v > 0) { const env = v; p.face.open = Math.max(p.face.open || 0, env); p.face.oo = Math.max(0, Math.sin(t * 9.1 + s)) * env * 0.6; p.face.mm = env < 0.12 ? 0.5 : 0; p.face.brow = (p.face.brow || 0) + env * 0.35; }
     return p; };
 
   // pose library (radians). Arms hang along -y; shoulder z>0 lifts the L arm sideways (mirror for R), x<0 swings forward.
