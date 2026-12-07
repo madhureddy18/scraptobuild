@@ -1,0 +1,61 @@
+>>> FBX module not found.
+joints: 52 ['Pelvis', 'L_Hip', 'R_Hip', 'Spine1', 'L_Knee', 'R_Knee', 'Spine2', 'L_Ankle', 'R_Ankle', 'Spine3', 'L_Foot', 'R_Foot', 'Neck', 'L_Collar', 'R_Collar', 'Head', 'L_Shoulder', 'R_Shoulder', 'L_Elbow', 'R_Elbow', 'L_Wrist', 'R_Wrist', 'L_Index1', 'L_Index2', 'L_Index3', 'L_Middle1', 'L_Middle2', 'L_Middle3', 'L_Pinky1', 'L_Pinky2']
+mapping: {'Hips': 0, 'LowerBack': 3, 'Spine1': 9, 'Neck': 12, 'Head': 15, 'LeftUpLeg': 1, 'LeftLeg': 4, 'LeftFoot': 7, 'LeftToeBase': 10, 'LeftShoulder': 13, 'LeftArm': 16, 'LeftForeArm': 18, 'LeftHand': 20, 'LeftHandIndex1': 22, 'RightUpLeg': 2, 'RightLeg': 5, 'RightFoot': 8, 'RightToeBase': 11, 'RightShoulder': 14, 'RightArm': 17, 'RightForeArm': 19, 'RightHand': 21, 'RightHandIndex1': 37}
+>>> [INFO] CPU mode enabled via HY_MOTION_DEVICE=cpu environment variable
+>>> Loading model from ckpts/tencent/HY-Motion-1.0-Lite/config.yml...
+[WoodenMesh] Loaded model: 24256 vertices, 52 joints
+Loading checkpoint shards:   0%|          | 0/5 [00:00<?, ?it/s]Loading checkpoint shards:  80%|████████  | 4/5 [00:00<00:00, 30.48it/s]Loading checkpoint shards: 100%|██████████| 5/5 [00:00<00:00, 37.73it/s]
+Traceback (most recent call last):
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/t2m_runtime.py", line 370, in _generate_html_content
+    html_content = generate_static_html_content(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/visualize_mesh_web.py", line 372, in generate_static_html_content
+    raise ValueError(f"No SMPL data found for {folder_name}/{file_name}")
+ValueError: No SMPL data found for /mnt/out/raw/hy_drawbow
+>>> FBX module not found. FBX export will be disabled.
+>>> T2MRuntime loaded in IP 10.1.0.74, devices=cpu
+MotionFlowMatching rot6d_smooth shape: torch.Size([1, 120, 22, 6]), transl_smooth shape: torch.Size([1, 120, 3])
+MotionFlowMatching vertices shape: torch.Size([1, 120, 24256, 3]), k3d shape: torch.Size([1, 120, 52, 3])
+MotionFlowMatching min_y: tensor([[[-0.0126]]])
+>>> Generating static HTML content, timestamp: 20261207_071921492
+>>> Failed to generate static HTML content: No SMPL data found for /mnt/out/raw/hy_drawbow
+>>> hy_drawbow: (120, 52, 3) in 251s
+Traceback (most recent call last):
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/t2m_runtime.py", line 370, in _generate_html_content
+    html_content = generate_static_html_content(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/visualize_mesh_web.py", line 372, in generate_static_html_content
+    raise ValueError(f"No SMPL data found for {folder_name}/{file_name}")
+ValueError: No SMPL data found for /mnt/out/raw/hy_kneelpray
+MotionFlowMatching rot6d_smooth shape: torch.Size([1, 120, 22, 6]), transl_smooth shape: torch.Size([1, 120, 3])
+MotionFlowMatching vertices shape: torch.Size([1, 120, 24256, 3]), k3d shape: torch.Size([1, 120, 52, 3])
+MotionFlowMatching min_y: tensor([[[-0.0233]]])
+>>> Generating static HTML content, timestamp: 20261207_072249752
+>>> Failed to generate static HTML content: No SMPL data found for /mnt/out/raw/hy_kneelpray
+>>> hy_kneelpray: (120, 52, 3) in 208s
+Traceback (most recent call last):
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/t2m_runtime.py", line 370, in _generate_html_content
+    html_content = generate_static_html_content(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/visualize_mesh_web.py", line 372, in generate_static_html_content
+    raise ValueError(f"No SMPL data found for {folder_name}/{file_name}")
+ValueError: No SMPL data found for /mnt/out/raw/hy_fallback
+MotionFlowMatching rot6d_smooth shape: torch.Size([1, 120, 22, 6]), transl_smooth shape: torch.Size([1, 120, 3])
+MotionFlowMatching vertices shape: torch.Size([1, 120, 24256, 3]), k3d shape: torch.Size([1, 120, 52, 3])
+MotionFlowMatching min_y: tensor([[[-0.1660]]])
+>>> Generating static HTML content, timestamp: 20261207_072630443
+>>> Failed to generate static HTML content: No SMPL data found for /mnt/out/raw/hy_fallback
+>>> hy_fallback: (120, 52, 3) in 221s
+Traceback (most recent call last):
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/t2m_runtime.py", line 370, in _generate_html_content
+    html_content = generate_static_html_content(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/scraptobuild/scraptobuild/hym/hymotion/utils/visualize_mesh_web.py", line 372, in generate_static_html_content
+    raise ValueError(f"No SMPL data found for {folder_name}/{file_name}")
+ValueError: No SMPL data found for /mnt/out/raw/hy_bless
+MotionFlowMatching rot6d_smooth shape: torch.Size([1, 120, 22, 6]), transl_smooth shape: torch.Size([1, 120, 3])
+MotionFlowMatching vertices shape: torch.Size([1, 120, 24256, 3]), k3d shape: torch.Size([1, 120, 52, 3])
+MotionFlowMatching min_y: tensor([[[-0.0159]]])
+>>> Generating static HTML content, timestamp: 20261207_072944728
+>>> Failed to generate static HTML content: No SMPL data found for /mnt/out/raw/hy_bless
+>>> hy_bless: (120, 52, 3) in 194s
