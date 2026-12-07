@@ -11,7 +11,7 @@ Clip name = 'q_' + lower-case animation name (e.g. q_sword_regular_combo).
 import sys, os, json, struct, math
 import numpy as np
 
-lib, out = sys.argv[1], sys.argv[2]
+lib, out = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else None)
 want = sys.argv[3:]
 b = open(lib, 'rb').read()
 jl = struct.unpack('<I', b[12:16])[0]; G = json.loads(b[20:20 + jl]); off = 20 + jl
@@ -54,6 +54,10 @@ for S, s, R in (('Left', 'l', 'L'), ('Right', 'r', 'R')):
     JM.update({S + 'UpLeg': ['thigh_' + s, 'DEF-thigh.' + R], S + 'Leg': ['calf_' + s, 'DEF-shin.' + R], S + 'Foot': ['foot_' + s, 'DEF-foot.' + R],
                S + 'ToeBase': ['ball_' + s, 'DEF-toe.' + R], S + 'Shoulder': ['clavicle_' + s, 'DEF-shoulder.' + R], S + 'Arm': ['upperarm_' + s, 'DEF-upper_arm.' + R],
                S + 'ForeArm': ['lowerarm_' + s, 'DEF-forearm.' + R], S + 'Hand': ['hand_' + s, 'DEF-hand.' + R], S + 'HandIndex1': ['middle_01_' + s, 'DEF-f_middle.01.' + R]})
+# Mixamo / CMU-style names (mixamorig:Hips ...): the CMU name itself, with or without the mixamorig prefix
+MX = {'Hips': 'Hips', 'LowerBack': 'Spine', 'Spine': 'Spine1', 'Spine1': 'Spine2', 'Neck': 'Neck', 'Neck1': 'Neck', 'Head': 'Head'}
+for S in ('Left', 'Right'): MX.update({S + k: S + v for k, v in (('UpLeg', 'UpLeg'), ('Leg', 'Leg'), ('Foot', 'Foot'), ('ToeBase', 'ToeBase'), ('Shoulder', 'Shoulder'), ('Arm', 'Arm'), ('ForeArm', 'ForeArm'), ('Hand', 'Hand'), ('HandIndex1', 'HandMiddle1'))})
+for k, v in MX.items(): JM[k] = JM[k] + ['mixamorig:' + v, 'mixamorig_' + v, 'mixamorig' + v, v]
 idx = {}
 for k, c in JM.items():
     for nm in c:
@@ -71,7 +75,8 @@ for i in range(len(nodes)):
 
 os.makedirs(out, exist_ok=True)
 for a in anims:
-    if a['name'] not in want and a['name'].lower() not in [w.lower() for w in want]: continue
+    short = a['name'].split('|')[-1]   # FBX imports name actions 'Armature|Armature|Walk'
+    if short.lower() not in [w.lower() for w in want] and a['name'].lower() not in [w.lower() for w in want]: continue
     ch = {}
     T1 = 0
     for c in a['channels']:
@@ -103,7 +108,7 @@ for a in anims:
         for k in KEEP:
             p = Ry @ (fr[k] - origin); p[1] = fr[k][1] - floor; p = p / leg
             data += [round(float(p[0]), 4), round(float(p[1]), 4), round(float(p[2]), 4)]
-    name = 'q_' + a['name'].lower()
+    name = 'q_' + short.lower()
     o = {'fps': 30, 'n': nf, 'joints': KEEP, 'data': data, 'src': os.path.basename(lib) + ':' + a['name'] + ' (Quaternius UAL, CC0)'}
     open(os.path.join(out, name + '.js'), 'w').write('window.MOCAP = window.MOCAP || {}; window.MOCAP[' + json.dumps(name) + '] = ' + json.dumps(o, separators=(',', ':')) + ';\n')
     hy = [data[k * len(KEEP) * 3 + 1] for k in range(nf)]; hz = [data[k * len(KEEP) * 3 + 2] for k in range(nf)]
