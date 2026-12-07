@@ -18,6 +18,8 @@ jobs:
       USE_HF_MODELS: '1'
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.11' }
       - name: free disk + 24 GB swap on /mnt (Qwen3-8B text encoder is ~16 GB in bf16)
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
