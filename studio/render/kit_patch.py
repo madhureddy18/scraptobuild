@@ -22,5 +22,14 @@ rep("    ff(['-framerate', String(FPS), '-i', path.join(fdir, 'f_%05d.jpg'), '-i
     "    ff([...(process.env.VIDEO_IN ? ['-i', process.env.VIDEO_IN] : ['-framerate', String(FPS), '-i', path.join(fdir, 'f_%05d.jpg')]), '-i', a,")
 rep("  const sfxFile = n => { const f = path.join(lib, n + '.wav');",
     "  const sfxFile = n => { const real = path.join(__dirname, 'assets', 'sfx', n + '.wav'); if (fs.existsSync(real)) return real; const f = path.join(lib, n + '.wav');")   # real recorded-style sounds made with earshot (studio/sfx) win over the synth recipes
+rep("[style('Raju', capS, '&H00FFFFFF', '&H00101010', '&H96000000', 1, Math.round(capS / 10), 2, 2, capV),",
+    "[style('Raju', capS, info.capPrim || '&H00FFFFFF', info.capOut || '&H00101010', info.capBack || '&H96000000', info.capBorder || 1, info.capOutline ?? Math.round(capS / 10), info.capShadow ?? 2, 2, capV),")   # caption colours/box per scene (8 Dec 2026)
+rep("replace(/\\u0001/g, '{\\\\c&H0036C8FF&}').replace(/\\u0002/g, '{\\\\c&H00FFFFFF&}')",
+    "replace(/\\u0001/g, `{\\\\c${info.capHi || '&H0036C8FF'}&}`).replace(/\\u0002/g, `{\\\\c${info.capPrim || '&H00FFFFFF'}&}`)")
+# capPhrase: one phrase at a time, split at the script's own punctuation, timed by length (8 Dec 2026)
+rep("    const span = (l.end - l.t) / chunks.length;",
+    "    if (info.capPhrase) { chunks.length = 0; let cur = []; for (const w of words) { cur.push(w); if (/[,.!?]$/.test(w.replace(/[\\u0001\\u0002]/g, '')) && cur.length >= 2) { chunks.push(cur.join(' ')); cur = []; } } if (cur.length) { if (cur.length < 2 && chunks.length) chunks[chunks.length - 1] += ' ' + cur.join(' '); else chunks.push(cur.join(' ')); }\n      for (let i = 0; i < chunks.length; i++) { const ws = chunks[i].split(' '); if (ws.length > 6) { const h = Math.ceil(ws.length / 2); chunks.splice(i, 1, ws.slice(0, h).join(' '), ws.slice(h).join(' ')); } } }\n    const lens = chunks.map(c => c.replace(/[\\u0001\\u0002]/g, '').length + 4), tot = lens.reduce((a, b) => a + b, 0); const starts = []; { let acc = 0; for (const n of lens) { starts.push(acc / tot); acc += n; } }\n    const span = (l.end - l.t) / chunks.length;")
+rep("chunks.forEach((c, k) => ev.push(`Dialogue: 1,${ts(l.t + k * span)},${ts(l.t + (k + 1) * span + (k === chunks.length - 1 ? 0.15 : 0))}",
+    "chunks.forEach((c, k) => ev.push(`Dialogue: 1,${ts(info.capPhrase ? l.t + starts[k] * (l.end - l.t) : l.t + k * span)},${ts(info.capPhrase ? (k + 1 < chunks.length ? l.t + starts[k + 1] * (l.end - l.t) : l.end + 0.15) : l.t + (k + 1) * span + (k === chunks.length - 1 ? 0.15 : 0))}")
 open(p, 'w').write(s)
 print('kit patched')

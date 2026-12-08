@@ -71,6 +71,26 @@ CHARS = {
                   skin=(0.5, 0.3, 0.18), hair='long', dhoti=(0.86, 0.4, 0.08), dhoti2=(0.6, 0.25, 0.05), sash=(0.5, 0.33, 0.18), crown='none', stache=True, beard=True),
   'jamadagni': dict(mac=dict(gender=1.0, age=0.9, muscle=0.45, weight=0.45, proportions=0.62, height=0.7), race=dict(asian=0.2, caucasian=0.45, african=0.35),
                   skin=(0.6, 0.4, 0.26), hair='white', dhoti=(0.93, 0.88, 0.75), dhoti2=(0.8, 0.7, 0.5), sash=(0.85, 0.45, 0.15), crown='none', stache=True, beard=True),
+  # Ramayana · Sundara Kanda (8 Dec 2026, "Lankaku nippu ichindi evaru?")
+  'hanuman': dict(mac=dict(gender=1.0, age=0.4, muscle=1.0, weight=0.62, proportions=0.55, height=0.66), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.74, 0.44, 0.2), hair='none', dhoti=(0.9, 0.3, 0.06), dhoti2=(0.95, 0.65, 0.15), sash=(0.95, 0.72, 0.2), crown='kirita', stache=False,
+                  targets=[('mouth/mouth-trans-forward', 1.0), ('mouth/mouth-scale-depth-incr', 1.0), ('chin/chin-prognathism-incr', 1.0), ('mouth/mouth-upperlip-height-incr', 0.9),
+                           ('mouth/mouth-scale-horiz-incr', 0.5), ('nose/nose-scale-vert-decr', 0.7), ('nose/nose-scale-horiz-incr', 0.7), ('nose/nose-flaring-incr', 1.0),
+                           ('nose/nose-point-width-incr', 0.8), ('nose/nose-trans-up', 0.4), ('nose/nose-scale-depth-decr', 0.5), ('eyebrows/eyebrows-trans-forward', 1.0),
+                           ('forehead/forehead-trans-backward', 0.6), ('cheek/l-cheek-volume-incr', 0.7), ('cheek/r-cheek-volume-incr', 0.7),
+                           ('ears/l-ear-shape-round', 1.0), ('ears/r-ear-shape-round', 1.0), ('ears/l-ear-scale-incr', 0.8), ('ears/r-ear-scale-incr', 0.8), ('ears/l-ear-wing-incr', 1.0), ('ears/r-ear-wing-incr', 1.0)]),
+  'ravana':  dict(mac=dict(gender=1.0, age=0.5, muscle=0.9, weight=0.65, proportions=0.62, height=0.92), race=dict(asian=0.15, caucasian=0.4, african=0.45),
+                  skin=(0.34, 0.21, 0.15), hair='long', dhoti=(0.3, 0.04, 0.12), dhoti2=(0.95, 0.7, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=True),
+  'sita':    dict(mac=dict(gender=0.0, age=0.36, muscle=0.4, weight=0.45, proportions=0.75, height=0.6), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.68, 0.46, 0.32), hair='long', dhoti=(0.93, 0.76, 0.28), dhoti2=(0.9, 0.55, 0.15), sash=(0.92, 0.72, 0.26), crown='none', stache=False, top=(0.93, 0.76, 0.28)),
+  'vibhishana': dict(mac=dict(gender=1.0, age=0.58, muscle=0.6, weight=0.5, proportions=0.65, height=0.8), race=dict(asian=0.15, caucasian=0.45, african=0.4),
+                  skin=(0.42, 0.28, 0.2), hair='long', dhoti=(0.93, 0.9, 0.82), dhoti2=(0.7, 0.75, 0.85), sash=(0.18, 0.3, 0.62), crown='kirita', stache=True),
+  'akshakumara': dict(mac=dict(gender=1.0, age=0.22, muscle=0.7, weight=0.5, proportions=0.7, height=0.72), race=dict(asian=0.15, caucasian=0.45, african=0.4),
+                  skin=(0.45, 0.29, 0.2), hair='long', dhoti=(0.72, 0.1, 0.1), dhoti2=(0.95, 0.7, 0.2), sash=(0.95, 0.7, 0.2), crown='kirita', stache=False),
+  'indrajit': dict(mac=dict(gender=1.0, age=0.4, muscle=0.9, weight=0.55, proportions=0.68, height=0.86), race=dict(asian=0.15, caucasian=0.4, african=0.45),
+                  skin=(0.33, 0.21, 0.15), hair='long', dhoti=(0.12, 0.1, 0.14), dhoti2=(0.6, 0.08, 0.1), sash=(0.65, 0.06, 0.1), crown='kirita', stache=True),
+  'rakshasa': dict(mac=dict(gender=1.0, age=0.5, muscle=1.0, weight=0.75, proportions=0.55, height=0.9), race=dict(asian=0.1, caucasian=0.3, african=0.6),
+                  skin=(0.27, 0.18, 0.14), hair='long', dhoti=(0.3, 0.14, 0.08), dhoti2=(0.2, 0.1, 0.06), sash=(0.5, 0.1, 0.06), crown='turban', stache=True),
   'kartavirya': dict(mac=dict(gender=1.0, age=0.55, muscle=0.9, weight=0.6, proportions=0.65, height=0.86), race=dict(asian=0.2, caucasian=0.5, african=0.3),
                   skin=(0.62, 0.42, 0.28), hair='long', dhoti=(0.08, 0.42, 0.36), dhoti2=(0.9, 0.7, 0.2), sash=(0.95, 0.75, 0.25), crown='kirita', stache=True),
   'urvashi': dict(mac=dict(gender=0.0, age=0.35, muscle=0.45, weight=0.45, proportions=0.8, height=0.62), race=dict(asian=0.2, caucasian=0.5, african=0.3),
@@ -89,6 +109,7 @@ def tgt(name, w):
     k = TS.load_target(h, p, weight=min(w, 1)); k.slider_max = 3; k.value = w; return k
 # gentle stylisation toward the reference: slightly larger eyes, defined jaw
 for n, w in [('eyes/l-eye-scale-incr', 0.5), ('eyes/r-eye-scale-incr', 0.5), ('head/head-oval', 0.4), ('chin/chin-prominent-incr', 0.2)]: tgt(n, w)
+for n, w in C.get('targets', []): tgt(n, w)   # per-character face shaping (e.g. Hanuman's muzzle)
 if C['mac']['gender'] < 0.5: tgt('breast/breast-point-decr', 1.0)   # women: no nipple point under the blouse
 TS.bake_targets(h)
 rig = HS.add_builtin_rig(h, 'game_engine'); rig.name = NAME + '_rig'

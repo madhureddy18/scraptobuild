@@ -514,7 +514,14 @@ window.CINEMA = (K, T) => {
     const M = { root, g, B, morphs, o, d: { legR: 0.07, headR: 0.12 }, sc: 1, hipsY: wpos('pelvis').y };
     M.hands = { L: { wr: B.hand_l }, R: { wr: B.hand_r } };
     M.head = B.head;
-    M.face = (t, f = {}) => { const blink = ((t + (o.seed || 0) * 1.7) % (o.blinkEvery || 3.4)) < 0.12 ? 1 : 0, cl = clamp(Math.max(f.close || 0, blink));
+    // eyes (8 Dec 2026): re-pivot the eyeball meshes on their own centres so f.look = [x, y] (-1..1) turns the gaze
+    const EYES = []; for (const nm of ['eye_l', 'eye_r']) { const e = g.getObjectByName(nm); if (!e || !e.geometry) continue; e.geometry.computeBoundingBox(); const c = e.geometry.boundingBox.getCenter(V3(0, 0, 0));
+      e.geometry = e.geometry.clone(); e.geometry.translate(-c.x, -c.y, -c.z); e.position.add(c.clone().multiply(e.scale).applyQuaternion(e.quaternion)); EYES.push({ e, q0: e.quaternion.clone() }); }
+    const _eq = new THREE.Quaternion(), _ee = new THREE.Euler();
+    M.face = (t, f = {}) => { const lk = f.look || [0, 0]; EYES.forEach(({ e, q0 }) => { e.quaternion.copy(q0).multiply(_eq.setFromEuler(_ee.set(lk[1] * 0.3, lk[0] * 0.42, 0, 'YXZ'))); }); if (M.onFace) M.onFace(t, f); M._face(t, f); };
+    // per-finger curl after apply (fn: index|middle|ring|pinky|thumb, s: 'l'|'r', c: radians-ish like curlL/R)
+    M.finger = (fn, s, c) => { if (fn === 'thumb') { if (B['thumb_01_' + s]) setRot('thumb_01_' + s, [0, 0, (s === 'l' ? -1 : 1) * c * 0.3]); return; } for (let j = 1; j <= 3; j++) { const n = fn + '_0' + j + '_' + s; if (B[n]) setRot(n, [c * (j === 1 ? 0.9 : 1.1) * 1.2, 0, 0]); } };
+    M._face = (t, f = {}) => { const blink = ((t + (o.seed || 0) * 1.7) % (o.blinkEvery || 3.4)) < 0.12 ? 1 : 0, cl = clamp(Math.max(f.close || 0, blink));
       const set = (k, v) => morphs.forEach(m => { const i = m.morphTargetDictionary[k]; if (i !== undefined) m.morphTargetInfluences[i] = v; });
       const op = clamp(f.open || 0); set('mouth-open', op * 0.85); set('mouth-pursing', clamp(f.oo || 0) * 0.7); set('mouth-compression', clamp(f.mm || 0) * 0.6);
       set('mouth-corner-puller', clamp(f.smile || 0)); set('mouth-depression', clamp(f.sad || 0) * 0.7 + clamp(f.angry || 0) * 0.3);
