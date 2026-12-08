@@ -1,0 +1,41 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "style": "A restrained, hushed Telugu storyteller narrating a tense, sacred moment in a quiet palace. Low, measured, intimate; no shouting. Spoken everyday Telugu.",
+ "cast": {
+  "narrator": "Algenib",
+  "hiranyakashipu": "Alnilam",
+  "prahlada": "Puck"
+ },
+ "styles": {
+  "hiranyakashipu": "Hiranyakashipu, a mighty asura king, quietly and coldly challenging his small son, low and menacing, almost a whisper, slow, in spoken Telugu.",
+  "prahlada": "Prahlada, a calm small boy of about eight, matter-of-fact and gentle, simply answering his father without fear, soft and sure, in spoken Telugu."
+ },
+ "jobs": [
+  {
+   "text": "అయితే, <short pause> ఈ స్తంభంలో కూడా ఉన్నాడా?",
+   "file": "01.wav",
+   "who": "hiranyakashipu"
+  },
+  {
+   "text": "ఉన్నాడు, నాన్నా.",
+   "file": "02.wav",
+   "who": "prahlada"
+  },
+  {
+   "text": "ఆ శబ్దం విని, <short pause> వెనక్కి తగ్గింది రాజే.",
+   "file": "03.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఆ స్తంభం నుంచి బయటకొచ్చింది, <short pause> నరసింహుడు.",
+   "file": "04.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "తండ్రికి భయం. ప్రహ్లాదుడికి, <short pause> తన హరి.",
+   "file": "05.wav",
+   "who": "narrator"
+  }
+ ]
+}
