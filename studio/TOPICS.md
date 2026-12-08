@@ -28,7 +28,7 @@ Maddy can add, remove or reorder rows any time.
 | 20 | Gita 2.47 karmanye vadhikaraste — exam/job result tension: do your work, let go of the result | gita | done 2026-12-03 |
 | 21 | Gita 6.35 asamshayam mahabaho — can't focus, mind always on the phone: practice + letting go | gita | done 2026-12-04 |
 | 21b | Parashurama: the five lakes of Samantapanchaka → Kurukshetra (Maddy's request, first make-the-film reel) | single | done 2026-12-07 |
-| 22 | Arjuna as Brihannala: Urvashi's curse | single | todo |
+| 22 | Arjuna as Brihannala: Urvashi's curse | single | done 2026-12-08 |
 | 23 | Gita 3.35 shreyan svadharmo vigunah — Instagram comparison: run your own race | gita | todo |
 | 24 | Why did Hanuman burn Lanka? | single | todo |
 | 25 | Gita 2.62–63 dhyayato vishayan — how anger is born step by step (triggers, fights, online rage) | gita | todo |
