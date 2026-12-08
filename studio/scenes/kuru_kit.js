@@ -38,7 +38,7 @@ window.KURU = (C, K) => {
     dusk: { p: 'dusk', top: 0x241a48, hor: 0xd8784a, fog: 0x6a4050, fn: 30, ff: 200, sun: 0xff9a60, si: 1.2, sp: [-10, 6, -70], hc: 0x7a6aa0, hg: 0x2a1a10, hi: 0.45, sunC: 0xff8a40, stars: 0.25, env: 'dusk' },
     night: { p: 'night', top: 0x080a1c, hor: 0x1c2038, fog: 0x10121e, fn: 25, ff: 180, sun: 0x8a9ad8, si: 0.5, sp: [30, 50, 40], hc: 0x3a4070, hg: 0x1a1208, hi: 0.25, sunC: 0x000000, stars: 1.0, env: 'night' },
     dawn: { p: 'dawn', top: 0x4a3a7a, hor: 0xf6c9a0, fog: 0xe8bfa8, fn: 25, ff: 200, sun: 0xffd2a8, si: 2.4, sp: [-30, 16, 40], hc: 0xf0d8ff, hg: 0x8a6a50, hi: 0.9, sunC: 0xffd0a0, stars: 0, env: 'day' },
-    tent: { p: 'night', top: 0x080a1c, hor: 0x1c2038, fog: 0x1a120c, fn: 10, ff: 60, sun: 0xffa060, si: 0.0, sp: [0, 40, 0], hc: 0x3a2a20, hg: 0x1a1008, hi: 0.3, sunC: 0x000000, stars: 1.0, env: 'tent' },
+    tent: { p: 'night', top: 0x080a1c, hor: 0x1c2038, fog: 0x1a120c, fn: 30, ff: 90, sun: 0xffa060, si: 0.0, sp: [0, 40, 0], hc: 0x3a2a20, hg: 0x1a1008, hi: 0.3, sunC: 0x000000, stars: 1.0, env: 'tent' },
   };
   KU.looks = LOOKS;
   KU.look = (k, o = {}) => { const L = Object.assign({}, LOOKS[k], o); S.environment = ENV[L.env]; backM.map = PAINT[L.p] || PAINT.day; backM.needsUpdate = true; backM.opacity = L.pOp ?? 1; backM.color.set(L.pTint || 0xffffff);
