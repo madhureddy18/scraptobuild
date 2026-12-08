@@ -828,7 +828,7 @@ window.CINEMA = (K, T) => {
         if (SRC && SRC[sid]) pill(x, SRC[sid], i > 0 && t < st + XF * 2 && SRC[LINES[i - 1].id] !== SRC[sid] ? m : 1);
         const bar = x.createLinearGradient(0, 1150, 0, 1920); bar.addColorStop(0, 'rgba(8,6,4,0)'); bar.addColorStop(0.3, 'rgba(8,6,4,0.35)'); bar.addColorStop(0.6, 'rgba(8,6,4,0.35)'); bar.addColorStop(1, 'rgba(8,6,4,0)'); x.fillStyle = bar; x.fillRect(0, 1150, W, 770); });
       hudDirty = !!hasHud || true; }
-    mixMat.uniforms.fade.value = Math.max(t < 0.45 ? 1 - t / 0.45 : 0, t > D - 0.6 ? (t - (D - 0.6)) / 0.6 : 0);
+    mixMat.uniforms.fade.value = Math.max(t < 0.12 ? 1 - t / 0.12 : 0, t > D - 0.6 ? (t - (D - 0.6)) / 0.6 : 0);
     quad.material = mixMat; R.setRenderTarget(null); R.render(quadScene, quadCam);
   };
   K.draw = () => {};

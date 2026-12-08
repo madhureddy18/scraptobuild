@@ -76,6 +76,20 @@ SCENES = {
     hills=[([(-80, 1080), (700, 1045), (1500, 1085), (2300, 1035), (3100, 1080), (4180, 1050)], dict(blade=4, foot=120, haze=0.65, swell_scale=(300, 40), rim=0.6)),
            ([(-80, 1200), (900, 1165), (1800, 1210), (2700, 1170), (3600, 1205), (4180, 1180)], dict(blade=6, foot=200, haze=0.4, swell_scale=(400, 60), rim=0.7)),
            ([(-80, 1335), (1100, 1300), (2200, 1345), (3300, 1305), (4180, 1335)], dict(blade=9, foot=260, haze=0.15, swell=0.4, swell_scale=(520, 90)))]),
+  # Brihannala: Indra's Amaravati at night — LAVENDER-PEARL moonlit cloud sea, rose-gold glow low on the horizon (Urvashi's night)
+  'bh_amara': dict(palette='lilac', seed=121, sky=dict(stops=[(0.0, '#1a1642'), (0.3, '#3e3478'), (0.52, '#8a78c0'), (0.66, '#d8b8dc'), (0.74, '#f6dcd8')], sun_xy=(2900, 520), glow='#f4f0ff', glow_r=0.14, glow_strength=0.7),
+    clouds=[(700, 900, 1300, 360, 123, dict(light=(0.6, 0.5, 0.7), warm='#f0c8d8', warm_k=0.4)), (2100, 960, 1500, 380, 125, dict(light=(0.6, 0.5, 0.7), warm='#e8c0e0', warm_k=0.4)),
+            (3500, 920, 1200, 340, 127, dict(light=(0.6, 0.5, 0.7), warm='#f0c8d8', warm_k=0.4)), (1400, 1120, 1800, 300, 129, dict(n=34, detail=30, light=(0.6, 0.5, 0.7), warm='#f8d8e0', warm_k=0.5)),
+            (3000, 1150, 1700, 300, 131, dict(n=34, detail=30, light=(0.6, 0.5, 0.7), warm='#f8d8e0', warm_k=0.5))],
+    hills=[([(-80, 1240), (900, 1210), (1800, 1250), (2700, 1215), (3600, 1245), (4180, 1225)], dict(blade=6, foot=200, haze=0.55, swell_scale=(400, 60), rim=0.9))]),
+  # Brihannala: the shami tree outside Virata's city — PEWTER overcast over dry KHAKI scrub, cattle dust on the horizon (the cattle raid)
+  'bh_shami': dict(palette='ember', seed=137, sky=dict(stops=[(0.0, '#3a4450'), (0.3, '#66727e'), (0.52, '#9ea4a4'), (0.66, '#cfc6ac'), (0.74, '#e6d8b4')], sun_xy=(1300, 700), glow='#fff4dc', glow_r=0.2, glow_strength=0.35),
+    clouds=[(800, 640, 1400, 420, 139, dict(light=(0.45, 0.5, 0.5), warm='#7e8790', warm_k=0.85)), (2500, 600, 1600, 460, 141, dict(light=(0.45, 0.5, 0.5), warm='#7e8790', warm_k=0.85)),
+            (3700, 680, 1000, 360, 143, dict(light=(0.45, 0.5, 0.5), warm='#8a9096', warm_k=0.85))],
+    hills=[([(-80, 1070), (600, 1035), (1300, 1075), (2100, 1025), (2900, 1065), (3600, 1035), (4180, 1060)], dict(blade=4, foot=120, haze=0.6, swell_scale=(300, 40), rim=0.3)),
+           ([(-80, 1190), (800, 1155), (1700, 1200), (2500, 1160), (3400, 1200), (4180, 1175)], dict(blade=6, foot=200, haze=0.35, swell_scale=(400, 60))),
+           ([(-80, 1330), (900, 1300), (2000, 1345), (3100, 1310), (4180, 1335)], dict(blade=9, foot=260, haze=0.15, swell=0.4, swell_scale=(520, 90)))],
+    trees=(1, [250, 900, 1500, 1560, 2300, 3000, 3060, 3800], 40, dict(haze=0.45))),
 }
 names = sys.argv[3:] or list(SCENES)
 for n in names:

@@ -73,6 +73,10 @@ CHARS = {
                   skin=(0.6, 0.4, 0.26), hair='white', dhoti=(0.93, 0.88, 0.75), dhoti2=(0.8, 0.7, 0.5), sash=(0.85, 0.45, 0.15), crown='none', stache=True, beard=True),
   'kartavirya': dict(mac=dict(gender=1.0, age=0.55, muscle=0.9, weight=0.6, proportions=0.65, height=0.86), race=dict(asian=0.2, caucasian=0.5, african=0.3),
                   skin=(0.62, 0.42, 0.28), hair='long', dhoti=(0.08, 0.42, 0.36), dhoti2=(0.9, 0.7, 0.2), sash=(0.95, 0.75, 0.25), crown='kirita', stache=True),
+  'urvashi': dict(mac=dict(gender=0.0, age=0.35, muscle=0.45, weight=0.45, proportions=0.8, height=0.62), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.72, 0.5, 0.36), hair='long', dhoti=(0.74, 0.62, 0.92), dhoti2=(0.95, 0.75, 0.3), sash=(0.98, 0.78, 0.3), crown='kirita', stache=False, top=(0.95, 0.78, 0.35)),
+  'brihannala': dict(mac=dict(gender=1.0, age=0.45, muscle=0.62, weight=0.5, proportions=0.7, height=0.68), race=dict(asian=0.2, caucasian=0.5, african=0.3),
+                  skin=(0.6, 0.36, 0.22), hair='long', dhoti=(0.98, 0.7, 0.12), dhoti2=(0.85, 0.1, 0.42), sash=(0.85, 0.1, 0.42), crown='none', stache=False, top=(0.78, 0.08, 0.38)),
 }
 C = CHARS[NAME]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene
