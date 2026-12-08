@@ -1,0 +1,91 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": {
+  "narrator": "Algenib",
+  "hanuman": "Orus",
+  "ravana": "Alnilam"
+ },
+ "styles": {
+  "hanuman": "Hanuman, the mighty but calm messenger of Rama, standing bound before the demon king; no fear, steady, respectful but firm; the first sentence a direct request, then a short pause, then a level, quiet warning. In spoken Telugu.",
+  "ravana": "Ravana, the ten-headed demon king on his raised throne; regal, economical, a slow contemptuous sneer on the first sentence, then a cold, short royal command. In spoken Telugu."
+ },
+ "note": "Lankaku nippu ichindi evaru (Sundara Kanda 41-55). Narrator Algenib, Hanuman Orus, Ravana Alnilam.",
+ "jobs": [
+  {
+   "text": "హనుమంతుడు లంకని కాల్చింది కోపంతో అని అనుకుంటారు. కానీ ఆ నిప్పు ఇచ్చింది రావణుడే అని తెలుసా?",
+   "file": "01.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "వాల్మీకి సుందరకాండ ప్రకారం, సీతమ్మని చూశాక, హనుమ అశోకవనాన్ని ధ్వంసం చేశాడు.",
+   "file": "02.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఎందుకంటే, శత్రువు బలం ఎంతో తెలుసుకోవాలి.",
+   "file": "03.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "వచ్చిన రాక్షసుల్ని, రావణుడి కొడుకు అక్షకుమారుడిని కూడా ఓడించాడు.",
+   "file": "04.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "చివరికి ఇంద్రజిత్తు బ్రహ్మాస్త్రం వేశాడు. హనుమ కావాలనే కట్టుబడ్డాడు, రావణుడిని కలవాలని.",
+   "file": "05.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "రావణుడి సభలో, హనుమ భయం లేకుండా చెప్పాడు.",
+   "file": "06.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "సీతమ్మని రాముడికి అప్పగించు. <short pause> లేకపోతే లంకే మిగలదు!",
+   "file": "07.wav",
+   "who": "hanuman"
+  },
+  {
+   "text": "రావణుడు చంపమన్నాడు. కానీ విభీషణుడు, దూతని చంపడం ధర్మం కాదు అన్నాడు.",
+   "file": "08.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "కోతికి తోకే గర్వం. దానికి నిప్పు పెట్టండి!",
+   "file": "09.wav",
+   "who": "ravana"
+  },
+  {
+   "text": "ఇక్కడే ట్విస్ట్. సీతమ్మ అగ్నిదేవుడిని ప్రార్థించింది, హనుమకి చల్లగా ఉండమని.",
+   "file": "10.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "తోక మండుతోంది. <short pause> కానీ హనుమకి మంచులా చల్లగా ఉంది.",
+   "file": "11.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అంతే. ఇంటి మీద నుంచి ఇంటికి దూకుతూ, ఆ నిప్పుతోనే లంకని కాల్చేశాడు.",
+   "file": "12.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "కానీ సీతమ్మ ఉన్న చోటే, నిప్పు తాకలేదు.",
+   "file": "13.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అంటే, రావణుడు ఇచ్చిన శిక్షే, లంకకి శిక్ష అయ్యింది!",
+   "file": "14.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఇంకా ఇలాంటి కథల కోసం, ఫాలో అవ్వండి!",
+   "file": "15.wav",
+   "who": "narrator"
+  }
+ ]
+}
