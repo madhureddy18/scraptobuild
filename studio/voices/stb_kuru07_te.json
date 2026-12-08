@@ -1,0 +1,91 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": {
+  "bhima": "Orus",
+  "krishna": "Charon",
+  "narrator": "Algenib"
+ },
+ "styles": {
+  "bhima": "Bhima, the mighty Pandava, shouting the news loudly across the battlefield, in spoken Telugu.",
+  "krishna": "Krishna, calm and clear but urgent when needed, the divine charioteer, in spoken Telugu."
+ },
+ "note": "Kurukshetra 18 Days Part 07 — The whispered word",
+ "jobs": [
+  {
+   "text": "ముందు పార్ట్ లో చూశాం, రాత్రి యుద్ధంలో ఘటోత్కచుడు పడిపోయాడు.",
+   "file": "01.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "పదిహేనో రోజు. గురువు ద్రోణుడు, పాండవ సైన్యాన్ని మంటలా కాల్చేస్తున్నాడు.",
+   "file": "02.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "కృష్ణుడు ఒక ప్లాన్ చెప్పాడు. కొడుకు చనిపోయాడంటే, ద్రోణుడు ఆయుధం దించేస్తాడు.",
+   "file": "03.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "భీముడు, అశ్వత్థామ అనే పేరు ఉన్న ఒక ఏనుగుని చంపాడు.",
+   "file": "04.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అశ్వత్థామ చచ్చిపోయాడు!",
+   "file": "05.wav",
+   "who": "bhima"
+  },
+  {
+   "text": "ద్రోణుడు నమ్మలేదు. ఎప్పుడూ అబద్ధం చెప్పని యుధిష్ఠిరుడిని అడిగాడు.",
+   "file": "06.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "యుధిష్ఠిరుడు గట్టిగా అన్నాడు, అశ్వత్థామ హతః. తర్వాత మెల్లగా, <whispers> కుంజరః.",
+   "file": "07.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఇక్కడే షాకింగ్ విషయం. ఎప్పుడూ నేల తాకని యుధిష్ఠిరుడి రథం, ఆ క్షణం నేలకి దిగిపోయింది.",
+   "file": "08.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "కొడుకు పోయాడనుకుని, ద్రోణుడు ఆయుధాలు వదిలేసి, ధ్యానంలో కూర్చున్నాడు.",
+   "file": "09.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అప్పుడే ధృష్టద్యుమ్నుడు, ఆయన తల నరికేశాడు.",
+   "file": "10.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "తండ్రి మరణం విని, అశ్వత్థామ కోపంతో రగిలిపోయాడు.",
+   "file": "11.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అశ్వత్థామ నారాయణాస్త్రం వేశాడు. ఆకాశం నిండా మంటలు, ఆయుధాలు.",
+   "file": "12.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అందరూ ఆయుధాలు కింద పడేయండి! రథాలు దిగండి!",
+   "file": "13.wav",
+   "who": "krishna"
+  },
+  {
+   "text": "ఆయుధం లేనివాడిని ఆ అస్త్రం ఏమీ చేయదు. అందరూ తలవంచారు, అస్త్రం శాంతించింది.",
+   "file": "14.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "రేపు పార్ట్ ఎయిట్ లో, ఫాలో అవ్వండి!",
+   "file": "15.wav",
+   "who": "narrator"
+  }
+ ]
+}

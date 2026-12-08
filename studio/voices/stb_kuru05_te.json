@@ -1,0 +1,91 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": {
+  "abhimanyu": "Orus",
+  "arjuna": "Orus",
+  "narrator": "Algenib"
+ },
+ "styles": {
+  "abhimanyu": "Abhimanyu, a brave sixteen-year-old prince, young, bright and steady, honest about his limit, in spoken Telugu.",
+  "arjuna": "Arjuna, a grieving father at a camp fire, lower, slower, every word a terrible vow, in spoken Telugu."
+ },
+ "note": "Kurukshetra 18 Days Part 05 — The closing circle",
+ "jobs": [
+  {
+   "text": "ముందు పార్ట్ లో చూశాం, ద్రోణుడు ఒక భయంకరమైన వ్యూహం పన్నాడు.",
+   "file": "01.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "పదమూడో రోజు. అది చక్రవ్యూహం. లోపలికి వెళ్ళగలవాళ్ళు, పాండవుల వైపు నలుగురే.",
+   "file": "02.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "కృష్ణుడు, అర్జునుడు, ప్రద్యుమ్నుడు, పదహారేళ్ల అభిమన్యుడు. కానీ అర్జునుడు సంశప్తకులతో దూరంగా ఉన్నాడు.",
+   "file": "03.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "లోపలికి వెళ్ళడం నాకు తెలుసు. బయటకి రావడమే తెలియదు.",
+   "file": "04.wav",
+   "who": "abhimanyu"
+  },
+  {
+   "text": "నువ్వు దారి తీయి, మేము వెనకాలే వస్తాం అన్నారు పాండవులు.",
+   "file": "05.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అభిమన్యుడు వ్యూహం చీల్చుకుని లోపలికి దూకాడు. కానీ వెనకాలే జయద్రథుడు ఆ దారిని మూసేశాడు.",
+   "file": "06.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "శివుడి వరంతో, ఆ ఒక్క రోజు, అర్జునుడు తప్ప పాండవులందరినీ ఆపగలడు.",
+   "file": "07.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఇప్పుడు వ్యూహంలో, అభిమన్యుడు ఒక్కడే.",
+   "file": "08.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఆ పిల్లాడు, దుర్యోధనుడి కొడుకు లక్ష్మణుడితో సహా, ఎంతోమందిని నేలకూల్చాడు.",
+   "file": "09.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఇక్కడే దారుణం. ద్రోణుడి సలహాతో, వెనక నుంచి కర్ణుడు అతని విల్లు విరిచాడు.",
+   "file": "10.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "ఆరుగురు మహారథులు ఒక్కసారిగా. గుర్రాలు, సారథి, రథం అన్నీ పోయాయి.",
+   "file": "11.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "చేతిలో రథచక్రం పట్టి, ఒక్కడే పోరాడుతూనే ఉన్నాడు.",
+   "file": "12.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "చివరికి దుశ్శాసనుడి కొడుకు, గదతో ఆ పదహారేళ్ల వీరుడిని చంపాడు.",
+   "file": "13.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "రేపు సూర్యాస్తమయం లోపు జయద్రథుడిని చంపుతా. లేకపోతే అగ్నిలో దూకుతా!",
+   "file": "14.wav",
+   "who": "arjuna"
+  },
+  {
+   "text": "రేపు పార్ట్ సిక్స్ లో, ఫాలో అవ్వండి!",
+   "file": "15.wav",
+   "who": "narrator"
+  }
+ ]
+}
