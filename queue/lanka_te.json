@@ -18,13 +18,10 @@
   "telugu"
  ],
  "audio_name": "Lanka Dahanam — Telugu",
- "at": "2026-12-09T19:30:00+05:30",
+ "at": null,
  "created": "2026-12-08T22:10:00+05:30",
  "style": "realhuman3d",
  "voice": "gemini-algenib",
  "script": "modern-explainer",
- "scene": "stb_lanka_te",
- "status": "failed",
- "error": "Instagram couldn't process the video (ERROR)",
- "tried": "2026-12-09T19:32:15+05:30"
+ "scene": "stb_lanka_te"
 }
