@@ -23,5 +23,8 @@
  "style": "realhuman3d",
  "voice": "gemini-algenib",
  "script": "modern-explainer",
- "scene": "stb_lanka_te"
+ "scene": "stb_lanka_te",
+ "status": "failed",
+ "error": "Instagram couldn't process the video (ERROR)",
+ "tried": "2026-12-09T19:32:15+05:30"
 }
