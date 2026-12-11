@@ -1,0 +1,87 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": {
+  "narrator": "Algenib",
+  "sita": "Despina",
+  "lakshmana": "Orus",
+  "rama": "Iapetus",
+  "maricha": "Iapetus",
+  "sanyasi": "Enceladus"
+ },
+ "styles": {
+  "sita": "Sita, gentle young princess; first delighted and longing, later frightened and desperate, in spoken Telugu.",
+  "lakshmana": "Lakshmana, loyal younger brother, suspicious and protective, firm, in spoken Telugu.",
+  "rama": "Rama, calm, kind and assured elder brother, in spoken Telugu.",
+  "maricha": "A demon dying, imitating Rama's voice, a long desperate echoing cry for help, in spoken Telugu.",
+  "sanyasi": "An old wandering sage at the door, soft, slow, sweet but quietly sinister, in spoken Telugu."
+ },
+ "note": "Ramayanam 01 — Bangaru Jinka (golden deer). Script: claude/myth-scale-ramayanam-01-bangaru-jinka.md",
+ "jobs": [
+  {
+   "text": "అది జింక కాదు.",
+   "file": "01.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "పంచవటి. సీతమ్మ కళ్ళ ముందు ఒక బంగారు జింక.",
+   "file": "02.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "స్వామీ, ఆ జింక నాకు కావాలి.",
+   "file": "03.wav",
+   "who": "sita"
+  },
+  {
+   "text": "అన్నయ్యా, ఇది మాయలా ఉంది.",
+   "file": "04.wav",
+   "who": "lakshmana"
+  },
+  {
+   "text": "సీతకి కాపలా ఉండు, లక్ష్మణా.",
+   "file": "05.wav",
+   "who": "rama"
+  },
+  {
+   "text": "జింక పరిగెడుతోంది… రాముణ్ణి ఆశ్రమానికి దూరంగా తీసుకెళ్తోంది.",
+   "file": "06.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "దీని అసలు పేరు మారీచుడు. చిన్నప్పుడే రాముడి బాణం రుచి చూశాడు.",
+   "file": "07.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "అయినా మళ్ళీ వచ్చాడు… ఎందుకంటే రావణుడు పంపాడు.",
+   "file": "08.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "హా సీతా! హా లక్ష్మణా!",
+   "file": "09.wav",
+   "who": "maricha"
+  },
+  {
+   "text": "లక్ష్మణా, మీ అన్నయ్య ప్రమాదంలో ఉన్నారు, వెళ్ళు!",
+   "file": "10.wav",
+   "who": "sita"
+  },
+  {
+   "text": "లక్ష్మణుడు ఒక గీత గీసి వెళ్ళాడు.",
+   "file": "11.wav",
+   "who": "narrator"
+  },
+  {
+   "text": "భిక్షాం దేహి.",
+   "file": "12.wav",
+   "who": "sanyasi"
+  },
+  {
+   "text": "ఆ సన్యాసి ఎవరో తెలుసా?… రావణుడు.",
+   "file": "13.wav",
+   "who": "narrator"
+  }
+ ]
+}
