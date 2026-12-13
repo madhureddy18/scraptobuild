@@ -51,7 +51,7 @@ window.SCENE = {
         for (let j = 0; j < 4; j++) { const a = r() * TAU, rr = (0.6 + r() * 1.4) * s; m4.compose(V3(x + Math.cos(a) * rr, h + (r() - 0.2) * 1.4 * s, z + Math.sin(a) * rr), q.setFromEuler(new THREE.Euler(r(), r(), r())), V3(1.8 + r(), 1.2 + r() * 0.6, 1.8 + r()).multiplyScalar(s)); blobI.setMatrixAt(k, m4); blobI.setColorAt(k, c.setHSL(0.26 + r() * 0.07, 0.45, 0.22 + r() * 0.14)); k++; } }
       trunkI.castShadow = blobI.castShadow = true; blobI.receiveShadow = true; S.add(trunkI); S.add(blobI); };
     // ring around the ashram clearing (open towards the camera side +z and the forest path −x)
-    canopyTree(120, 11, r => { let x, z; do { x = (r() - 0.5) * 70; z = -4 + (r() - 0.5) * 60; } while (Math.hypot(x, z + 3) < 9.5 || (z > -1 && Math.abs(x) < 14)); return [x, z, 0.9 + r() * 0.6]; });
+    canopyTree(120, 11, r => { let x, z; do { x = (r() - 0.5) * 70; z = -4 + (r() - 0.5) * 60; } while (Math.hypot(x, z + 3) < 9.5 || (z > -1 && Math.abs(x) < 14) || (x < -8 && z > -10 && z < 3)); return [x, z, 0.9 + r() * 0.6]; });
     // the chase forest: a long corridor west of the ashram (x −14 … −90), trees both sides
     canopyTree(140, 12, r => { const x = -14 - r() * 80; let z; do { z = -6 + (r() - 0.5) * 40; } while (z > -10 && z < 3); return [x, z, 1.0 + r() * 0.7]; });
     // god rays in the chase forest
@@ -215,9 +215,9 @@ window.SCENE = {
       // 06 — the chase: god rays, the deer bounding ahead, Rama following deeper; the deer looks back — its eyes red (only we see)
       chase(t, u, s) { const lt = t - s.t0, D = s.t1 - s.t0; look('forest', { c: V3(-40, 0, -6) }); const dx = lerp(-18, -70, lt / (D + 0.6)), rx = dx + 9 - lt * 0.15;
         const lookBack = sm(D * 0.42, D * 0.5, lt) * (1 - sm(D * 0.68, D * 0.76, lt)); deer(t, dx, -6, -PI / 2, { run: 1, look: lookBack, red: lookBack });
-        const rp = walk(RAMA, t, lt, V3(rx + 0.01, 0, -6.2), V3(rx - 0.01, 0, -6.2), 0.0001, 'q_jog_fwd_loop'); place(RAMA, rx, -6.2, -PI / 2, 0); RAMA.apply(life(RAMA, t, P.stand, { energy: 0.3 }), t); C.mocap(RAMA, 'q_jog_fwd_loop', lt, { loop: 'wrap' }); holdBow(RAMA); void rp;
+        place(RAMA, rx, -6.2, -PI / 2, Math.abs(Math.sin(t * 7)) * 0.05); RAMA.apply(life(RAMA, t, ov(POSE.walk(t * 7), { chest: [0.18, 0, 0] }), { energy: 0.3 }), t); holdBow(RAMA);
         if (lookBack > 0.05) { const e = deerEye(1); C.cam(e.clone().add(V3(-1.4, 0.15, 0.9)), e.clone(), { fov: 26, aper: 0.012 }); }
-        else C.cam(V3((dx + rx) / 2 + 1, 1.4, -1.0), V3((dx + rx) / 2 - 1.5, 1.0, -6.2), { fov: 46 }); },
+        else C.cam(V3(rx + 3.6, 1.9, -5.7), V3(dx, 0.9, -6.1), { fov: 36, aper: 0.002 }); },
       // 07 — GREY FLASHBACK: Vishwamitra's yagna by the sea; Maricha charges; one arrow from young Rama hurls him into the sea
       past(t, u, s) { const lt = t - s.t0, D = s.t1 - s.t0; look('sea', { c: FB }); C.grade({ sat: 0, vig: 0.55, exposure: 0.74 }); fireL.intensity = 6; fireL.position.set(FB.x - 2, 1.4, FB.z + 1);
         const rel = D * 0.48; RAMA.root.scale.setScalar(0.86); place(RAMA, FB.x - 4, FB.z + 3.0, PI / 2, 0); act(RAMA, t, lt < rel ? mixP(P.bowHold, P.bowAim, sm(rel - 1.0, rel - 0.3, lt)) : P.bowHold, { angry: 0.2 }); holdBow(RAMA);
