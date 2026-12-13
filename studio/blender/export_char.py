@@ -157,6 +157,36 @@ def tgt(name, w):
 # gentle stylisation toward the reference: slightly larger eyes, defined jaw
 for n, w in [('eyes/l-eye-scale-incr', 0.5), ('eyes/r-eye-scale-incr', 0.5), ('head/head-oval', 0.4), ('chin/chin-prominent-incr', 0.2)]: tgt(n, w)
 for n, w in C.get('targets', []): tgt(n, w)   # per-character face shaping (e.g. Hanuman's muzzle)
+# ---- every character gets their OWN face (before: one MakeHuman face for all, only hair/beard changed)
+def both(n, w):   # symmetric l-/r- targets
+    d, f = n.split('/'); tgt(d + '/l-' + f, w); tgt(d + '/r-' + f, w)
+FACES = {   # hand-set faces for the main cast; (target, weight); 'B:' = both sides
+  'sita':     [('head/head-oval', .6), ('nose/nose-scale-horiz-decr', .45), ('nose/nose-point-width-decr', .4), ('nose/nose-scale-vert-decr', .2), ('mouth/mouth-lowerlip-volume-incr', .5), ('mouth/mouth-upperlip-volume-incr', .35),
+               ('mouth/mouth-cupidsbow-incr', .4), ('B:cheek/cheek-bones-incr', .3), ('chin/chin-width-decr', .4), ('chin/chin-height-decr', .2), ('B:eyes/eye-scale-incr', .35), ('B:eyes/eye-corner1-up', .3), ('eyebrows/eyebrows-angle-up', .25)],
+  'rama':     [('head/head-rectangular', .45), ('nose/nose-greek-incr', .5), ('nose/nose-scale-vert-incr', .25), ('nose/nose-point-width-decr', .2), ('chin/chin-prominent-incr', .3), ('chin/chin-width-incr', .3),
+               ('B:cheek/cheek-bones-incr', .25), ('mouth/mouth-scale-horiz-incr', .15), ('mouth/mouth-angles-up', .2), ('B:eyes/eye-corner2-down', .2), ('eyebrows/eyebrows-trans-down', .1)],
+  'lakshmana':[('head/head-triangular', .45), ('nose/nose-hump-incr', .35), ('nose/nose-scale-horiz-decr', .25), ('nose/nose-point-down', .2), ('chin/chin-prognathism-incr', .35), ('B:cheek/cheek-volume-decr', .45),
+               ('B:cheek/cheek-bones-incr', .35), ('eyebrows/eyebrows-angle-down', .45), ('mouth/mouth-scale-horiz-decr', .2), ('mouth/mouth-lowerlip-volume-decr', .2), ('B:eyes/eye-scale-decr', .2)],
+  'hermit':   [('head/head-diamond', .5), ('nose/nose-hump-incr', .6), ('nose/nose-point-down', .45), ('nose/nose-scale-vert-incr', .35), ('B:cheek/cheek-volume-decr', .7), ('B:cheek/cheek-bones-incr', .55),
+               ('forehead/forehead-temple-incr', .45), ('B:eyes/eye-trans-in', .3), ('B:eyes/eye-bag-incr', .5), ('mouth/mouth-angles-down', .3), ('mouth/mouth-upperlip-volume-decr', .4), ('chin/chin-height-incr', .3)],
+  'rakshasa': [('head/head-square', .65), ('nose/nose-flaring-incr', .8), ('nose/nose-scale-horiz-incr', .6), ('nose/nose-point-up', .3), ('chin/chin-width-incr', .6), ('chin/chin-prognathism-incr', .5),
+               ('mouth/mouth-scale-horiz-incr', .45), ('mouth/mouth-lowerlip-volume-incr', .5), ('eyebrows/eyebrows-trans-down', .5), ('forehead/forehead-nubian-incr', .5), ('B:eyes/eye-scale-decr', .45), ('B:cheek/cheek-volume-incr', .4)],
+  'ravana':   [('head/head-square', .4), ('nose/nose-greek-incr', .3), ('nose/nose-hump-incr', .35), ('nose/nose-scale-horiz-incr', .2), ('chin/chin-prominent-incr', .5), ('chin/chin-width-incr', .4),
+               ('B:cheek/cheek-bones-incr', .5), ('eyebrows/eyebrows-angle-up', .5), ('mouth/mouth-angles-down', .25), ('mouth/mouth-scale-horiz-incr', .2), ('B:eyes/eye-corner2-up', .35), ('forehead/forehead-temple-decr', .3)],
+}
+POOL = [('head/head-oval', 'head/head-round'), ('head/head-rectangular', 'head/head-triangular'), ('head/head-square', 'head/head-diamond'),
+        ('nose/nose-scale-horiz-incr', 'nose/nose-scale-horiz-decr'), ('nose/nose-hump-incr', 'nose/nose-hump-decr'), ('nose/nose-point-up', 'nose/nose-point-down'), ('nose/nose-greek-incr', 'nose/nose-flaring-incr'), ('nose/nose-scale-vert-incr', 'nose/nose-scale-vert-decr'),
+        ('chin/chin-width-incr', 'chin/chin-width-decr'), ('chin/chin-prominent-incr', 'chin/chin-height-incr'), ('chin/chin-prognathism-incr', 'chin/chin-prognathism-decr'),
+        ('B:cheek/cheek-bones-incr', 'B:cheek/cheek-bones-decr'), ('B:cheek/cheek-volume-incr', 'B:cheek/cheek-volume-decr'),
+        ('mouth/mouth-scale-horiz-incr', 'mouth/mouth-scale-horiz-decr'), ('mouth/mouth-lowerlip-volume-incr', 'mouth/mouth-lowerlip-volume-decr'), ('mouth/mouth-angles-up', 'mouth/mouth-angles-down'),
+        ('B:eyes/eye-scale-incr', 'B:eyes/eye-scale-decr'), ('B:eyes/eye-corner1-up', 'B:eyes/eye-corner1-down'), ('B:eyes/eye-trans-in', 'B:eyes/eye-trans-out'),
+        ('eyebrows/eyebrows-angle-up', 'eyebrows/eyebrows-angle-down'), ('forehead/forehead-temple-incr', 'forehead/forehead-temple-decr')]
+def auto_face(name):   # a stable, unique face from the character's name
+    import hashlib
+    r = [b / 255 for b in hashlib.sha256(name.encode()).digest()]
+    return [(pair[0] if r[i] < .5 else pair[1], .2 + r[i + 21] * .45) for i, pair in enumerate(POOL)]
+for n, w in (FACES.get(NAME) or ([] if C.get('targets') else auto_face(NAME))):
+    both(n[2:], w) if n.startswith('B:') else tgt(n, w)
 if C['mac']['gender'] < 0.5: tgt('breast/breast-point-decr', 1.0)   # women: no nipple point under the blouse
 TS.bake_targets(h)
 rig = HS.add_builtin_rig(h, 'game_engine'); rig.name = NAME + '_rig'
