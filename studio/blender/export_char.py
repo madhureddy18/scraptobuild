@@ -183,7 +183,7 @@ POOL = [('head/head-oval', 'head/head-round'), ('head/head-rectangular', 'head/h
         ('eyebrows/eyebrows-angle-up', 'eyebrows/eyebrows-angle-down'), ('forehead/forehead-temple-incr', 'forehead/forehead-temple-decr')]
 def auto_face(name):   # a stable, unique face from the character's name
     import hashlib
-    r = [b / 255 for b in hashlib.sha256(name.encode()).digest()]
+    r = [b / 255 for b in hashlib.sha512(name.encode()).digest()]
     return [(pair[0] if r[i] < .5 else pair[1], .2 + r[i + 21] * .45) for i, pair in enumerate(POOL)]
 for n, w in (FACES.get(NAME) or ([] if C.get('targets') else auto_face(NAME))):
     both(n[2:], w) if n.startswith('B:') else tgt(n, w)
