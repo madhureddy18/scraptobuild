@@ -30,7 +30,7 @@ window.SCENE = {
     const LOOK = {
       dawn: { top: 0x6aa6d8, hor: 0xf6e8c4, fog: 0xdfe8cc, fn: 22, ff: 150, sun: 0xfff0cc, si: 3.0, sp: [-30, 22, 40], hc: 0xe8f4ff, hg: 0x4a5a2a, hi: 1.0, sunC: 0xfff0c0 },
       forest: { top: 0x4a8a8a, hor: 0xc8dcb0, fog: 0x9ab890, fn: 10, ff: 90, sun: 0xfff2c8, si: 3.4, sp: [-20, 40, 15], hc: 0xd8f0d8, hg: 0x2a3a18, hi: 0.7, sunC: 0x000000 },
-      sea: { top: 0x4a76a0, hor: 0xb8c8d0, fog: 0xa8b4bc, fn: 40, ff: 300, sun: 0xfff4e0, si: 2.6, sp: [30, 28, 40], hc: 0xd8e4ee, hg: 0x6a5a40, hi: 0.75, sunC: 0xfff0d0 },
+      sea: { top: 0x2a4a70, hor: 0x8090a0, fog: 0x6a747c, fn: 40, ff: 300, sun: 0xfff4e0, si: 2.4, sp: [30, 22, 40], hc: 0xb8c4d0, hg: 0x4a3a28, hi: 0.55, sunC: 0xfff0d0 },
       lanka: { top: 0x0e0a16, hor: 0x2a1418, fog: 0x140a0e, fn: 8, ff: 60, sun: 0x8a90c8, si: 0.25, sp: [10, 30, 40], hc: 0x4a3a50, hg: 0x1a0a08, hi: 0.25, sunC: 0x000000 },
       dusk: { top: 0x3a3060, hor: 0xe8804a, fog: 0x8a5048, fn: 22, ff: 160, sun: 0xff9a5a, si: 3.8, sp: [0.5, 12, 40], hc: 0xa07ab0, hg: 0x3a2210, hi: 0.45, sunC: 0xffa060 },
     };
@@ -53,7 +53,7 @@ window.SCENE = {
     // ring around the ashram clearing (open towards the camera side +z and the forest path −x)
     canopyTree(120, 11, r => { let x, z; do { x = (r() - 0.5) * 70; z = -4 + (r() - 0.5) * 60; } while (Math.hypot(x, z + 3) < 9.5 || (z > -1 && Math.abs(x) < 14)); return [x, z, 0.9 + r() * 0.6]; });
     // the chase forest: a long corridor west of the ashram (x −14 … −90), trees both sides
-    canopyTree(160, 12, r => { const x = -14 - r() * 80; let z; do { z = -6 + (r() - 0.5) * 40; } while (Math.abs(z + 6) < 3.2); return [x, z, 1.0 + r() * 0.7]; });
+    canopyTree(140, 12, r => { const x = -14 - r() * 80; let z; do { z = -6 + (r() - 0.5) * 40; } while (z > -10 && z < 3); return [x, z, 1.0 + r() * 0.7]; });
     // god rays in the chase forest
     const rayM = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.95, 0.75), transparent: true, opacity: 0.08, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
     for (let i = 0; i < 14; i++) { const ry = new THREE.Mesh(new THREE.PlaneGeometry(1.4 + hash(i) * 1.6, 26), rayM); ry.position.set(-18 - i * 5.5, 10, -6 + (hash(i + 3) - 0.5) * 8); ry.rotation.set(0, PI / 2 + (hash(i) - 0.5) * 0.4, -0.35); S.add(ry); }
@@ -74,7 +74,7 @@ window.SCENE = {
     // ================================================================ flashback set (far east): Vishwamitra's yagna by the sea
     const FB = V3(220, 0, 0);
     const sea = new THREE.Mesh(new THREE.PlaneGeometry(600, 300), new THREE.MeshStandardMaterial({ color: 0x3a6a90, roughness: 0.2, metalness: 0.4 })); sea.rotation.x = -PI / 2; sea.position.set(FB.x, 0.04, FB.z - 170); S.add(sea);
-    const sand = new THREE.Mesh(new THREE.PlaneGeometry(120, 40), mat(0xd8c090, { roughness: 1 })); sand.rotation.x = -PI / 2; sand.position.set(FB.x, 0.02, FB.z - 8); sand.receiveShadow = true; S.add(sand);
+    const sand = new THREE.Mesh(new THREE.PlaneGeometry(120, 40), mat(0x9a8058, { roughness: 1 })); sand.rotation.x = -PI / 2; sand.position.set(FB.x, 0.02, FB.z - 8); sand.receiveShadow = true; S.add(sand);
     { const k = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.9, 0.5, 4), mat(0xa8683a, { roughness: 0.9 })); k.position.set(FB.x - 2, 0.25, FB.z + 1); k.rotation.y = PI / 4; S.add(k);
       for (let i = 0; i < 5; i++) { const f = flame(S, FB.x - 2 + (hash(i) - 0.5) * 0.6, 0.5, FB.z + 1 + (hash(i + 2) - 0.5) * 0.6, 0.6, 1.4 + hash(i) * 0.6); f.rotation.y = i * 0.7; } }
     canopyTree(30, 21, r => [FB.x - 30 + r() * 60, FB.z + 10 + r() * 20, 1 + r() * 0.5]);
@@ -182,7 +182,7 @@ window.SCENE = {
     const close = (M, back = 0.95, side = 0.25, up = 0.02, fov = 30, aper = 0.012) => { const h = headPos(M), ry = M.root.rotation.y, f = V3(Math.sin(ry), 0, Math.cos(ry)), sd = V3(Math.cos(ry), 0, -Math.sin(ry));
       C.cam(h.clone().addScaledVector(f, back).addScaledVector(sd, side).add(V3(0, up, 0)), h.clone().add(V3(0, -0.02, 0)), { fov, aper }); };
     const ots = (M, target, back = 0.85, side = 0.15, up = 0.1, fov = 36, aper = 0.006) => { const h = headPos(M), d = target.clone().sub(h).setY(0).normalize(), sd = V3(-d.z, 0, d.x); C.cam(h.clone().addScaledVector(d, -back).addScaledVector(sd, side).add(V3(0, up, 0)), target, { fov, aper }); };
-    const SITA_P = V3(0.4, 0, -2.0), LAK_P = V3(-1.6, 0, -1.2), RAMA_P = V3(1.9, 0, -0.9), DEER_P = V3(-6.5, 0, -8.5);
+    const SITA_P = V3(0.4, 0, -2.0), LAK_P = V3(-1.6, 0, -1.2), RAMA_P = V3(1.9, 0, -0.9), DEER_P = V3(-7.0, 0, -3.4);
     const ashram = (t, o = {}) => { look(o.look || 'dawn', { c: V3(0, 0, -3), exp: o.exp }); glitter = null; };
 
     // ================================================================ SHOTS
@@ -193,7 +193,7 @@ window.SCENE = {
         const e = deerEye(1); DEER.updateMatrixWorld(true); const cp = headG.localToWorld(V3(0.62 - lt * 0.05, 0.1, 0.42)); C.cam(cp, e.clone().add(V3(0, 0.01, 0)), { fov: 30, aper: 0.02 }); C.grade({ vig: 0.5, exposure: lerp(1.0, 0.85, sm(0.85, 1.3, lt)) }); },
       // 02 — wide Panchavati at dawn: hut, tulasi, mist; the golden deer steps out of the trees, glittering; Sita turns
       panch(t, u, s) { const lt = t - s.t0; ashram(t); glitter = V3(DEER_P.x, 0, DEER_P.z);
-        const dp = V3(lerp(-9, DEER_P.x, sm(0, 2.0, lt)), 0, lerp(-10, DEER_P.z, sm(0, 2.0, lt))); deer(t, dp.x, dp.z, PI * 0.55, { graze: lt > 2.2 }); glitter = dp;
+        const dp = V3(lerp(-11, DEER_P.x, sm(0, 2.0, lt)), 0, lerp(-6, DEER_P.z, sm(0, 2.0, lt))); deer(t, dp.x, dp.z, PI * 0.55, { graze: lt > 2.2 }); glitter = dp;
         place(SITA, SITA_P.x, SITA_P.z, lerp(0.2, -0.9, sm(1.6, 2.6, lt)), 0); act(SITA, t, P.stand, { look: [lt > 2.2 ? -0.5 : 0, 0], smile: sm(2.4, 3.2, lt) * 0.6 });
         place(RAMA, RAMA_P.x, RAMA_P.z, -0.6, 0); act(RAMA, t, P.stand); place(LAK, LAK_P.x, LAK_P.z, 0.6, 0); act(LAK, t, P.stand); holdBow(RAMA);
         const k = ease(clamp(lt / (s.t1 - s.t0))); C.cam(V3(lerp(7, 4.5, k), lerp(5.5, 2.4, k), lerp(9, 6.5, k)), V3(lerp(-1, -2.5, k), 1.2, -4), { fov: 42 }); },
@@ -219,7 +219,7 @@ window.SCENE = {
         if (lookBack > 0.05) { const e = deerEye(1); C.cam(e.clone().add(V3(-1.4, 0.15, 0.9)), e.clone(), { fov: 26, aper: 0.012 }); }
         else C.cam(V3((dx + rx) / 2 + 1, 1.4, -1.0), V3((dx + rx) / 2 - 1.5, 1.0, -6.2), { fov: 46 }); },
       // 07 — GREY FLASHBACK: Vishwamitra's yagna by the sea; Maricha charges; one arrow from young Rama hurls him into the sea
-      past(t, u, s) { const lt = t - s.t0, D = s.t1 - s.t0; look('sea', { c: FB }); C.grade({ sat: 0, vig: 0.5, exposure: 0.86, gain: [1.05, 1.05, 1.05] }); fireL.intensity = 6; fireL.position.set(FB.x - 2, 1.4, FB.z + 1);
+      past(t, u, s) { const lt = t - s.t0, D = s.t1 - s.t0; look('sea', { c: FB }); C.grade({ sat: 0, vig: 0.55, exposure: 0.74 }); fireL.intensity = 6; fireL.position.set(FB.x - 2, 1.4, FB.z + 1);
         const rel = D * 0.48; RAMA.root.scale.setScalar(0.86); place(RAMA, FB.x - 4, FB.z + 3.0, PI / 2, 0); act(RAMA, t, lt < rel ? mixP(P.bowHold, P.bowAim, sm(rel - 1.0, rel - 0.3, lt)) : P.bowHold, { angry: 0.2 }); holdBow(RAMA);
         const fly = clamp((lt - rel - 0.15) / 1.6);
         if (fly <= 0) { const mx = lerp(FB.x + 9, FB.x + 3, clamp(lt / rel)); place(MAR, mx, FB.z + 3.0, -PI / 2, 0); act(MAR, t, P.charge, { angry: 1, open: 0.6 }); C.mocap(MAR, 'q_jog_fwd_loop', lt, { loop: 'wrap', upper: false }); }
@@ -227,11 +227,11 @@ window.SCENE = {
         if (lt > rel - 0.05 && lt < rel + 0.2) { arrow.visible = true; const k = (lt - rel + 0.05) / 0.25; arrow.position.set(lerp(FB.x - 3.4, FB.x + 3, k), 1.4, FB.z + 3.0); arrow.rotation.set(0, 0, 0); }
         if (lt < rel - 0.3) ots(RAMA, V3(FB.x + 4, 1.3, FB.z + 3), 0.9, -0.2, 0.08, 34);
         else if (lt < rel + 0.4) C.cam(V3(FB.x - 0.5, 1.2, FB.z + 7.5), V3(FB.x + 0.5, 1.3, FB.z + 3), { fov: 40 });
-        else C.cam(V3(FB.x - 1, 2.2, FB.z + 8), V3(lerp(FB.x + 4, FB.x + 18, eo(fly)), lerp(2, 5, fly), lerp(FB.z + 2, FB.z - 40, fly)), { fov: 44 });
+        else { const mp = MAR.root.position.clone().add(V3(0, 1.0, 0)); const k = clamp(fly * 1.4); C.cam(mp.clone().add(V3(lerp(-5, -9, k), lerp(1.0, 3.0, k), lerp(5, 11, k))), mp, { fov: 40 }); }
         C.HUD = x => { label(x, 'FLASHBACK', 540, 300, 30, '#e8e8e8', 0.8 * (1 - sm(D - 0.5, D, lt)), 'EB Garamond', '600', 8); }; },
       // 08 — still grey: Maricha rising from the sea … then colour: Lanka, Ravana in the dark points — "go"
       sent(t, u, s) { const lt = t - s.t0, D = s.t1 - s.t0; RAMA.root.scale.setScalar(1);
-        if (lt < D * 0.38) { look('sea', { c: FB }); C.grade({ sat: 0, vig: 0.5, exposure: 0.86 }); place(MAR, FB.x + 6, FB.z - 14, PI * 0.9, lerp(-1.6, -0.6, lt / (D * 0.38))); act(MAR, t, P.stand, { angry: 0.7, look: [0, -0.1] });
+        if (lt < D * 0.38) { look('sea', { c: FB }); C.grade({ sat: 0, vig: 0.55, exposure: 0.74 }); place(MAR, FB.x + 6, FB.z - 14, PI * 0.9, lerp(-1.6, -0.6, lt / (D * 0.38))); act(MAR, t, P.stand, { angry: 0.7, look: [0, -0.1] });
           const h = headPos(MAR); C.cam(h.clone().add(V3(0.4, 0.0, -1.8)), h.clone(), { fov: 30, aper: 0.01 }); return; }
         look('lanka', { c: LK }); lankaL.intensity = 14 * (0.85 + 0.15 * Math.sin(t * 9) * Math.sin(t * 3.1)); place(RAV, LK.x, LK.z - 1.1, 0, 0); RAV.root.position.y = 0.5;
         act(RAV, t, mixP(P.throne, P.send, sm(D * 0.55, D * 0.75, lt)), { angry: 0.5, look: [0, -0.05] }, { energy: 0.25 });
@@ -286,11 +286,11 @@ window.SCENE = {
     const SRC = { panch: 'VALMIKI RAMAYANA · ARANYA KANDA' };
     const onFrame = t => { gPts.upd(t); dPts.upd(t); };
     const SFX = [
-      ['heartbeat', Bt('hook') + 0.1, 0.6], ['bass', Bt('hook') + 0.9, 0.6], ['rustle', Bt('panch') + 0.6, 0.4], ['chime', Bt('panch') + 2.0, 0.35],
-      ['creak', Bt('guard') + 0.8, 0.4], ['hooves', Bt('chase') + 0.2, 0.5], ['rustle', Bt('chase') + 1.0, 0.4], ['riser', Bt('chase') + 2.2, 0.4],
+      ['heartbeat', Bt('hook') + 0.1, 0.6], ['bass', Bt('hook') + 0.9, 0.6], ['rustle', Bt('panch') + 0.6, 0.4],
+      ['creak', Bt('guard') + 0.8, 0.4], ['hooves', Bt('chase') + 0.2, 0.5], ['rustle', Bt('chase') + 1.0, 0.4],
       ['fire', Bt('past'), 0.35], ['bowshot', F2('past', 0.48), 0.8], ['splash', F2('past', 0.48) + 1.6, 0.7], ['water', Bt('sent'), 0.3], ['gong', Bt('sent') + 1.4, 0.4],
-      ['bowshot', Bt('cry') + 0.35, 0.8], ['arrowhit', Bt('cry') + 0.55, 0.8], ['swell', Bt('cry') + 0.6, 0.4],
-      ['wind', Bt('plead'), 0.3], ['zap', Bt('line') + 0.25, 0.35], ['rustle', Bt('line') + 2.0, 0.3],
+      ['bowshot', Bt('cry') + 0.35, 0.8], ['arrowhit', Bt('cry') + 0.55, 0.8],
+      ['wind', Bt('plead'), 0.3], ['rustle', Bt('line') + 2.0, 0.3],
       ['wind', Bt('bhiksha'), 0.35], ['boom', Et('bhiksha') + 0.9, 0.7], ['heartbeat', Bt('reveal') + 0.4, 0.6], ['bass', Bt('reveal') + 1.25, 0.7]];
     function F2(id, f) { return Bt(id) + (Et(id) - Bt(id)) * f; }
     const R = C.finish({ SH, SRC, SFX, onFrame });
