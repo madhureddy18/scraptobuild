@@ -20,10 +20,10 @@
  "audio_name": "Ramayanam · Part 1 — Bangaru Jinka",
  "at": "2026-12-13T19:30:00+05:30",
  "created": "2026-12-12T01:05:00+05:30",
- "style": "impasto-oil",
+ "style": "realhuman3d",
  "voice": "gemini-algenib",
  "script": "modern-explainer",
- "scene": "lemo_bangarujinka",
+ "scene": "stb_bangarujinka_te",
  "series": "ramayanam",
  "part": 1
 }
