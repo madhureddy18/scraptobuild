@@ -1,3 +1,11 @@
+# ⛔ RETIRED 14 Dec 2026 — read this first
+
+Maddy switched @myth.scale to AI-video daily reels (Google Flow clips + Gemini voice), made by the new scheduled task "myth.scale daily AI-video reel". The source of truth is now `studio/ai_daily/RUNBOOK.md`.
+
+If you are the old "myth.scale daily Telugu reel" scheduled task (2D puppet reels): do NOT make or queue a reel. Stop and send Maddy one line: "The old 2D daily task is retired — please turn off 'myth.scale daily Telugu reel' in your scheduled tasks."
+
+---
+
 # Daily reel runbook — @myth.scale (what the scheduled task does every day)
 
 Maddy's standing instructions (19 Nov 2026): **one Telugu reel every day, built start to finish and posted automatically at 7:30 PM IST** without waiting for him. He approved auto-posting for these daily reels.
