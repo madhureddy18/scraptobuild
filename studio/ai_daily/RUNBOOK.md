@@ -8,7 +8,8 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 1. HOOK in the first 2 s: a shocking question or claim, as spoken line 1 AND big yellow top text (`hook`).
 2. Standalone: every reel complete on its own. Series OK ("Ramayanam", "Mahabharatam") but never needs a previous part.
 3. A TWIST / reveal near the end (myth vs fact, hidden reason, unknown connection). Cite the source in first_comment.
-4. 25–35 s. 6–8 voice lines, short spoken Telugu. Character voices only where a character speaks.
+4. AT LEAST 60 s (target 60–75 s; Maddy, 14 Dec 2026). 12–16 voice lines, short spoken Telugu, keep the pace fast —
+   a mini-twist or new reveal every ~15 s so people keep watching. Character voices only where a character speaks.
 5. One fixed look: photorealistic epic Indian mythology film, rich gold ornaments, cinematic light, 9:16.
 6. Flashback/past/dream shots: grey (`"grey": true`). Visions/magic can stay in colour.
 7. No synth sound effects. Voices only.
@@ -22,7 +23,7 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 3. Flow (Chrome Browser 1, https://flow.google.com → New project). Agent settings: video defaults
    Omni 1.2 Flash, 9:16, x1; Confirm before generating = Never. In the agent chat ask for exactly N separate
    videos, one per numbered prompt, same style + same character descriptions in every prompt, "No text".
-   Each clip is 4 s → plan 8 clips for ~30 s. Credits: ~908/month, check the account menu.
+   Each clip is 4 s → plan 16–18 clips for 60–75 s (ask the Flow agent in batches of up to 6; reuse a clip at most once, slowed ≤0.8x). Credits: ~908/month, check the account menu.
 4. Download each clip: hover tile → ⋮ → Download → 720p (only one 1080p upscale at a time). Files land in
    C:\Users\madhu\Downloads; stage them with device_stage_files.
 5. Write plan.json (see example_plan_ai01.json): lines → wavs, shots → clip/ss/src_len/len/grey, cut each shot
