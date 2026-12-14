@@ -8,7 +8,7 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 1. HOOK in the first 2 s: a shocking question or claim, as spoken line 1 AND big yellow top text (`hook`).
 2. Standalone: every reel complete on its own. Series OK ("Ramayanam", "Mahabharatam") but never needs a previous part.
 3. A TWIST / reveal near the end (myth vs fact, hidden reason, unknown connection). Cite the source in first_comment.
-4. AT LEAST 60 s (target 60–75 s; Maddy, 14 Dec 2026). 12–16 voice lines, short spoken Telugu, keep the pace fast —
+4. About 1 minute: 55–65 s, never over ~65 s (Maddy, 14 Dec 2026: "daily one reel up to 1 min"). 12–16 voice lines, short spoken Telugu, keep the pace fast —
    a mini-twist or new reveal every ~15 s so people keep watching. Character voices only where a character speaks.
 5. One fixed look: photorealistic epic Indian mythology film, rich gold ornaments, cinematic light, 9:16.
 6. Flashback/past/dream shots: grey (`"grey": true`). Visions/magic can stay in colour.
@@ -57,7 +57,7 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 - ONLY real AI video clips. NO still images, NO ken-burns zoom/pan shots (build.py can do them — don't use it).
 - MODEL: **Veo 3.1 - Lite** = 8 s, 720p, 10 credits per clip (Flow's own price list, 14 Dec 2026).
   (Omni 1.2 Flash 720p = 3 credits/second → 4 s = 12. Too expensive; ai01 used 96 credits for 8×4 s.)
-  Set Agent settings → Video defaults → Veo 3.1 - Lite, 9:16, x1. 60–70 s reel = 8–9 clips ≈ 80–90 credits.
+  Set Agent settings → Video defaults → Veo 3.1 - Lite, 9:16, x1. ~1 min reel = 8 clips (64 s of footage) = 80 credits.
 - Cheaper fallback when credits are low: Omni 1.2 Flash at **360p**, 10 s clip = 10 credits, then the free
   "Omni - Upsampler 360p → 720p" (free for 3–10 s). Check the upscaled clip looks clean before using it.
 - Never use the 1080p upscale. No start-frame images, no re-rolls unless a clip is broken.
