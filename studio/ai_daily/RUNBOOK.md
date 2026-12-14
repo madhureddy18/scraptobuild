@@ -34,6 +34,9 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 ## Topic backlog (standalone, hook + twist)
 - [x] 2026-12-14 Why Ravana never touched Sita — Nalakubara's curse
 - [ ] Jatayu vs Ravana — the old bird who fought the ten-headed king (promised as next on the ai01 end card)
+  PENDING (14 Dec run): 8 Veo Lite clips ALREADY MADE (80 credits) in Flow project "Dec 14 - 14:19" — reuse them,
+  do not regenerate. Voices done on branch voices-out-0jatayu (drop line 09; trim silence + atempo 1.13, gap 0.1
+  → ~64 s). Blocked only because C:\Users\madhu\Downloads was not connected to the session (folder prompt unanswered).
 - [ ] Lakshmana Rekha is not in Valmiki Ramayana
 - [ ] Why Hanuman forgot his own powers — the sages' curse
 - [ ] Karna's last day: the three curses that killed him
