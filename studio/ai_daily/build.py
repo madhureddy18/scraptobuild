@@ -25,8 +25,8 @@ segs = P["shots"]
 seg_files = []
 for k, s in enumerate(segs):
     out = f"seg/s{k:02d}.mp4"
-    speed = s["src_len"] / s["len"]          # <1 means slow motion
-    vf = [f"trim=start={s['ss']}:duration={s['src_len']}", "setpts=PTS-STARTPTS",
+    speed = s.get("src_len", s["len"]) / s["len"]          # <1 means slow motion
+    vf = [f"trim=start={s.get('ss', 0)}:duration={s.get('src_len', s['len'])}", "setpts=PTS-STARTPTS",
           f"setpts=PTS/{speed:.5f}",
           f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W}:{H}",
           f"fps={FPS}"]
@@ -35,6 +35,24 @@ for k, s in enumerate(segs):
     if s.get("dim"):
         vf += [f"eq=brightness=-{s['dim']}"]
     vf += [f"trim=duration={s['len']}", "setpts=PTS-STARTPTS"]
+    if s["clip"].lower().endswith((".png", ".jpg", ".jpeg", ".webp")):
+        # still image -> slow ken-burns zoom (in, or out with "zoom": "out"), optional pan "pan": "left"/"right"
+        n = int(round(s["len"] * FPS)); z0, z1 = (1.0, 1.14) if s.get("zoom", "in") == "in" else (1.14, 1.0)
+        px = {"left": "(iw-iw/zoom)*(1-on/%d)" % n, "right": "(iw-iw/zoom)*on/%d" % n}.get(s.get("pan"), "(iw-iw/zoom)/2")
+        # erase the Flow watermark sparkle from the still first (it would drift out from under the badge while zooming)
+        import cv2, numpy as np
+        im = cv2.imread(s["clip"]); ih, iw = im.shape[:2]
+        mask = np.zeros((ih, iw), np.uint8)
+        cv2.circle(mask, (int(0.827 * iw), int(0.906 * ih)), int(0.05 * iw), 255, -1)
+        clean = f"seg/still{k:02d}.png"; cv2.imwrite(clean, cv2.inpaint(im, mask, 9, cv2.INPAINT_TELEA))
+        s = dict(s, clip=clean)
+        vf = [f"scale={W*2}:{H*2}:force_original_aspect_ratio=increase:flags=lanczos", f"crop={W*2}:{H*2}",
+              f"zoompan=z='{z0}+({z1}-{z0})*on/{n}':x='{px}':y='(ih-ih/zoom)/2':d={n}:s={W}x{H}:fps={FPS}"]
+        if s.get("grey"): vf += ["hue=s=0", "eq=contrast=1.12:brightness=-0.03", "vignette=PI/4.5"]
+        if s.get("dim"): vf += [f"eq=brightness=-{s['dim']}"]
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", s["clip"], "-vf", ",".join(vf), "-frames:v", str(n), "-an",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out], check=True)
+        seg_files.append(out); continue
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", s["clip"], "-vf", ",".join(vf), "-an",
                     "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", out], check=True)
     seg_files.append(out)
