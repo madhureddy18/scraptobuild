@@ -53,11 +53,11 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 - [ ] Shakuni's dice were made from his father's bones
 - [ ] Draupadi's endless sari — who really saved her
 
-## Stretching Flow credits (measured 14 Dec 2026)
-- ai01 (8 Omni Flash clips + their start frames + one 1080p upscale) used 96 credits (908 → 812) ≈ 12 per clip.
-- A 60 s reel of only video clips (~16 clips) ≈ 190 credits → the monthly ~1,000 credits last only ~5 reels.
-- So for 60 s reels: ~8 real video clips for the action moments (hook, fights, reveals) + ~8–10 Flow
-  IMAGES (Nano Banana, same style, 9:16) for calmer narration beats, animated in build.py with slow
-  zoom/pan (ken-burns) and light parallax. Measure the image credit cost on the first run and log it here.
-- Never upscale (use 720p). Before generating, check credits; if the rest won't last until the reset date
-  at 1 reel/day, use fewer video clips and more images, and tell Maddy.
+## Video only (Maddy, 14 Dec 2026)
+- ONLY real AI video clips. NO still images, NO ken-burns zoom/pan shots (build.py can do them — don't use it).
+- ai01 (8 Omni Flash clips + start frames + one 1080p upscale) used 96 credits (908 → 812) ≈ 12 per clip.
+  A 60 s reel ≈ 16 clips ≈ 190 credits. To save credits: ask the Flow agent for text-to-video directly
+  (no separate start-frame images), never upscale (720p), no re-rolls unless a clip is broken.
+  A clip may be used twice (different part / ≤0.8x slow-mo) to reach 60 s.
+- Check credits before generating. If there aren't enough for a 60 s all-video reel, don't make a shorter
+  or image-based reel — tell Maddy how many credits are left and when they reset.
