@@ -1,0 +1,19 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": { "narrator": "Algenib", "nalakubara": "Alnilam" },
+ "styles": {
+  "narrator": "A gripping storyteller revealing a secret, tense and intimate, fast-paced modern Telugu reel narration.",
+  "nalakubara": "Nalakubara, a furious divine prince cursing Ravana, thunderous and cold, in spoken Telugu."
+ },
+ "note": "myth.scale AI daily 01 - why Ravana never touched Sita (Nalakubara's curse, Valmiki Uttara Kanda)",
+ "jobs": [
+  {"text": "పది తలల రావణుడు… సీతమ్మను ఒక్కసారి కూడా ముట్టుకోలేదు. ఎందుకో తెలుసా?", "file": "01.wav", "who": "narrator"},
+  {"text": "మంచితనం కాదు. భయం.", "file": "02.wav", "who": "narrator"},
+  {"text": "ఒకప్పుడు రావణుడు, దేవకన్య రంభను బలవంతంగా అడ్డగించాడు.", "file": "03.wav", "who": "narrator"},
+  {"text": "ఆమె కుబేరుడి కొడుకు నలకూబరుడికి కాబోయే భార్య.", "file": "04.wav", "who": "narrator"},
+  {"text": "ఇష్టం లేని స్త్రీని ఇంకోసారి తాకితే, నీ తల ఏడు ముక్కలవుతుంది!", "file": "05.wav", "who": "nalakubara"},
+  {"text": "ఆ శాపమే అశోకవనంలో సీతమ్మను కాపాడింది.", "file": "06.wav", "who": "narrator"},
+  {"text": "లోకాన్ని గెలిచిన రావణుడు… ఒక్క శాపానికి వణికిపోయాడు.", "file": "07.wav", "who": "narrator"}
+ ]
+}
