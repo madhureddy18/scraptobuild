@@ -53,11 +53,23 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 - [ ] Shakuni's dice were made from his father's bones
 - [ ] Draupadi's endless sari — who really saved her
 
-## Video only (Maddy, 14 Dec 2026)
+## Video only + credit plan (Maddy, 14 Dec 2026)
 - ONLY real AI video clips. NO still images, NO ken-burns zoom/pan shots (build.py can do them — don't use it).
-- ai01 (8 Omni Flash clips + start frames + one 1080p upscale) used 96 credits (908 → 812) ≈ 12 per clip.
-  A 60 s reel ≈ 16 clips ≈ 190 credits. To save credits: ask the Flow agent for text-to-video directly
-  (no separate start-frame images), never upscale (720p), no re-rolls unless a clip is broken.
+- MODEL: **Veo 3.1 - Lite** = 8 s, 720p, 10 credits per clip (Flow's own price list, 14 Dec 2026).
+  (Omni 1.2 Flash 720p = 3 credits/second → 4 s = 12. Too expensive; ai01 used 96 credits for 8×4 s.)
+  Set Agent settings → Video defaults → Veo 3.1 - Lite, 9:16, x1. 60–70 s reel = 8–9 clips ≈ 80–90 credits.
+- Cheaper fallback when credits are low: Omni 1.2 Flash at **360p**, 10 s clip = 10 credits, then the free
+  "Omni - Upsampler 360p → 720p" (free for 3–10 s). Check the upscaled clip looks clean before using it.
+- Never use the 1080p upscale. No start-frame images, no re-rolls unless a clip is broken.
   A clip may be used twice (different part / ≤0.8x slow-mo) to reach 60 s.
-- Check credits before generating. If there aren't enough for a 60 s all-video reel, don't make a shorter
-  or image-based reel — tell Maddy how many credits are left and when they reset.
+- Kling (66 one-time credits, 30 per 5 s clip on Kling 4.0 Flash) and Hailuo (80, 60 per clip) are signed in
+  on Browser 1 but give only ~3 clips total and no daily refill on free plans — use only for one special shot.
+  Dreamina is not available in India.
+- Flow credits reset on the 22nd each month (~1,000/month → ~11 reels/month at 90 credits).
+- Check credits before generating. Never make a shorter or image-based reel to save credits; if there aren't
+  enough for a 60 s video reel, tell Maddy how many credits are left and when they reset.
+
+## Goa trip 18–24 Dec 2026 (laptop off)
+- Credits left 14 Dec: 812 (reset 22 Dec, unused credits don't carry over).
+- So on the 15, 16 and 17 Dec runs, make up to 3 reels per run and queue them on the next free days
+  (each at 19:30) so that every day from 15 to 24 Dec has a reel. Keep ≥ 90 credits spare.
