@@ -1,0 +1,27 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": { "narrator": "Algenib", "jatayu": "Gacrux" },
+ "styles": {
+  "narrator": "A gripping storyteller revealing a secret, tense and intimate, fast-paced modern Telugu reel narration.",
+  "jatayu": "Jatayu, a very old but fearless king of vultures, deep, rough and brave; in line 10 weak and dying, in spoken Telugu."
+ },
+ "note": "myth.scale AI daily 02 - Jatayu vs Ravana (Valmiki Aranya Kanda 50-51, 67-68; Sampati: Kishkindha Kanda 58-61)",
+ "jobs": [
+  {"text": "ఒక ముసలి పక్షి… పది తలల రావణుడిని ఒంటరిగా ఎదిరించింది. ఎవరో తెలుసా?", "file": "01.wav", "who": "narrator"},
+  {"text": "జటాయువు. గద్దల రాజు, దశరథుడి స్నేహితుడు. వయసు అరవై వేల సంవత్సరాలు.", "file": "02.wav", "who": "narrator"},
+  {"text": "సీతమ్మను ఎత్తుకెళ్తున్న రావణుడి రథానికి అడ్డంగా ఎగిరాడు.", "file": "03.wav", "who": "narrator"},
+  {"text": "రావణా! సీతను వదిలిపెట్టు. నేను బ్రతికి ఉండగా ఆమెను తీసుకెళ్ళలేవు!", "file": "04.wav", "who": "jatayu"},
+  {"text": "ముక్కుతో, గోళ్ళతో… రావణుడి విల్లు విరిచాడు, సారథిని చంపాడు, రథాన్నే ముక్కలు చేశాడు.", "file": "05.wav", "who": "narrator"},
+  {"text": "రావణుడి చేతులను పీకేశాడు… కానీ ఆ చేతులు మళ్ళీ మొలిచాయి.", "file": "06.wav", "who": "narrator"},
+  {"text": "అప్పుడు రావణుడు కత్తి తీసి… జటాయువు రెక్కలు నరికేశాడు.", "file": "07.wav", "who": "narrator"},
+  {"text": "రెక్కలు లేని పక్షి నేల కూలింది. సీతమ్మ లంక వైపు వెళ్ళిపోయింది.", "file": "08.wav", "who": "narrator"},
+  {"text": "రక్తంలో తడిసిన జటాయువును రాముడు చూశాడు.", "file": "09.wav", "who": "narrator"},
+  {"text": "రామా… రావణుడు సీతమ్మను దక్షిణ దిక్కుకు తీసుకెళ్ళాడు…", "file": "10.wav", "who": "jatayu"},
+  {"text": "ఆ మాట చెప్పి ప్రాణం విడిచాడు. రాముడు తన తండ్రికి చేసినట్టే అంత్యక్రియలు చేశాడు.", "file": "11.wav", "who": "narrator"},
+  {"text": "కానీ అసలు ట్విస్ట్ ఇక్కడే ఉంది.", "file": "12.wav", "who": "narrator"},
+  {"text": "జటాయువుకు ఒక అన్న ఉన్నాడు, సంపాతి. చిన్నప్పుడు తమ్ముడిని సూర్యుడి వేడి నుంచి కాపాడి, తన రెక్కలు కాల్చుకున్నాడు.", "file": "13.wav", "who": "narrator"},
+  {"text": "ఎగరలేని ఆ అన్నే… సీతమ్మ లంకలో ఉందని వానరులకు చెప్పాడు.", "file": "14.wav", "who": "narrator"},
+  {"text": "తమ్ముడు రావణుడిని ఆపాడు. అన్న సీతమ్మకు దారి చూపించాడు.", "file": "15.wav", "who": "narrator"}
+ ]
+}
