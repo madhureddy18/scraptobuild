@@ -65,7 +65,11 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 - Kling (66 one-time credits, 30 per 5 s clip on Kling 4.0 Flash) and Hailuo (80, 60 per clip) are signed in
   on Browser 1 but give only ~3 clips total and no daily refill on free plans — use only for one special shot.
   Dreamina is not available in India.
-- Flow credits reset on the 22nd each month (~1,000/month → ~11 reels/month at 90 credits).
+- Credits (Flow help page, checked 14 Dec 2026): EVERY account gets **50 free Flow credits per day** (refresh is
+  triggered by the first generation of the day; unused daily credits don't roll over) PLUS Google AI Pro's
+  1,000 monthly credits (reset on the 22nd, no rollover).
+- Daily budget for one 60–70 s reel: 8 Veo Lite clips = 80 credits = 50 free daily + ~30 monthly
+  (~900/month) → a reel EVERY day fits. Generate every day so the free 50 are never wasted.
 - Check credits before generating. Never make a shorter or image-based reel to save credits; if there aren't
   enough for a 60 s video reel, tell Maddy how many credits are left and when they reset.
 
