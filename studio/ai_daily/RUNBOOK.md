@@ -14,7 +14,9 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 6. Flashback/past/dream shots: grey (`"grey": true`). Visions/magic can stay in colour.
 7. No synth sound effects. Voices only.
 8. End card: "తర్వాత: <next topic>" + FOLLOW @myth.scale. Caption ends with a comment/share question.
-9. Round profile badge (badge.png, 128 px, centre 893,1740 on 1080x1920) always covers the Flow watermark sparkle.
+9. Round profile badge always covers the watermark. Veo 3.1 Lite clips have a small "Veo" text in the bottom-right
+   corner → badge 116 px at centre 1016,1856 (plan.json "badge_xy": [1016,1856], "badge_d": 116; cover.py default).
+   (Old Omni clips had a sparkle at 893,1740 → badge 128 px there.) Always check a raw clip corner first.
 
 ## Series + cover style (learned from @vedastovikings, done our Telugu way — Maddy, 15 Dec 2026)
 - ONE RUNNING SERIES: daily reels are **రామాయణం Part N**, in story order. Part 1 = Bangaru Jinka (13 Dec),
@@ -48,11 +50,7 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 ## Topic backlog — రామాయణం series, story order (each part has its own hook + twist)
 - [x] 2026-12-13 Part 1 — Bangaru Jinka (golden deer)
 - [x] 2026-12-14 (standalone) Why Ravana never touched Sita — Nalakubara's curse
-- [ ] Part 2 — Jatayu vs Ravana: the old bird who fought the ten-headed king (clips already made 14 Dec)
-  PENDING (14 Dec run): 8 Veo Lite clips ALREADY MADE (80 credits) in Flow project "Dec 14 - 14:19" — reuse them,
-  do not regenerate. Voices done on branch voices-out-0jatayu (drop line 09; trim silence + atempo 1.13, gap 0.1
-  → ~64 s). Blocked only because C:\Users\madhu\Downloads was not connected to the session (folder prompt unanswered).
-  Now also: make the Part-2 cover with cover.py and use the title/end-card format above.
+- [x] 2026-12-15 Part 2 — Jatayu vs Ravana (80 credits, clips from 14 Dec; posted 19:30 15 Dec)
 - [ ] Part 3 — Lakshmana Rekha is NOT in Valmiki Ramayana — what really happened at the ashram
 - [ ] Part 4 — Shabari's berries: the woman who waited her whole life for Rama
 - [ ] Part 5 — Hanuman meets Rama: why he came disguised as a brahmin

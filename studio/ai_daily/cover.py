@@ -18,6 +18,8 @@ def main():
     a.add_argument("--hook", required=True); a.add_argument("--kicker", default="")
     a.add_argument("--source", default=""); a.add_argument("--series", default="")
     a.add_argument("--part", default=""); a.add_argument("--badge", default=os.path.join(HERE, "badge.png"))
+    a.add_argument("--badge-xy", default="1016,1856", help="badge centre; Veo text sits bottom-right")
+    a.add_argument("--badge-d", type=int, default=116)
     o = a.parse_args()
     d = tempfile.mkdtemp()
     raw = f"{d}/f.png"
@@ -58,9 +60,9 @@ def main():
         f"Style: Part,DejaVu Serif,84,{WHITE},{WHITE},&H00000000,&H80000000,-1,0,0,0,100,100,3,0,1,2,5,3,0,0,0,1",
         "", "[Events]", "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text", *ev, ""])
     af = f"{d}/c.ass"; open(af, "w").write(ass)
-    bd = 128
+    bd = o.badge_d; bx, by = map(int, o.badge_xy.split(","))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", bg, "-i", o.badge, "-filter_complex",
-                    f"[0:v]ass={af}[v];[1:v]scale={bd}:{bd}[b];[v][b]overlay={893 - bd // 2}:{1740 - bd // 2}",
+                    f"[0:v]ass={af}[v];[1:v]scale={bd}:{bd}[b];[v][b]overlay={bx - bd // 2}:{by - bd // 2}",
                     "-frames:v", "1", "-q:v", "2", o.out], check=True)
     print("cover", o.out)
 
