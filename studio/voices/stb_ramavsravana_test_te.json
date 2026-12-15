@@ -1,0 +1,13 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": { "narrator": "Algenib" },
+ "styles": { "narrator": "Epic movie-trailer narrator, deep, slow and powerful, building tension, spoken Telugu." },
+ "note": "style test: illustrated Rama vs Ravana (ChatGPT-style reference)",
+ "jobs": [
+  {"text": "పది తలలు. ఇరవై చేతులు. లోకాన్నే గెలిచిన రావణుడు.", "file": "01.wav", "who": "narrator"},
+  {"text": "ఎదురుగా... ఒక్క విల్లు, ఒక్క బాణం. రాముడు.", "file": "02.wav", "who": "narrator"},
+  {"text": "మాయ వర్సెస్ ధర్మం.", "file": "03.wav", "who": "narrator"},
+  {"text": "చివరికి గెలిచింది ఏది?", "file": "04.wav", "who": "narrator"}
+ ]
+}
