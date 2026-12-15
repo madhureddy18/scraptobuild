@@ -1,0 +1,26 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": { "narrator": "Algenib", "sita": "Despina", "hanuman": "Fenrir" },
+ "styles": {
+  "narrator": "A gripping storyteller revealing a secret, tense and intimate, fast-paced modern Telugu reel narration.",
+  "sita": "Sita, a pure, strong queen praying to the fire god with complete faith, soft but powerful, in spoken Telugu.",
+  "hanuman": "Hanuman, mighty but suddenly terrified and heartbroken, fast worried breathing, in spoken Telugu."
+ },
+ "note": "myth.scale code-3D reel - Lanka Dahanam: why Hanuman's burning tail did not burn him (Valmiki Sundara Kanda 53-55)",
+ "jobs": [
+  {"text": "లంకను తగలబెట్టిన హనుమంతుడి తోక… ఆయనను ఎందుకు కాల్చలేదు?", "file": "01.wav", "who": "narrator"},
+  {"text": "రావణుడి ఆజ్ఞతో రాక్షసులు హనుమంతుడి తోకకు పాత గుడ్డలు చుట్టి, నూనె పోసి నిప్పు పెట్టారు.", "file": "02.wav", "who": "narrator"},
+  {"text": "డప్పులు కొడుతూ లంక వీధుల్లో ఊరేగించారు. ఈ వార్త అశోకవనంలో సీతమ్మ దాకా వెళ్ళింది.", "file": "03.wav", "who": "narrator"},
+  {"text": "సీతమ్మ అగ్నిదేవుడిని ప్రార్థించింది.", "file": "04.wav", "who": "narrator"},
+  {"text": "నేను నిజంగా పతివ్రతనే అయితే… అగ్నిదేవా, హనుమంతుడికి చల్లగా ఉండు!", "file": "05.wav", "who": "sita"},
+  {"text": "అదే క్షణం… మండుతున్న తోక హనుమంతుడికి మంచులా చల్లగా అనిపించింది.", "file": "06.wav", "who": "narrator"},
+  {"text": "ఇది సీతమ్మ కృప అని అర్థం చేసుకున్నాడు. ఒక్కసారిగా చిన్నవాడై, కట్లు జార్చి, ఎగిరాడు.", "file": "07.wav", "who": "narrator"},
+  {"text": "బంగారు లంక మీద ఇంటి నుంచి ఇంటికి దూకుతూ… ప్రతి భవనానికి నిప్పు అంటించాడు.", "file": "08.wav", "who": "narrator"},
+  {"text": "రావణుడి రాజభవనం కూడా కాలిపోయింది. ఒక్క విభీషణుడి ఇల్లు తప్ప.", "file": "09.wav", "who": "narrator"},
+  {"text": "సముద్రంలో తోక ఆర్పాక… ఒక భయం పట్టుకుంది.", "file": "10.wav", "who": "narrator"},
+  {"text": "అయ్యో! లంకతో పాటు సీతమ్మ కూడా కాలిపోయిందేమో?", "file": "11.wav", "who": "hanuman"},
+  {"text": "కానీ అశోకవనంలో… ఒక్క ఆకు కూడా కాలలేదు.", "file": "12.wav", "who": "narrator"},
+  {"text": "హనుమంతుడిని ఏ అగ్ని కాపాడిందో… అదే అగ్ని సీతమ్మను కాపాడింది.", "file": "13.wav", "who": "narrator"}
+ ]
+}
