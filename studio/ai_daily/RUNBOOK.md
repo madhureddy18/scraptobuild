@@ -16,6 +16,20 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 8. End card: "తర్వాత: <next topic>" + FOLLOW @myth.scale. Caption ends with a comment/share question.
 9. Round profile badge (badge.png, 128 px, centre 893,1740 on 1080x1920) always covers the Flow watermark sparkle.
 
+## Series + cover style (learned from @vedastovikings, done our Telugu way — Maddy, 15 Dec 2026)
+- ONE RUNNING SERIES: daily reels are **రామాయణం Part N**, in story order. Part 1 = Bangaru Jinka (13 Dec),
+  Part 2 = Jatayu vs Ravana. Every part still has its own 2-second hook and works for a new viewer.
+  Mahabharatam/Kurukshetra parts are a separate series (12:30 slot).
+- COVER (queue/<id>.jpg is posted as the Reels cover): make it with
+  `python3 studio/ai_daily/cover.py <clean clip> <t> queue/<id>.jpg --kicker "<2–3 word teaser>"
+   --hook "<line 1>\N<line 2>" --source "వాల్మీకి రామాయణం · <కాండ>" --series "రామాయణం" --part <N>`
+  Hook = the most shocking one-line claim of the reel, ≤ 2 short lines, gold. Use a clean clip frame (no
+  captions) with the main character's face clear of the top 40 %. Look at the cover before queueing.
+- SOURCE EVERYWHERE: cover source line, first line of the caption ("📖 వాల్మీకి రామాయణం, <కాండ>"), and
+  first_comment with details + what's NOT in the original text.
+- In the reel: hook top-text in the first 3 s, end card "తర్వాత: రామాయణం Part <N+1> — <topic>" + FOLLOW @myth.scale.
+- Title format: "<hook> | రామాయణం Part N".
+
 ## Steps
 1. Pick the next unused topic from the backlog below; mark it used with the date.
 2. Write `studio/voices/stb_<slug>_te.json` (copy stb_ravanacurse_te.json), push to main, dispatch
@@ -31,30 +45,24 @@ Voice: `voices_gemini.yml` (Gemini, narrator Algenib). Edit: `studio/ai_daily/bu
 6. Queue `queue/ai<NN>_<slug>_te.{mp4,jpg,json}` with "at": "<today>T19:30:00+05:30" (copy ai01 json).
 7. Append the topic to the Done log.
 
-## Topic backlog (standalone, hook + twist)
-- [x] 2026-12-14 Why Ravana never touched Sita — Nalakubara's curse
-- [ ] Jatayu vs Ravana — the old bird who fought the ten-headed king (promised as next on the ai01 end card)
-  PENDING (14 Dec run): 8 Veo Lite clips ALREADY MADE (80 credits) in Flow project "Dec 14 - 14:19" — reuse them,
-  do not regenerate. Voices done on branch voices-out-0jatayu (drop line 09; trim silence + atempo 1.13, gap 0.1
-  → ~64 s). Blocked only because C:\Users\madhu\Downloads was not connected to the session (folder prompt unanswered).
-- [ ] Lakshmana Rekha is not in Valmiki Ramayana
-- [ ] Why Hanuman forgot his own powers — the sages' curse
-- [ ] Karna's last day: the three curses that killed him
-- [ ] Why Krishna didn't stop the Kurukshetra war
-- [ ] Barbarika — the warrior who could end the war in one minute
-- [ ] Ekalavya's thumb — what Drona really wanted
-- [ ] Why Bheeshma lay on a bed of arrows for 58 days
-- [ ] Abhimanyu learned the Chakravyuha inside his mother's womb
-- [ ] Kumbhakarna's sleep — one wrong word to Brahma
-- [ ] Vibhishana: traitor or hero?
-- [ ] Shurpanakha's nose — the real start of the war
-- [ ] Gandhari's blindfold and the one look that made Duryodhana's body iron
-- [ ] Ashwatthama is still alive? The curse of Krishna
-- [ ] Why Shiva drank the poison (Neelakantha)
-- [ ] Narasimha — not man, not animal, not day, not night
-- [ ] Ganesha's broken tusk wrote the Mahabharata
-- [ ] Shakuni's dice were made from his father's bones
-- [ ] Draupadi's endless sari — who really saved her
+## Topic backlog — రామాయణం series, story order (each part has its own hook + twist)
+- [x] 2026-12-13 Part 1 — Bangaru Jinka (golden deer)
+- [x] 2026-12-14 (standalone) Why Ravana never touched Sita — Nalakubara's curse
+- [ ] Part 2 — Jatayu vs Ravana: the old bird who fought the ten-headed king (clips already made 14 Dec)
+- [ ] Part 3 — Lakshmana Rekha is NOT in Valmiki Ramayana — what really happened at the ashram
+- [ ] Part 4 — Shabari's berries: the woman who waited her whole life for Rama
+- [ ] Part 5 — Hanuman meets Rama: why he came disguised as a brahmin
+- [ ] Part 6 — Vali vs Sugriva: why Rama shot Vali from behind a tree
+- [ ] Part 7 — Why Hanuman forgot his own powers — the sages' curse
+- [ ] Part 8 — The 100-yojana leap: what Hanuman met over the ocean (Surasa, Simhika)
+- [ ] Part 9 — Ashoka Vana: Hanuman's first words to Sita
+- [ ] Part 10 — Lanka Dahanam: they set his tail on fire — mistake
+- [ ] Part 11 — Vibhishana: traitor or hero?
+- [ ] Part 12 — Rama Setu: the bridge built in 5 days
+- [ ] Part 13 — Kumbhakarna's sleep — one wrong word to Brahma
+- [ ] Part 14 — Indrajit: the son who defeated Indra
+- [ ] Part 15 — Sanjeevani: Hanuman lifts the whole mountain
+- [ ] Part 16 — Ravana's last day: the arrow Agastya gave Rama
 
 ## Video only + credit plan (Maddy, 14 Dec 2026)
 - ONLY real AI video clips. NO still images, NO ken-burns zoom/pan shots (build.py can do them — don't use it).
