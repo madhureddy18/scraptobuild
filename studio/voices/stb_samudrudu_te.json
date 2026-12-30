@@ -1,0 +1,19 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": { "narrator": "Algenib", "rama": "Iapetus", "samudrudu": "Charon" },
+ "styles": {
+  "narrator": "A gripping storyteller revealing a dramatic moment, tense and intimate, modern fast-paced Telugu reel narration.",
+  "rama": "Lord Rama, a noble warrior king whose patience has just ended; controlled, burning anger, deep and commanding, in spoken Telugu.",
+  "samudrudu": "The ancient Sea God, very old, deep, humbled and pleading with respect, in spoken Telugu."
+ },
+ "note": "myth.scale realistic Blender reel - the day Rama got angry at the sea (Valmiki Yuddha Kanda 21-22)",
+ "jobs": [
+  {"text": "రాముడికి కోపం వచ్చిన రోజు… సముద్రమే వణికిపోయింది.", "file": "01.wav", "who": "narrator"},
+  {"text": "దారి ఇవ్వమని మూడు రోజులు ప్రార్థించాడు. సముద్రం పలకలేదు.", "file": "02.wav", "who": "narrator"},
+  {"text": "లక్ష్మణా, నా విల్లు తీసుకురా. ఈ సముద్రాన్ని ఎండగడతాను!", "file": "03.wav", "who": "rama"},
+  {"text": "శాంతించు రామా! నీ సైన్యంలో నలుడు ఉన్నాడు. అతను వంతెన కట్టగలడు.", "file": "04.wav", "who": "samudrudu"},
+  {"text": "వానరులు కొండలు మోశారు. ఐదు రోజుల్లో నూరు యోజనాల వంతెన!", "file": "05.wav", "who": "narrator"},
+  {"text": "ఆ వంతెన చివర… రావణుడు ఎదురు చూస్తున్నాడు.", "file": "06.wav", "who": "narrator"}
+ ]
+}
