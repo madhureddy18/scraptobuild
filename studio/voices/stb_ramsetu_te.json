@@ -1,0 +1,16 @@
+{
+ "engine": "gemini",
+ "voice": "Algenib",
+ "cast": { "narrator": "Algenib" },
+ "styles": { "narrator": "A gripping storyteller correcting a famous myth, calm but intense and intimate, modern fast-paced Telugu reel narration with a short pause before each surprise." },
+ "note": "myth.scale realistic Blender reel - Ram Setu (Valmiki Yuddha Kanda 22)",
+ "jobs": [
+  {"text": "రాయి మీద రామ అని రాస్తే తేలిందా? వాల్మీకి అలా చెప్పలేదు.", "file": "01.wav", "who": "narrator"},
+  {"text": "ఎదురుగా నూరు యోజనాల సముద్రం. అవతల సీతమ్మ.", "file": "02.wav", "who": "narrator"},
+  {"text": "విశ్వకర్మ కొడుకు నలుడు. తాడు లాగి, వరుస పెట్టించాడు.", "file": "03.wav", "who": "narrator"},
+  {"text": "తేలే రాళ్ళు కాదు. కొండరాళ్ళు, పెద్ద చెట్లు.", "file": "04.wav", "who": "narrator"},
+  {"text": "మొదటి రోజు పద్నాలుగు యోజనాలు. ఐదో రోజు ఇరవై మూడు.", "file": "05.wav", "who": "narrator"},
+  {"text": "ఐదు రోజుల్లో నూరు యోజనాలు. వంతెన పూర్తి.", "file": "06.wav", "who": "narrator"},
+  {"text": "మరి తేలే రాళ్ళ కథ? తర్వాతి రామాయణాల్లో వచ్చింది. మీరు ఏది విన్నారు?", "file": "07.wav", "who": "narrator"}
+ ]
+}
